@@ -49,6 +49,15 @@ WordProject propose aussi une archive ZIP par livre :
 pas CORS non plus, donc l'application ne peut pas la récupérer. Elle sert à remplir notre
 hébergement en 66 fichiers au lieu de 1 189.
 
+Contrôle des 66 archives le 28 décembre 2026 : les 1 189 chapitres y sont, aux tailles de
+`src/data/sizes.json`, sauf Hébreux 1 (ré-encodé en ligne, à prendre à l'unité). L'archive
+d'Ezéchiel contient un doublon à ignorer, `17 (1).mp3`.
+
+Décision : copier les MP3 sur notre hébergement. Volume total : 1,52 Go (Ancien Testament
+1,31 Go, Nouveau Testament 0,21 Go). Le débit varie selon les livres, de 24 à 96 kbit/s.
+Cela dépasse le Go de GitHub Pages et de l'offre gratuite de Vercel Blob. Fournisseur recommandé,
+pas encore confirmé : Cloudflare R2.
+
 ## Droits
 
 Le 28 décembre 2026, le porteur du projet a indiqué avoir l'accord de WordProject. L'accord
