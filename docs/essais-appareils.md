@@ -7,12 +7,16 @@ Tout le reste est vérifié automatiquement, dans Chromium seulement. Ces points
 - [ ] Dans Safari : la première écoute part en un seul toucher.
 - [ ] Installer par Partager, puis « Sur l’écran d’accueil ». L’icône et le nom sont justes.
 - [ ] Dans l’application installée : télécharger Ruth, passer en mode avion, fermer complètement l’application, la rouvrir, écouter Ruth et se déplacer dans le chapitre.
-- [ ] **Écran verrouillé** : lancer Ruth 1 et laisser finir. Ruth 2 s’enchaîne, en ligne puis en mode avion.
+- [x] **Écran verrouillé** : lancer Ruth 1 et laisser finir. Ruth 2 s’enchaîne. Confirmé le 28 décembre 2026, téléphone non précisé.
+- [ ] La même chose en mode avion.
 - [ ] Les commandes de l’écran verrouillé marchent : pause, lecture, chapitre suivant.
 - [ ] Minuterie de 15 minutes et « À la fin du chapitre », écran verrouillé.
 - [ ] Un appel entrant ou un casque débranché met en pause. La lecture ne repart pas toute seule.
 - [ ] Un chapitre écouté écran verrouillé est bien noté comme écouté.
 - [ ] Glisser depuis le bord gauche avec « Vitesse » ouvert : l’application reste utilisable.
+- [ ] Glisser vers le bas ferme le lecteur, puis une fenêtre comme « Vitesse », sans gêner le curseur ni le défilement.
+- [ ] Téléphone couché : toutes les commandes du lecteur sont visibles.
+- [ ] Bibliothèque : chercher « jean 3 » et lancer le chapitre.
 - [ ] Télécharger un gros livre (Psaumes), verrouiller l’écran une minute, revenir : le téléchargement continue sans refaire les chapitres finis.
 
 ## Android (Chrome)

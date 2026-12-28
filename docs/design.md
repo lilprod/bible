@@ -54,6 +54,7 @@ Passage à la mise en page ordinateur : 56 rem.
 - Un chapitre est écouté quand le son arrive à la fin, pas quand on y saute avec le curseur.
 - Plan d'écoute : on montre la première portion non finie, jamais un retard.
 - Tout ce qui se touche réagit aussitôt : fond `--surface-press` sans délai, puis fondu au relâchement.
+- Sur téléphone, lecteur et feuilles montent du bas et se ferment en glissant (`swipe.ts`). Le bouton de fermeture reste toujours présent.
 - Un message posé sur le lecteur (`Notice`) est court et se ferme toujours.
 - Une suppression de MP3 passe toujours par `ConfirmDialog`.
 - `sleepLeft` se calcule depuis `sleepAt`, en minutes arrondies vers le haut.

@@ -102,6 +102,13 @@ export const CheckIcon = (p: IconProps) => (
     <path d="m5 12.5 4.5 4.5L19 7.5" />
   </Stroke>
 );
+export const SearchIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <circle cx="10.5" cy="10.5" r="6.5" />
+    <path d="m15.5 15.5 5 5" />
+  </Stroke>
+);
+
 export const CloseIcon = (p: IconProps) => (
   <Stroke {...p}>
     <path d="m6 6 12 12M18 6 6 18" />

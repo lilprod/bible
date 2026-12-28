@@ -17,6 +17,7 @@ export { downloadOf, summarizeBook, type BookOffline } from "./offline";
 export { BibleRelief, BookRelief, Relief } from "./Relief";
 export { BookList, ChapterList, type BookListItem } from "./Rows";
 export { SeekSlider } from "./SeekSlider";
+export { SearchField } from "./SearchField";
 export { Shelf } from "./Shelf";
 export { chapterStatus, StatusIcon, StatusLabel, statusText, type ShownStatus } from "./Status";
 export { PlayButton, Transport, type PlayerActions } from "./Transport";

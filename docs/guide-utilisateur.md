@@ -45,7 +45,7 @@ Si vous ne voulez pas installer l’application, touchez « Non merci ». Le cho
 L’application a trois onglets, en bas de l’écran :
 
 - **Écouter** : le chapitre en cours, le plan d’écoute, les favoris, les marque-pages et l’apparence.
-- **Bibliothèque** : les 66 livres, sous forme de traits. Chaque trait est un livre. Touchez un livre pour voir ses chapitres.
+- **Bibliothèque** : les 66 livres, sous forme de traits. Chaque trait est un livre. Touchez un livre pour voir ses chapitres. Pour aller plus vite, écrivez son nom dans « Chercher un livre » : « jean 3 » propose directement ce chapitre.
 - **Téléchargements** : les livres enregistrés sur cet appareil.
 
 À la première ouverture, touchez « Écouter Genèse 1 » pour commencer.
@@ -55,7 +55,7 @@ Pendant la lecture :
 - **Lire** et **Pause** lancent ou arrêtent l’écoute.
 - **Reculer de 15 secondes** et **Avancer de 15 secondes** sautent un peu.
 - **Chapitre précédent** et **Chapitre suivant** changent de chapitre.
-- Touchez **Réduire le lecteur** pour revenir à la liste. Le lecteur réduit reste visible en bas de l’écran.
+- Touchez **Réduire le lecteur**, ou glissez vers le bas, pour revenir à la liste. Le lecteur réduit reste visible en bas de l’écran.
 
 Pour ouvrir le lecteur en grand, touchez la barre du lecteur réduit, en bas de l’écran. L’application garde votre position. Quand vous revenez, vous reprenez là où vous étiez.
 
@@ -78,6 +78,8 @@ Sur la page d’un livre, la grille des chapitres montre l’état de chaque cha
 - « En attente » ou « Téléchargement en cours » : le chapitre arrive.
 - « Échec du téléchargement » : pour réessayer, touchez **Réessayer** sur la page du livre ou dans l’onglet **Téléchargements**.
 - Sans signe : le chapitre s’écoute en ligne seulement.
+
+Dans un livre très long, comme les Psaumes, des boutons au-dessus de la grille mènent directement plus loin.
 
 ## Favoris
 

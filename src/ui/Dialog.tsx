@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { cx } from "./cx";
 import styles from "./Dialog.module.css";
+import { useSwipeToClose } from "./swipe";
 
 interface DialogProps {
   open: boolean;
@@ -20,9 +21,14 @@ export function Dialog({ open, onClose, labelledBy, label, shape = "sheet", chil
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
+    // Reste d'une fermeture au doigt.
+    dialog.style.transform = "";
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
   }, [open]);
+
+  // Au-delà de 40rem, la feuille devient une fenêtre centrée : le geste n'y a pas de sens.
+  useSwipeToClose(ref, () => shape === "full" || matchMedia("(max-width: 39.99rem)").matches, onClose);
 
   return (
     <dialog

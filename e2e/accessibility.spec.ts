@@ -100,6 +100,9 @@ const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<
     await press(tab(page, "Bibliothèque"));
     await expect(page.getByRole("heading", { name: "Livres favoris" })).toBeVisible();
     await check(page, "bibliothèque avec favoris et progression");
+    await page.getByRole("searchbox", { name: "Chercher un livre" }).fill("jean 3");
+    await expect(page.getByRole("heading", { name: "Livres", exact: true })).toBeVisible();
+    await check(page, "recherche");
     await press(tab(page, "Écouter"));
     await expect(page.getByRole("heading", { name: "Marque-pages" })).toBeVisible();
     await check(page, "plan en cours et marque-pages");

@@ -7,14 +7,23 @@ import { AppShell, OfflineBanner, type Tab } from "../ui";
 import { Announcer } from "./Announcer";
 import { BookScreen } from "./BookScreen";
 import { DownloadsScreen } from "./DownloadsScreen";
-import { LibraryScreen } from "./LibraryScreen";
+import { forgetSearch, LibraryScreen } from "./LibraryScreen";
 import { ListenScreen } from "./ListenScreen";
 import { FullPlayerPanel, PlayerDock, useShownError } from "./PlayerViews";
 import styles from "./screens.module.css";
 import { UpdateNotice } from "./UpdateNotice";
 
 const TAB_ROUTE: Readonly<Record<Tab, Route>> = { listen: LISTEN, library: LIBRARY, downloads: DOWNLOADS };
-const goToTab = (tab: Tab) => navigation.go(TAB_ROUTE[tab]);
+const goToTab = (tab: Tab) => {
+  forgetSearch();
+  navigation.go(TAB_ROUTE[tab]);
+};
+
+/** Fondu court au changement d'écran, sans toucher au premier affichage. */
+function fadeIn(element: HTMLElement | null): void {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  element?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
+}
 
 const Screen = memo(function Screen({ route }: { route: Route }) {
   switch (route.screen) {
@@ -46,8 +55,10 @@ export function App() {
     document.title = routeTitle(route);
     if (shown.current === hash) return;
     shown.current = hash;
-    document.getElementById("contenu")?.focus({ preventScroll: true });
+    const content = document.getElementById("contenu");
+    content?.focus({ preventScroll: true });
     window.scrollTo(0, scroll);
+    fadeIn(content);
     // `scroll` n'est lu qu'au changement d'écran.
   }, [hash, route]); // eslint-disable-line react-hooks/exhaustive-deps
 

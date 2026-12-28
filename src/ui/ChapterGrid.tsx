@@ -3,6 +3,9 @@ import styles from "./ChapterGrid.module.css";
 import { cx } from "./cx";
 import { chapterStatus, StatusIcon, statusText } from "./Status";
 
+/** Identifiant de la case d'un chapitre, pour y aller directement. */
+export const chapterCell = (chapter: number) => `chapitre-${chapter}`;
+
 interface ChapterGridProps {
   book: Book;
   /** Chapitre en cours s'il est dans ce livre. */
@@ -36,6 +39,7 @@ export function ChapterGrid({ book, current = null, downloadOf, isFavorite, isLi
         return (
           <li key={chapter}>
             <button
+              id={chapterCell(chapter)}
               type="button"
               className={cx(styles.cell, here && styles.here, away && styles.away, listened && styles.listened)}
               aria-label={name.filter(Boolean).join(", ")}

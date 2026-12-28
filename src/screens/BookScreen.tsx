@@ -29,6 +29,7 @@ import {
   summarizeBook,
 } from "../ui";
 import { BookProgress, useProgress } from "./Progression";
+import { ChapterJump } from "./ChapterJump";
 import { useRemoval } from "./RemoveDialog";
 import styles from "./screens.module.css";
 
@@ -80,6 +81,7 @@ const Chapters = memo(function Chapters({ book }: { book: Book }) {
   const listened = listenedIn(book.id, heard) > 0;
   return (
     <Section title="Chapitres">
+      <ChapterJump count={book.sizes.length} current={current} />
       <ChapterGrid
         book={book}
         current={current}

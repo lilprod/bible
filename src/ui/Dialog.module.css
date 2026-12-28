@@ -3,7 +3,6 @@
   padding: 0;
   color: var(--ink);
   background: var(--bg);
-  opacity: 0;
   transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease), overlay var(--slow) allow-discrete,
     display var(--slow) allow-discrete;
 }
@@ -13,22 +12,34 @@
   transition: background-color var(--slow) var(--ease), overlay var(--slow) allow-discrete, display var(--slow) allow-discrete;
 }
 
-.dialog[open] {
-  opacity: 1;
-  transform: none;
-}
 
 .dialog[open]::backdrop {
   background: var(--veil);
 }
 
 @starting-style {
-  .dialog[open] {
-    opacity: 0;
-    transform: translateY(2rem);
-  }
   .dialog[open]::backdrop {
     background: transparent;
+  }
+}
+
+/* Sur téléphone, feuille et lecteur montent du bas de l'écran, et y retournent. */
+.full,
+.sheet {
+  opacity: 1;
+  transform: translateY(100%);
+}
+
+.full[open],
+.sheet[open] {
+  transform: none;
+}
+
+@starting-style {
+  .full[open],
+  .sheet[open] {
+    opacity: 1;
+    transform: translateY(100%);
   }
 }
 
@@ -39,12 +50,23 @@
   max-height: calc(100dvh - var(--safe-t) - 1rem);
   margin: auto 0 0;
   border-radius: var(--r-l) var(--r-l) 0 0;
-  transform: translateY(2rem);
   overscroll-behavior: contain;
 }
 
 .sheet .body {
   padding: var(--s6) max(var(--gutter), var(--safe-r)) calc(var(--s5) + var(--safe-b)) max(var(--gutter), var(--safe-l));
+}
+
+/* Poignée : la feuille se tire vers le bas. */
+.sheet .body::before {
+  content: "";
+  position: absolute;
+  inset: var(--s2) 0 auto;
+  width: 2.25rem;
+  height: 0.3125rem;
+  margin-inline: auto;
+  border-radius: var(--r-full);
+  background: var(--line-strong);
 }
 
 .full {
@@ -53,7 +75,6 @@
   max-width: none;
   max-height: none;
   margin: 0;
-  transform: translateY(2rem);
 }
 
 .full .body {
@@ -62,12 +83,27 @@
 
 @media (min-width: 40rem) {
   .sheet {
+    opacity: 0;
+    transform: translateY(2rem);
     width: min(30rem, calc(100vw - 2rem));
     margin: auto;
     border-radius: var(--r-l);
   }
+  .sheet[open] {
+    opacity: 1;
+    transform: none;
+  }
   .sheet .body {
     padding: var(--s6);
+  }
+  .sheet .body::before {
+    display: none;
+  }
+  @starting-style {
+    .sheet[open] {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
   }
 }
 

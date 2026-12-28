@@ -154,3 +154,41 @@
     padding: 0;
   }
 }
+
+/* Téléphone couché : le chapitre à gauche, toutes les commandes à droite. */
+@media (orientation: landscape) and (min-width: 36rem) and (max-height: 30rem) {
+  .player {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--s2) var(--s6);
+    padding-block: calc(var(--s2) + var(--safe-t)) calc(var(--s2) + var(--safe-b));
+  }
+  .top {
+    grid-column: 1 / -1;
+  }
+  .main {
+    gap: var(--s3);
+  }
+  .relief > svg {
+    height: 4.5rem;
+  }
+  .controls {
+    align-content: center;
+    gap: var(--s3);
+  }
+  .deck {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--s3);
+  }
+  .options {
+    justify-self: stretch;
+    max-width: none;
+    padding-top: var(--s2);
+    border-top: 1px solid var(--line);
+  }
+  .option {
+    min-height: 4.5rem;
+    padding-block: var(--s1);
+  }
+}
