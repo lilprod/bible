@@ -2,12 +2,20 @@
 
 Tout le reste est vérifié automatiquement, dans Chromium seulement. Ces points demandent un vrai téléphone ou un vrai ordinateur, et l’application en ligne. Cochez au fur et à mesure ; notez l’appareil et sa version en cas d’échec.
 
+## Confirmé sur un vrai téléphone
+
+Le 28 décembre 2026, modèle non précisé. À cocher dans la bonne liste quand il sera connu.
+
+- [x] Écran verrouillé : Ruth 2 s’enchaîne après Ruth 1.
+- [x] Ruth téléchargée s’écoute en mode avion, après fermeture et réouverture.
+- [x] Arrêter l’écoute.
+
 ## iPhone, à faire en premier
 
 - [ ] Dans Safari : la première écoute part en un seul toucher.
 - [ ] Installer par Partager, puis « Sur l’écran d’accueil ». L’icône et le nom sont justes.
 - [ ] Dans l’application installée : télécharger Ruth, passer en mode avion, fermer complètement l’application, la rouvrir, écouter Ruth et se déplacer dans le chapitre.
-- [x] **Écran verrouillé** : lancer Ruth 1 et laisser finir. Ruth 2 s’enchaîne. Confirmé le 28 décembre 2026, téléphone non précisé.
+- [ ] **Écran verrouillé** : lancer Ruth 1 et laisser finir. Ruth 2 s’enchaîne.
 - [ ] La même chose en mode avion.
 - [ ] Les commandes de l’écran verrouillé marchent : pause, lecture, chapitre suivant.
 - [ ] Minuterie de 15 minutes et « À la fin du chapitre », écran verrouillé.
