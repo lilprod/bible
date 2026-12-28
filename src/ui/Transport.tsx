@@ -53,11 +53,14 @@ export function Transport({ status, hasPrevious, hasNext, actions, size = "l" }:
         <PreviousIcon size={icon} />
       </IconButton>
       <IconButton label="Reculer de 15 secondes" className={styles.skip} onClick={() => actions.onSkip(-15)}>
-        −15<small>s</small>
+        {/* Signe et unité viennent du style : le seul texte, « 15 », figure dans le nom du bouton. */}
+        <span className={styles.back}>15</span>
+        <small className={styles.unit} />
       </IconButton>
       <PlayButton status={status} size={size} onPlay={actions.onPlay} onPause={actions.onPause} />
       <IconButton label="Avancer de 15 secondes" className={styles.skip} onClick={() => actions.onSkip(15)}>
-        +15<small>s</small>
+        <span className={styles.forward}>15</span>
+        <small className={styles.unit} />
       </IconButton>
       <IconButton label="Chapitre suivant" disabled={!hasNext} onClick={actions.onNext}>
         <NextIcon size={icon} />
