@@ -23,17 +23,17 @@ export function ShareGlyph() {
 }
 
 /** Raison donnée à l'utilisateur, en une phrase. */
-const WHY = "Installée, l'application garde mieux les livres téléchargés.";
+const WHY = "Installée, l’application garde mieux les livres téléchargés.";
 
 function stepsFor(method: InstallMethod): ReactNode[] {
   switch (method) {
     case "ios":
       return [
         <>
-          Touchez le bouton <ShareGlyph /> <strong>Partager</strong>. Il est en bas de l'écran, ou en haut selon la version.
+          Touchez le bouton <ShareGlyph /> <strong>Partager</strong>. Si vous ne le voyez pas, touchez d’abord le bouton <strong>···</strong>.
         </>,
         <>
-          Faites défiler le menu, puis touchez <strong>Sur l'écran d'accueil</strong>.
+          Faites défiler le menu, puis touchez <strong>Sur l’écran d’accueil</strong>.
         </>,
         <>
           Touchez <strong>Ajouter</strong> en haut à droite.
@@ -58,7 +58,7 @@ function stepsFor(method: InstallMethod): ReactNode[] {
       return [
         <>Ouvrez le menu de votre navigateur.</>,
         <>
-          Choisissez <strong>Installer</strong> ou <strong>Ajouter à l'écran d'accueil</strong>.
+          Choisissez <strong>Installer</strong> ou <strong>Ajouter à l’écran d’accueil</strong>.
         </>,
       ];
   }
