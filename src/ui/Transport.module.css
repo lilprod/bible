@@ -22,6 +22,18 @@
   font-variant-numeric: tabular-nums;
 }
 
+.back::before {
+  content: "−";
+}
+
+.forward::before {
+  content: "+";
+}
+
+.unit::before {
+  content: "s";
+}
+
 .skip small {
   font-size: var(--text-s);
   font-weight: 400;
