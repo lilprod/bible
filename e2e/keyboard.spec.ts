@@ -16,6 +16,8 @@ async function tabTo(page: Page, target: ReturnType<Page["locator"]>, key = "Tab
 
 test("parcours clé au clavier seul", async ({ page }) => {
   await page.goto("/");
+  // Sans page affichée, Tab ne mènerait nulle part.
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Aller au contenu" })).toBeFocused();
   await page.keyboard.press("Enter");

@@ -1,15 +1,15 @@
 import { memo, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
-import { useDownloads, useOnline, usePlayer, useReadyCount } from "../app/hooks";
+import { useDownloads, useOnline, useReadyCount } from "../app/hooks";
 import { DOWNLOADS, LIBRARY, LISTEN, routeTitle, type Route } from "../app/routes";
 import { hasActiveDownload } from "../app/selectors";
-import { hasStarted, navigation, notice } from "../app/services";
+import { navigation, notice } from "../app/services";
 import { AppShell, OfflineBanner, type Tab } from "../ui";
 import { Announcer } from "./Announcer";
 import { BookScreen } from "./BookScreen";
 import { DownloadsScreen } from "./DownloadsScreen";
 import { forgetSearch, LibraryScreen } from "./LibraryScreen";
 import { ListenScreen } from "./ListenScreen";
-import { FullPlayerPanel, PlayerDock, useShownError } from "./PlayerViews";
+import { FullPlayerPanel, PlayerDock, useBarShown, useShownError } from "./PlayerViews";
 import styles from "./screens.module.css";
 import { UpdateNotice } from "./UpdateNotice";
 
@@ -46,7 +46,7 @@ export function App() {
   const { route, hash, player: full, scroll } = useSyncExternalStore(navigation.subscribe, navigation.getSnapshot);
   const online = useOnline();
   const downloading = useDownloads(hasActiveDownload);
-  const started = usePlayer(hasStarted);
+  const barShown = useBarShown();
   const error = useShownError() !== null;
   const message = useSyncExternalStore(notice.subscribe, notice.get);
   const shown = useRef(hash);
@@ -65,7 +65,9 @@ export function App() {
   // Le bouton qui avait ouvert le lecteur peut avoir disparu : le focus revient au contenu.
   const wasFull = useRef(full);
   useEffect(() => {
-    if (wasFull.current && !full && document.activeElement === document.body) {
+    const active = document.activeElement;
+    const lost = active === document.body || active?.closest("dialog:not([open])");
+    if (wasFull.current && !full && lost) {
       document.getElementById("contenu")?.focus({ preventScroll: true });
     }
     wasFull.current = full;
@@ -78,7 +80,7 @@ export function App() {
         downloading={downloading}
         onNavigate={goToTab}
         banner={online ? undefined : <Banner />}
-        player={started || message !== null ? <PlayerDock /> : undefined}
+        player={barShown || message !== null ? <PlayerDock /> : undefined}
       >
         <UpdateNotice />
         <Screen route={route} />

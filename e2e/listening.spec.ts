@@ -35,7 +35,7 @@ test("minuterie « fin du chapitre » : la lecture s'arrête sans enchaîner", a
   await page.evaluate(finishChapter);
   await expect(player.getByRole("button", { name: "Lire" })).toBeVisible();
   await expect(player.getByRole("heading", { name: "Ruth 1" })).toBeVisible();
-  await expect(player.getByRole("button", { name: /^Minuterie/ })).toContainText("Désactivée");
+  await expect(player.getByRole("button", { name: /^Minuterie/ })).toContainText("Non");
   expect((await audio(page))?.paused).toBe(true);
 });
 

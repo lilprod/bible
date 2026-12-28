@@ -7,7 +7,7 @@ import { ErrorMessage } from "./Messages";
 import { FitTitle } from "./FitTitle";
 import { formatRate, PLAYER_ERROR_TEXT } from "./format";
 import styles from "./FullPlayer.module.css";
-import { BookmarkIcon, ChainIcon, ChevronDownIcon, SpeedIcon, StarIcon, TimerIcon } from "./icons";
+import { BookmarkIcon, ChainIcon, ChevronDownIcon, SpeedIcon, StarIcon, StopIcon, TimerIcon } from "./icons";
 import { BookRelief } from "./Relief";
 import { SeekSlider } from "./SeekSlider";
 import { StatusLabel, type ShownStatus } from "./Status";
@@ -33,6 +33,8 @@ interface FullPlayerProps {
   onRate: (rate: PlaybackRate) => void;
   onAutoAdvance: (enabled: boolean) => void;
   onSleepTimer: (timer: SleepTimer | null) => void;
+  /** Coupe le son et ferme le lecteur. */
+  onStop: () => void;
   /** Dialogue posé sur le lecteur. */
   children?: ReactNode;
 }
@@ -43,7 +45,7 @@ export function FullPlayer(props: FullPlayerProps) {
   // « Retour » ferme le lecteur sans passer par le dialogue ouvert dessus : resté modal, il bloquerait tout.
   if (!open && picker !== null) setPicker(null);
   const { current, status, error, positionSeconds, durationSeconds, rate, autoAdvance } = snapshot;
-  const timerText = sleepLeft === null ? "Désactivée" : sleepLeft === "end-of-chapter" ? "Fin du chapitre" : `Dans ${sleepLeft}\u00a0min`;
+  const timerText = sleepLeft === null ? "Non" : sleepLeft === "end-of-chapter" ? "Fin du chapitre" : `Dans ${sleepLeft}\u00a0min`;
 
   return (
     <Dialog open={open} onClose={onClose} shape="full" label="Lecteur">
@@ -109,6 +111,11 @@ export function FullPlayer(props: FullPlayerProps) {
                 <span className={styles.optionValue} aria-hidden="true">
                   {autoAdvance ? "Oui" : "Non"}
                 </span>
+              </button>
+              <button type="button" className={styles.option} onClick={props.onStop}>
+                <StopIcon />
+                <span className={styles.optionName}>Arrêter</span>
+                <span className={styles.optionValue}>l’écoute</span>
               </button>
             </div>
           </div>

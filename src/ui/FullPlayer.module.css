@@ -68,7 +68,7 @@
 
 .options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.25rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.25rem), 1fr));
   width: 100%;
   border-top: 1px solid var(--line);
   padding-top: var(--s3);
@@ -80,7 +80,7 @@
   align-content: start;
   gap: var(--s1);
   min-height: 5rem;
-  padding: var(--s2) var(--s1);
+  padding: var(--s2) 0;
   border-radius: var(--r-m);
   line-height: 1.25;
   text-align: center;
@@ -156,7 +156,7 @@
 }
 
 /* Téléphone couché : le chapitre à gauche, toutes les commandes à droite. */
-@media (orientation: landscape) and (min-width: 36rem) and (max-height: 30rem) {
+@media (orientation: landscape) and (min-width: 35rem) and (max-height: 30rem) {
   .player {
     display: grid;
     grid-template: auto minmax(0, 1fr) / minmax(0, 2fr) minmax(0, 3fr);
@@ -190,5 +190,21 @@
   .option {
     min-height: 4.5rem;
     padding-block: var(--s1);
+  }
+}
+
+/* Très petit téléphone couché. */
+@media (orientation: landscape) and (min-width: 35rem) and (max-height: 22rem) {
+  .player {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    padding-block: var(--safe-t) var(--safe-b);
+    gap: 0 var(--s4);
+  }
+  .controls,
+  .deck {
+    gap: var(--s1);
+  }
+  .options {
+    padding-top: 0;
   }
 }

@@ -357,13 +357,14 @@ function App() {
         banner={online ? undefined : <OfflineBanner readyChapters={SOME_READY.size} />}
         player={
           state === "premiere-visite" ? undefined : (
-            <MiniPlayer book={book} snapshot={snapshot} {...nav} actions={actions} onExpand={() => setFull(true)} />
+            <MiniPlayer book={book} snapshot={snapshot} {...nav} actions={actions} onExpand={() => setFull(true)} onClose={noop} />
           )
         }
       >
         {tab === "listen" ? <Listen player={player} /> : tab === "downloads" ? <Downloads /> : /^livre/.test(state) ? <BookPage player={player} /> : <Library player={player} />}
       </AppShell>
       <FullPlayer
+        onStop={() => setFull(false)}
         open={full}
         onClose={() => setFull(false)}
         book={book}

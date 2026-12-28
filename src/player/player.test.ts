@@ -470,6 +470,46 @@ describe("mémoire", () => {
   });
 });
 
+describe("fermer l'écoute", () => {
+  it("coupe le son, vide l'élément et les commandes du téléphone, garde la position", async () => {
+    const s = await playing({ store: new FakeStore(ref(43, 3)) });
+    s.player.setSleepTimer(15);
+    s.audio.at(42);
+    s.player.stop();
+    expect(state(s)).toMatchObject({ status: "idle", current: ref(43, 3), positionSeconds: 42, sleepTimer: null, sleepAt: null });
+    expect(s.audio.paused).toBe(true);
+    expect(s.audio.src).toBe("");
+    expect(s.session.metadata).toBeNull();
+    expect(s.session.playbackState).toBe("none");
+    expect(stored(s)).toMatchObject({ book: 43, chapter: 3, time: 42 });
+
+    s.player.play();
+    await flush();
+    s.audio.start();
+    expect(s.audio.currentTime).toBe(42);
+    expect(state(s).status).toBe("playing");
+    expect(s.session.metadata).toMatchObject({ title: "Jean 3" });
+  });
+
+  it("annule un chargement en attente", async () => {
+    const s = setup({ store: new FakeStore(ref(43, 3)) });
+    s.player.open(ref(43, 3));
+    s.player.stop();
+    await flush();
+    expect(state(s).status).toBe("idle");
+    expect(s.audio.paused).toBe(true);
+    expect(s.audio.src).toBe("");
+  });
+
+  it("après la fin d'un chapitre, repart du début", async () => {
+    const s = await playing();
+    s.player.setAutoAdvance(false);
+    s.audio.end();
+    s.player.stop();
+    expect(state(s)).toMatchObject({ status: "idle", positionSeconds: 0 });
+  });
+});
+
 describe("minuterie", () => {
   it.each([15, 30, 45, 60] as const)("met en pause après %i minutes", async (minutes) => {
     const s = await playing();

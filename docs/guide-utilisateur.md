@@ -57,6 +57,15 @@ Pendant la lecture :
 - **Chapitre précédent** et **Chapitre suivant** changent de chapitre.
 - Touchez **Réduire le lecteur**, ou glissez vers le bas, pour revenir à la liste. Le lecteur réduit reste visible en bas de l’écran.
 
+Pour arrêter complètement :
+
+- dans le grand lecteur, touchez **Arrêter l’écoute** ;
+- ou, quand la lecture est en pause, touchez la croix **Fermer la lecture** dans la barre du bas.
+
+Le son s’arrête et la barre disparaît. Votre position est gardée : **Reprendre**, sur l’écran Écouter, repart du même endroit.
+
+Pour quitter l’application elle-même, fermez-la comme les autres applications de votre téléphone.
+
 Pour ouvrir le lecteur en grand, touchez la barre du lecteur réduit, en bas de l’écran. L’application garde votre position. Quand vous revenez, vous reprenez là où vous étiez.
 
 ## Télécharger un livre et l’écouter sans connexion

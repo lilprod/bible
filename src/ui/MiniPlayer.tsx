@@ -1,7 +1,9 @@
 import type { Book, PlayerSnapshot } from "../types";
 import styles from "./MiniPlayer.module.css";
 import { formatRemaining, formatTime, PLAYER_ERROR_TEXT } from "./format";
-import { ChevronDownIcon } from "./icons";
+import { IconButton } from "./Button";
+import { cx } from "./cx";
+import { ChevronDownIcon, CloseIcon } from "./icons";
 import { PlayButton, Transport, type PlayerActions } from "./Transport";
 import { SeekSlider } from "./SeekSlider";
 
@@ -12,10 +14,12 @@ interface MiniPlayerProps {
   hasNext: boolean;
   actions: PlayerActions;
   onExpand: () => void;
+  /** Ferme l'écoute et retire la barre. */
+  onClose: () => void;
 }
 
 /** Barre permanente. Sur mobile : titre et lecture. Sur ordinateur : toutes les commandes courantes. */
-export function MiniPlayer({ book, snapshot, hasPrevious, hasNext, actions, onExpand }: MiniPlayerProps) {
+export function MiniPlayer({ book, snapshot, hasPrevious, hasNext, actions, onExpand, onClose }: MiniPlayerProps) {
   const { status, positionSeconds, durationSeconds, current, rate, error } = snapshot;
   const title = `${book.name} ${current.chapter}`;
   const detail =
@@ -24,6 +28,7 @@ export function MiniPlayer({ book, snapshot, hasPrevious, hasNext, actions, onEx
       : status === "loading"
         ? "Chargement"
         : (formatRemaining(positionSeconds, durationSeconds, rate) ?? (positionSeconds > 0 ? `Arrêté à ${formatTime(positionSeconds)}` : "Prêt à écouter"));
+  const busy = status === "playing" || status === "loading";
   const done = durationSeconds ? Math.min(100, (positionSeconds / durationSeconds) * 100) : 0;
   return (
     <section className={styles.mini} aria-label="Lecteur">
@@ -40,6 +45,10 @@ export function MiniPlayer({ book, snapshot, hasPrevious, hasNext, actions, onEx
         </span>
         <span className="sr-only">. Ouvrir le lecteur</span>
       </button>
+      {/* Seulement à l'arrêt, et jamais à la place de Pause : deux touches rapides ne ferment rien. */}
+      <IconButton label="Fermer la lecture" className={cx(styles.close, busy && styles.held)} onClick={onClose}>
+        <CloseIcon />
+      </IconButton>
       <div className={styles.compact}>
         <PlayButton status={status} onPlay={actions.onPlay} onPause={actions.onPause} />
       </div>

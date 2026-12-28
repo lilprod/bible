@@ -97,6 +97,11 @@ export const ChevronRightIcon = (p: IconProps) => (
     <path d="m9 5 7 7-7 7" />
   </Stroke>
 );
+export const StopIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="6" y="6" width="12" height="12" rx="1.5" />
+  </Stroke>
+);
 export const CheckIcon = (p: IconProps) => (
   <Stroke {...p}>
     <path d="m5 12.5 4.5 4.5L19 7.5" />

@@ -71,6 +71,14 @@
   white-space: nowrap;
 }
 
+.close {
+  flex: none;
+}
+
+.held {
+  display: none;
+}
+
 .extended {
   display: none;
 }
@@ -95,6 +103,14 @@
     align-items: center;
     gap: var(--s5);
     flex: 1;
+  }
+  /* Place gardée : les commandes ne bougent pas quand la croix paraît. */
+  .close {
+    order: 1;
+  }
+  .held {
+    display: grid;
+    visibility: hidden;
   }
   .extended > :last-child {
     flex: 1;

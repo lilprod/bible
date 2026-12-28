@@ -7,6 +7,7 @@ import type { ChapterRef } from "../types";
 import type { PlayerActions } from "../ui/Transport";
 import { createNavigation } from "./navigation";
 import { notice, warnUnsaved } from "./notice";
+import { createPersisted } from "./persisted";
 import { markHeard } from "./plans";
 import { createListenTracker } from "./progress";
 import { commandFor } from "./selectors";
@@ -37,6 +38,12 @@ if (typeof BroadcastChannel !== "undefined") {
 export const errorClosed = createValue(false);
 player.subscribe(() => {
   if (player.getSnapshot().error === null) errorClosed.set(false);
+});
+
+/** Écoute fermée à la main : la barre du lecteur reste cachée, même après réouverture, jusqu'à la prochaine écoute. */
+export const playerClosed = createPersisted("bible-audio-lecteur-ferme", (data) => data === true);
+player.subscribe(() => {
+  if (playerClosed.get() && player.getSnapshot().status !== "idle") playerClosed.update(() => false);
 });
 
 export const navigation = createNavigation(window);
@@ -76,6 +83,12 @@ export const playerActions: PlayerActions = {
   onSkip: player.skip,
   onSeek: player.seekTo,
 };
+
+/** Coupe le son et retire la barre. La position reste : « Reprendre » repart au même endroit. */
+export function stopListening(): void {
+  playerClosed.update(() => true);
+  player.stop();
+}
 
 export function playChapter(ref: ChapterRef): void {
   const command = commandFor(player.getSnapshot(), ref);

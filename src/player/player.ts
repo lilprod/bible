@@ -371,6 +371,25 @@ export function createPlayer(options: PlayerOptions): Player {
     save();
   }
 
+  function stop(): void {
+    generation += 1;
+    clearSleep();
+    const position = finished ? 0 : resumable(time(), snapshot.durationSeconds);
+    wanted = false;
+    finished = false;
+    ready = false;
+    source = "none";
+    audio.pause();
+    setSource(null);
+    set({ status: "idle", error: null, positionSeconds: position });
+    save();
+    media((s) => {
+      s.metadata = null;
+      s.playbackState = "none";
+    });
+    media((s) => s.setPositionState());
+  }
+
   function go(ref: ChapterRef | undefined): void {
     if (ref !== undefined) load(ref, 0, wanted, true);
   }
@@ -554,6 +573,7 @@ export function createPlayer(options: PlayerOptions): Player {
       }),
     play: () => batch(play),
     pause: () => batch(pause),
+    stop: () => batch(stop),
     retry: () =>
       batch(() => {
         if (snapshot.status === "error") play();

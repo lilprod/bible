@@ -45,6 +45,8 @@ export interface Player {
   open(ref: ChapterRef, atSeconds?: number): void;
   play(): void;
   pause(): void;
+  /** Ferme l'écoute : plus de son, ni source, ni minuterie, ni commandes du téléphone. La position reste. */
+  stop(): void;
   /** Relance le chapitre en erreur, à la même position. */
   retry(): void;
   next(): void;

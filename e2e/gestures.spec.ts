@@ -77,13 +77,14 @@ test("téléphone couché : toutes les commandes du lecteur sont visibles", asyn
   await playing(page);
   await openPlayer(page);
   for (const [width, height] of [
+    [568, 320],
     [667, 375],
     [844, 390],
     [932, 430],
   ] as const) {
     await page.setViewportSize({ width, height });
     const player = fullPlayer(page);
-    for (const name of ["Réduire le lecteur", "Pause", "Chapitre suivant", /^Vitesse/, /^Minuterie/]) {
+    for (const name of ["Réduire le lecteur", "Pause", "Chapitre suivant", /^Vitesse/, /^Minuterie/, "Arrêter l’écoute"]) {
       await expect(player.getByRole("button", { name })).toBeInViewport({ ratio: 1 });
     }
     await expect(player.getByRole("switch")).toBeInViewport({ ratio: 1 });

@@ -2,7 +2,7 @@ import { useState, useSyncExternalStore } from "react";
 import { useDownloads, useFavorites, usePlayer, useReadyCount, useSleepLeft } from "../app/hooks";
 import { addBookmark, bookmarks, type Bookmark } from "../app/kept";
 import { DOWNLOADS } from "../app/routes";
-import { errorClosed, favorites, hasStarted, navigation, notice, player, playerActions } from "../app/services";
+import { errorClosed, favorites, hasStarted, navigation, notice, player, playerActions, playerClosed, stopListening } from "../app/services";
 import { catalog } from "../data";
 import { chapterStatus, downloadOf, FullPlayer, MiniPlayer, Notice, PLAYER_ERROR_TEXT } from "../ui";
 import { BookmarkDialog } from "./Bookmarks";
@@ -13,12 +13,25 @@ const neighbours = (ref: Parameters<typeof catalog.next>[0]) => ({
   hasNext: catalog.next(ref) !== undefined,
 });
 
+/** Le bouton touché disparaît avec la barre : le focus revient au contenu. */
+function closeBar(): void {
+  stopListening();
+  document.getElementById("contenu")?.focus({ preventScroll: true });
+}
+
+/** Barre du lecteur : dès la première écoute, sauf si la personne l'a fermée. */
+export function useBarShown(): boolean {
+  const closed = useSyncExternalStore(playerClosed.subscribe, playerClosed.get);
+  const idle = usePlayer((s) => s.status === "idle");
+  return usePlayer(hasStarted) && !(closed && idle);
+}
+
 function Mini() {
   const snapshot = usePlayer((s) => s);
   const book = catalog.book(snapshot.current.book);
   if (!book) return null;
   return (
-    <MiniPlayer book={book} snapshot={snapshot} {...neighbours(snapshot.current)} actions={playerActions} onExpand={navigation.openPlayer} />
+    <MiniPlayer book={book} snapshot={snapshot} {...neighbours(snapshot.current)} actions={playerActions} onExpand={navigation.openPlayer} onClose={closeBar} />
   );
 }
 
@@ -43,7 +56,7 @@ export function useShownError() {
 
 /** En bas de l'écran : messages à voir où que l'on soit, puis le mini-lecteur. */
 export function PlayerDock() {
-  const started = usePlayer(hasStarted);
+  const shown = useBarShown();
   const error = useShownError();
   const action = useErrorAction();
   const message = useSyncExternalStore(notice.subscribe, notice.get);
@@ -60,7 +73,7 @@ export function PlayerDock() {
           <Notice title={PLAYER_ERROR_TEXT[error].title} text={error === "offline" ? undefined : PLAYER_ERROR_TEXT[error].text} {...action} onClose={() => errorClosed.set(true)} />
         </div>
       )}
-      {started && <Mini />}
+      {shown && <Mini />}
     </>
   );
 }
@@ -94,6 +107,10 @@ export function FullPlayerPanel({ open }: { open: boolean }) {
       onRate={player.setRate}
       onAutoAdvance={player.setAutoAdvance}
       onSleepTimer={player.setSleepTimer}
+      onStop={() => {
+        stopListening();
+        navigation.closePlayer();
+      }}
       onBookmark={() => {
         const now = player.getSnapshot();
         setAdded(addBookmark(now.current, now.positionSeconds));
