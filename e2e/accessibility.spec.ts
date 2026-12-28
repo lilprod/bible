@@ -20,7 +20,7 @@ type Check = (page: Page, state: string) => Promise<void>;
 
 /** Chaque parcours amène l'application dans des états, et les fait contrôler. */
 const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<void>> = {
-  "écrans, lecteur et dialogues": async (page, _mp3, check) => {
+  "accueil, lecteur et dialogues": async (page, _mp3, check) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "La Bible à écouter" })).toBeVisible();
     await check(page, "première visite");
@@ -31,7 +31,6 @@ const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<
     await playing(page);
     const player = fullPlayer(page);
     await check(page, "lecteur");
-    await press(player.getByRole("button", { name: "Favori" }));
     await press(player.getByRole("button", { name: /^Vitesse/ }));
     await check(page, "vitesse");
     await page.keyboard.press("Escape");
@@ -39,7 +38,14 @@ const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<
     await press(page.getByRole("button", { name: "Dans 15 minutes" }));
     await press(player.getByRole("button", { name: /^Minuterie/ }));
     await check(page, "minuterie");
-    await page.keyboard.press("Escape");
+  },
+
+  écrans: async (page, _mp3, check) => {
+    await page.goto("/");
+    await press(page.getByRole("button", { name: "Écouter Genèse 1" }));
+    await playing(page);
+    const player = fullPlayer(page);
+    await press(player.getByRole("button", { name: "Favori" }));
     await press(player.getByRole("button", { name: "Réduire le lecteur" }));
     await expect(player).toBeHidden();
     await check(page, "écouter, reprise et favoris");
@@ -53,7 +59,7 @@ const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<
     await check(page, "téléchargements vides");
   },
 
-  "préférences, marque-pages et plan": async (page, _mp3, check) => {
+  "plan, marque-page et progression": async (page, _mp3, check) => {
     await page.goto("/");
     await press(page.getByRole("button", { name: /Choisir un plan/ }));
     await check(page, "choix du plan");
@@ -75,7 +81,22 @@ const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<
     await check(page, "livre écouté et favori");
     await press(page.getByRole("button", { name: "Remettre à zéro" }));
     await check(page, "remise à zéro");
-    await page.keyboard.press("Escape");
+  },
+
+  "préférences enregistrées": async (page, _mp3, check) => {
+    await page.addInitScript(() => {
+      const now = Math.floor(Date.now() / 1000);
+      const mark = { id: "a", ref: { book: 40, chapter: 5 }, seconds: 12, note: "Une note assez longue pour passer à la ligne sur un petit écran" };
+      const values = {
+        "bible-audio": { book: 40, chapter: 1, time: 3, speed: 1, auto: true, listened: true },
+        "bible-audio-livres-favoris": [40],
+        "bible-audio-marque-pages": [mark, { ...mark, id: "b", note: "" }],
+        "bible-audio-progression": { "40/1": now, "40/2": now },
+        "bible-audio-plan": { id: "evangiles", startedAt: now - 60 },
+      };
+      for (const [key, value] of Object.entries(values)) localStorage.setItem(key, JSON.stringify(value));
+    });
+    await page.goto("/");
     await press(tab(page, "Bibliothèque"));
     await expect(page.getByRole("heading", { name: "Livres favoris" })).toBeVisible();
     await check(page, "bibliothèque avec favoris et progression");
