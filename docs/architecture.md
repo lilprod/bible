@@ -44,6 +44,11 @@ aux favoris, ni à la position. Elle s'applique après accord de l'utilisateur, 
 Le serveur de WordProject n'envoie pas CORS : l'application ne peut pas y télécharger. Il faut
 un stockage à nous, qui envoie `Access-Control-Allow-Origin`, accepte Range et sert `audio/mpeg`.
 
+WordProject propose aussi une archive ZIP par livre :
+`https://www.wordproaudio.net/bibles/app/audio/7_{livre}.zip` (Genèse : 43,6 Mo). Elle n'envoie
+pas CORS non plus, donc l'application ne peut pas la récupérer. Elle sert à remplir notre
+hébergement en 66 fichiers au lieu de 1 189.
+
 ## Droits
 
 Le 28 décembre 2026, le porteur du projet a indiqué avoir l'accord de WordProject. L'accord
