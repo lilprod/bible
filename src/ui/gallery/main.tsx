@@ -97,9 +97,9 @@ function startSnapshot(): PlayerSnapshot {
     case "premiere-visite":
       return snapshotFor({ book: 1, chapter: 1 });
     case "erreur":
-      return snapshotFor({ book: PSAUMES, chapter: 23 }, { status: "error", error: "unavailable", durationSeconds: null });
+      return snapshotFor({ book: PSAUMES, chapter: 23 }, { status: "error", error: "unavailable" });
     case "chargement":
-      return snapshotFor({ book: JEAN, chapter: 4 }, { status: "loading", durationSeconds: null });
+      return snapshotFor({ book: JEAN, chapter: 4 }, { status: "loading" });
     case "titre-long":
       return snapshotFor({ book: 52, chapter: 4 }, { status: "playing", positionSeconds: 41 });
     default:

@@ -7,7 +7,7 @@ Application web installable (PWA) qui lit la Bible audio en français sans conne
 | Dossier | Rôle | Sous-projet | Peut importer |
 |---|---|---|---|
 | `src/types/` | Contrats entre modules | 0 | rien |
-| `src/data/` | Livres, chapitres, tailles des MP3 | 1 | types |
+| `src/data/` | Livres, chapitres, tailles, durées et adresses des MP3 | 1 | types |
 | `src/ui/`, `src/styles/` | Design system, composants sans logique métier | 2 | types |
 | `src/offline/` | File de téléchargement, stockage, service worker | 3 | types, data |
 | `src/player/` | Lecture, reprise, minuterie, favoris | 4 | types, data |

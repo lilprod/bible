@@ -106,7 +106,7 @@ export function FullPlayer(props: FullPlayerProps) {
         </div>
       </div>
       <RatePicker open={picker === "rate"} rate={rate} onChoose={props.onRate} onClose={() => setPicker(null)} />
-      <SleepTimerPicker open={picker === "timer"} left={sleepLeft} onChoose={props.onSleepTimer} onClose={() => setPicker(null)} />
+      <SleepTimerPicker open={picker === "timer"} left={sleepLeft} chosen={snapshot.sleepTimer} onChoose={props.onSleepTimer} onClose={() => setPicker(null)} />
     </Dialog>
   );
 }

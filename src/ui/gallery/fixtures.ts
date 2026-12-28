@@ -56,16 +56,15 @@ export const FULL: ReadonlyMap<ChapterKey, ChapterDownload> = new Map([
 ]);
 
 export function snapshotFor(ref: ChapterRef, change: Partial<PlayerSnapshot> = {}): PlayerSnapshot {
-  // 24 kbit/s : débit de l'enregistrement de Jean, d'où une durée vraisemblable.
-  const duration = Math.round((catalog.sizeOf(ref) * 8) / 24_000);
   return {
     current: ref,
     status: "paused",
     error: null,
     positionSeconds: 0,
-    durationSeconds: duration,
+    durationSeconds: catalog.durationOf(ref),
     rate: 1,
     autoAdvance: true,
+    sleepTimer: null,
     sleepAt: null,
     ...change,
   };

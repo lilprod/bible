@@ -1,8 +1,12 @@
 import type { Book, BookId, Catalog, ChapterKey, ChapterRef, Testament } from "../types/catalog";
+import durationsJson from "./durations.json";
 import sizesJson from "./sizes.json";
 
 /** Tailles mesurées par scripts/measure-sizes.mjs : clé = numéro du livre. */
 const SIZES: Readonly<Record<string, readonly number[]>> = sizesJson;
+
+/** Durées en secondes, calculées depuis les en-têtes des MP3 : même forme que SIZES. */
+const DURATIONS: Readonly<Record<string, readonly number[]>> = durationsJson;
 
 /** Nom et section de chaque livre, dans l'ordre (position + 1 = numéro du livre). Source : legacy/books.js. */
 const TABLE: ReadonlyArray<readonly [name: string, section: string]> = [
@@ -81,17 +85,17 @@ function testamentOf(id: BookId): Testament {
   return id <= OLD_TESTAMENT_LAST ? "ancien" : "nouveau";
 }
 
-function sizesFor(id: BookId): readonly number[] {
-  const sizes = SIZES[String(id)];
-  if (sizes === undefined) {
-    throw new Error(`src/data/sizes.json : aucune taille pour le livre ${id}`);
+function valuesFor(table: Readonly<Record<string, readonly number[]>>, id: BookId): readonly number[] {
+  const values = table[String(id)];
+  if (values === undefined) {
+    throw new Error(`src/data : aucune mesure pour le livre ${id}`);
   }
-  return sizes;
+  return values;
 }
 
 const books: readonly Book[] = TABLE.map(([name, section], index) => {
   const id = index + 1;
-  return { id, name, testament: testamentOf(id), section, sizes: sizesFor(id) };
+  return { id, name, testament: testamentOf(id), section, sizes: valuesFor(SIZES, id), durations: valuesFor(DURATIONS, id) };
 });
 
 const totalChapters = books.reduce((sum, book) => sum + book.sizes.length, 0);
@@ -110,15 +114,15 @@ function isValid(ref: ChapterRef): boolean {
   return book !== undefined && Number.isInteger(ref.chapter) && ref.chapter >= 1 && ref.chapter <= book.sizes.length;
 }
 
-function chapterSize(ref: ChapterRef): number {
+function chapterValue(ref: ChapterRef, values: "sizes" | "durations"): number {
   if (!isValid(ref)) {
     throw new RangeError(`Chapitre inexistant : ${ref.book}/${ref.chapter}`);
   }
-  const size = bookAt(ref.book)?.sizes[ref.chapter - 1];
-  if (size === undefined) {
+  const value = bookAt(ref.book)?.[values][ref.chapter - 1];
+  if (value === undefined) {
     throw new RangeError(`Chapitre inexistant : ${ref.book}/${ref.chapter}`);
   }
-  return size;
+  return value;
 }
 
 export const catalog: Catalog = {
@@ -164,7 +168,11 @@ export const catalog: Catalog = {
   },
 
   sizeOf(ref: ChapterRef): number {
-    return chapterSize(ref);
+    return chapterValue(ref, "sizes");
+  },
+
+  durationOf(ref: ChapterRef): number {
+    return chapterValue(ref, "durations");
   },
 
   label(ref: ChapterRef): string {

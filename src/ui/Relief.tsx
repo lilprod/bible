@@ -73,7 +73,7 @@ interface BookReliefProps {
 export function BookRelief({ book, chapter = null, isReady, size }: BookReliefProps) {
   return (
     <Relief
-      values={book.sizes}
+      values={book.durations}
       current={chapter === null ? null : chapter - 1}
       solid={isReady && ((index) => isReady(index + 1))}
       size={size}

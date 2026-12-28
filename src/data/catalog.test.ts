@@ -99,6 +99,15 @@ describe("catalog : taille et libellé", () => {
     expect(catalog.sizeOf(ref(43, 3))).toBe(catalog.book(43)?.sizes[2]);
   });
 
+  it("durationOf donne la durée réelle, pour tous les chapitres", () => {
+    expect(catalog.durationOf(ref(1, 1))).toBe(349);
+    expect(() => catalog.durationOf(ref(1, 51))).toThrow(RangeError);
+    for (const book of catalog.books) {
+      expect(book.durations).toHaveLength(book.sizes.length);
+      expect(book.durations.every((seconds) => Number.isInteger(seconds) && seconds > 0)).toBe(true);
+    }
+  });
+
   it("sizeOf lève une RangeError pour un chapitre inexistant", () => {
     expect(() => catalog.sizeOf(ref(1, 51))).toThrow(RangeError);
     expect(() => catalog.sizeOf(ref(0, 1))).toThrow(RangeError);

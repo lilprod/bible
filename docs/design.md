@@ -9,7 +9,7 @@
 
 ## Élément mémorable : le relief
 
-Un trait par chapitre (hauteur : taille du MP3), ou par livre pour la Bible entière (hauteur : nombre
+Un trait par chapitre (hauteur : durée du chapitre), ou par livre pour la Bible entière (hauteur : nombre
 de chapitres). Chaque livre a donc sa silhouette, qui remplace une couverture. Les hauteurs suivent
 la racine carrée des valeurs, pour que les petits livres restent visibles.
 

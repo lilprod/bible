@@ -90,11 +90,13 @@ interface SleepTimerPickerProps {
   open: boolean;
   /** Minutes restantes, « end-of-chapter », ou `null` si la minuterie est arrêtée. */
   left: SleepLeft;
+  /** Option cochée. */
+  chosen: SleepTimer | null;
   onChoose: (timer: SleepTimer | null) => void;
   onClose: () => void;
 }
 
-export function SleepTimerPicker({ open, left, onChoose, onClose }: SleepTimerPickerProps) {
+export function SleepTimerPicker({ open, left, chosen, onChoose, onClose }: SleepTimerPickerProps) {
   const options = left === null ? TIMERS : [...TIMERS, { value: "off" as const, label: "Désactiver la minuterie" }];
   return (
     <ChoiceDialog
@@ -102,7 +104,7 @@ export function SleepTimerPicker({ open, left, onChoose, onClose }: SleepTimerPi
       title="Arrêter la lecture"
       intro={typeof left === "number" ? `La lecture s’arrêtera dans ${left}\u00a0min.` : undefined}
       options={options}
-      value={left === "end-of-chapter" ? left : null}
+      value={chosen}
       onChoose={(value) => onChoose(value === "off" ? null : value)}
       onClose={onClose}
     />

@@ -23,6 +23,8 @@ export interface Book {
    * Sa longueur est le nombre de chapitres.
    */
   readonly sizes: readonly number[];
+  /** Durée en secondes de chaque MP3, dans le même ordre que `sizes`. */
+  readonly durations: readonly number[];
 }
 
 /** Implémenté par `src/data` (sous-projet 1), sans dépendance au navigateur. */
@@ -40,6 +42,8 @@ export interface Catalog {
   previous(ref: ChapterRef): ChapterRef | undefined;
   /** Taille attendue du MP3. Lève une RangeError si le chapitre n'existe pas. */
   sizeOf(ref: ChapterRef): number;
+  /** Durée en secondes, connue sans charger le MP3. Lève une RangeError si le chapitre n'existe pas. */
+  durationOf(ref: ChapterRef): number;
   /** « Jean 3 ». Lève une RangeError si le chapitre n'existe pas. */
   label(ref: ChapterRef): string;
   toKey(ref: ChapterRef): ChapterKey;

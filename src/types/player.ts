@@ -18,10 +18,12 @@ export interface PlayerSnapshot {
   /** Renseigné seulement quand `status` vaut « error ». */
   readonly error: PlayerError | null;
   readonly positionSeconds: number;
-  /** `null` tant que le fichier n'est pas chargé. */
-  readonly durationSeconds: number | null;
+  /** Durée du catalogue, remplacée par celle du fichier une fois chargé. */
+  readonly durationSeconds: number;
   readonly rate: PlaybackRate;
   readonly autoAdvance: boolean;
+  /** Choix en cours, ou `null` sans minuterie. */
+  readonly sleepTimer: SleepTimer | null;
   /** Heure d'arrêt en millisecondes (Date.now()), « end-of-chapter », ou `null`. */
   readonly sleepAt: number | "end-of-chapter" | null;
 }

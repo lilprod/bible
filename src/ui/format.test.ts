@@ -27,7 +27,7 @@ describe("textes affichés", () => {
 });
 
 describe("résumé d'un livre", () => {
-  const book: Book = { id: 8, name: "Ruth", testament: "ancien", section: "Livres historiques", sizes: [10, 20, 30] };
+  const book: Book = { id: 8, name: "Ruth", testament: "ancien", section: "Livres historiques", sizes: [10, 20, 30], durations: [1, 2, 3] };
   const of = (...states: ChapterDownload[]) =>
     summarizeBook(book, new Map(states.map((s, i) => [`8/${i + 1}` as ChapterKey, s])));
   const ready = { status: "ready" } as const;
