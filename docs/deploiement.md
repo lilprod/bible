@@ -58,7 +58,7 @@ L’application lit les MP3 depuis l’adresse `{VITE_AUDIO_BASE_URL}/{livre}/{c
 
 ### Règles CORS
 
-Le téléchargement des livres passe par `fetch`, qui exige CORS. Dans le bucket, ouvrez les réglages CORS (menu Paramètres du bucket dans R2) et donnez une règle de ce type :
+Le téléchargement des livres passe par `fetch`, qui exige CORS. Aujourd’hui, le bucket accepte toutes les origines : rien à changer pour les essais. Pour limiter l’accès à votre site, ouvrez dans le bucket les réglages CORS (menu Paramètres du bucket dans R2) et donnez une règle de ce type :
 
 ```json
 [

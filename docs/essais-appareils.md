@@ -1,0 +1,34 @@
+# Essais sur de vrais appareils
+
+Tout le reste est vérifié automatiquement, dans Chromium seulement. Ces points demandent un vrai téléphone ou un vrai ordinateur, et l’application en ligne. Cochez au fur et à mesure ; notez l’appareil et sa version en cas d’échec.
+
+## iPhone, à faire en premier
+
+- [ ] Dans Safari : la première écoute part en un seul toucher.
+- [ ] Installer par Partager, puis « Sur l’écran d’accueil ». L’icône et le nom sont justes.
+- [ ] Dans l’application installée : télécharger Ruth, passer en mode avion, fermer complètement l’application, la rouvrir, écouter Ruth et se déplacer dans le chapitre.
+- [ ] **Écran verrouillé** : lancer Ruth 1 et laisser finir. Ruth 2 s’enchaîne, en ligne puis en mode avion.
+- [ ] Les commandes de l’écran verrouillé marchent : pause, lecture, chapitre suivant.
+- [ ] Minuterie de 15 minutes et « À la fin du chapitre », écran verrouillé.
+- [ ] Un appel entrant ou un casque débranché met en pause. La lecture ne repart pas toute seule.
+- [ ] Un chapitre écouté écran verrouillé est bien noté comme écouté.
+- [ ] Glisser depuis le bord gauche avec « Vitesse » ouvert : l’application reste utilisable.
+- [ ] Télécharger un gros livre (Psaumes), verrouiller l’écran une minute, revenir : le téléchargement continue sans refaire les chapitres finis.
+
+## Android (Chrome)
+
+- [ ] Le bouton « Installer » propose l’installation.
+- [ ] Mode avion après téléchargement, fermeture et réouverture.
+- [ ] Écran verrouillé, enchaînement et commandes.
+- [ ] Bouton Retour : il ferme le choix ouvert, puis le lecteur, puis revient à l’écran précédent.
+
+## Ordinateur
+
+- [ ] Windows, Chrome ou Edge : installer, écouter, télécharger, couper le réseau.
+- [ ] Mac, Safari : « Ajouter au Dock », puis les mêmes essais.
+
+## Partout
+
+- [ ] Wi-Fi sans internet : un message arrive après 20 secondes environ, et un réseau lent ne le déclenche pas à tort.
+- [ ] Mise à jour : après une nouvelle publication, « Mettre à jour » garde les livres, les favoris, les marque-pages et le plan.
+- [ ] VoiceOver (iPhone) ou TalkBack (Android) : lecteur, grille des chapitres, confirmation de suppression.
