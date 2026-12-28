@@ -1,0 +1,245 @@
+import type { Page } from "@playwright/test";
+import {
+  chapter,
+  download,
+  downloadButton,
+  expect,
+  fullPlayer,
+  openPlayer,
+  playing,
+  press,
+  removeButton,
+  tab,
+  test,
+} from "./support/app";
+import { audit, layout } from "./support/audit";
+import type { Mp3Host } from "./support/mp3";
+import { copySite } from "./support/site";
+
+type Check = (page: Page, state: string) => Promise<void>;
+
+/** Chaque parcours amène l'application dans des états, et les fait contrôler. */
+const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<void>> = {
+  "écrans, lecteur et dialogues": async (page, _mp3, check) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "La Bible à écouter" })).toBeVisible();
+    await check(page, "première visite");
+    await press(page.getByRole("button", { name: "Installer" }));
+    await check(page, "guide d'installation");
+    await page.keyboard.press("Escape");
+    await press(page.getByRole("button", { name: "Écouter Genèse 1" }));
+    await playing(page);
+    const player = fullPlayer(page);
+    await check(page, "lecteur");
+    await press(player.getByRole("button", { name: "Favori" }));
+    await press(player.getByRole("button", { name: /^Vitesse/ }));
+    await check(page, "vitesse");
+    await page.keyboard.press("Escape");
+    await press(player.getByRole("button", { name: /^Minuterie/ }));
+    await press(page.getByRole("button", { name: "Dans 15 minutes" }));
+    await press(player.getByRole("button", { name: /^Minuterie/ }));
+    await check(page, "minuterie");
+    await page.keyboard.press("Escape");
+    await press(player.getByRole("button", { name: "Réduire le lecteur" }));
+    await expect(player).toBeHidden();
+    await check(page, "écouter, reprise et favoris");
+    await press(tab(page, "Bibliothèque"));
+    await check(page, "bibliothèque");
+    await page.goto("/#livre/19");
+    await expect(page.getByRole("heading", { name: "Psaumes" })).toBeVisible();
+    await check(page, "livre en ligne");
+    await page.goto("/#telechargements");
+    await expect(page.getByRole("heading", { name: "Écoutez sans connexion" })).toBeVisible();
+    await check(page, "téléchargements vides");
+  },
+
+  téléchargements: async (page, mp3, check) => {
+    mp3.hold = (key) => key !== "8/1";
+    await page.goto("/#livre/8");
+    await press(downloadButton(page));
+    await expect(chapter(page, "Ruth 1")).toHaveAccessibleName(/disponible hors ligne/);
+    await check(page, "livre en cours de téléchargement");
+    await press(tab(page, "Téléchargements"));
+    await check(page, "téléchargements en cours");
+    await press(page.getByRole("button", { name: "Mettre en pause" }));
+    await check(page, "téléchargements en pause");
+    await page.goto("/#livre/8");
+    await expect(page.getByRole("button", { name: "Reprendre", exact: true })).toBeVisible();
+    await check(page, "livre en pause");
+    mp3.hold = () => false;
+    await press(page.getByRole("button", { name: "Reprendre", exact: true }));
+    await expect(page.getByText(/^Disponible hors ligne, /)).toBeVisible();
+    await check(page, "livre téléchargé");
+    await press(tab(page, "Téléchargements"));
+    await check(page, "téléchargements prêts");
+    await press(removeButton(page, "Ruth"));
+    await check(page, "confirmation de suppression");
+  },
+
+  "hors ligne et échecs": async (page, mp3, check) => {
+    await download(page, 64);
+    // Un MP3 effacé par le navigateur : livre en échec au redémarrage.
+    await download(page, 8);
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          const open = indexedDB.open("bible-audio");
+          open.onsuccess = () => {
+            const write = open.result.transaction("audio", "readwrite");
+            write.objectStore("audio").delete("8/2");
+            write.oncomplete = () => resolve();
+          };
+        }),
+    );
+    await page.reload();
+    await expect(page.getByText(/Le navigateur a effacé des chapitres/)).toBeVisible();
+    await expect(removeButton(page, "Ruth")).toBeVisible();
+    await check(page, "livre en échec");
+    await page.goto("/#telechargements");
+    await expect(removeButton(page, "Ruth")).toBeVisible();
+    await check(page, "téléchargements en échec");
+    await mp3.setOffline(true);
+    await page.goto("/#livre/1");
+    await chapter(page, "Genèse 5").click({ force: true });
+    await expect(page.getByRole("alert")).toBeVisible();
+    await check(page, "livre hors ligne avec erreur");
+    await openPlayer(page);
+    await check(page, "lecteur en erreur");
+    await page.keyboard.press("Escape");
+    await press(tab(page, "Bibliothèque"));
+    await check(page, "bibliothèque hors ligne");
+  },
+
+  "stockage plein": async (page, _mp3, check) => {
+    await page.addInitScript(() => {
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function (...args) {
+        if (this.name === "audio") throw new DOMException("plein", "QuotaExceededError");
+        return put.apply(this, args);
+      };
+    });
+    await page.goto("/#livre/64");
+    await press(downloadButton(page));
+    await expect(page.getByRole("alert")).toBeVisible();
+    await check(page, "livre, stockage plein");
+    await page.goto("/#telechargements");
+    await expect(page.getByRole("alert")).toBeVisible();
+    await check(page, "téléchargements, stockage plein");
+  },
+
+  "sans base de données": async (page, _mp3, check) => {
+    await page.addInitScript(() => {
+      IDBFactory.prototype.open = () => {
+        throw new DOMException("refus", "SecurityError");
+      };
+    });
+    await page.goto("/#telechargements");
+    await expect(page.getByRole("alert")).toBeVisible();
+    await check(page, "téléchargements indisponibles");
+    await page.goto("/#livre/8");
+    await check(page, "livre sans téléchargement");
+  },
+
+  "nouvelle version": async (page, _mp3, check) => {
+    const site = await copySite();
+    try {
+      await page.goto(site.url);
+      await page.evaluate(async () => void (await navigator.serviceWorker.ready));
+      await page.reload();
+      await site.release();
+      await page.reload();
+      await expect(page.getByText("Nouvelle version disponible.")).toBeVisible();
+      await check(page, "mise à jour proposée");
+    } finally {
+      await site.close();
+    }
+  },
+};
+
+for (const [name, tour] of Object.entries(TOURS)) {
+  test(`axe, cibles et largeur : ${name}`, async ({ page, mp3 }) => {
+    await tour(page, mp3, audit);
+  });
+
+  // 1280 px de large à 400 % de zoom, soit 320 px : la mise en page suit, sans rien couper.
+  test(`à 320 px : ${name}`, async ({ page, mp3 }, info) => {
+    test.skip(info.project.name !== "mobile", "même largeur dans les deux projets");
+    await page.setViewportSize({ width: 320, height: 640 });
+    await tour(page, mp3, layout);
+  });
+}
+
+/** Zoom du navigateur : moins de pixels CSS. À 200 % et 400 %, rien ne déborde ni ne disparaît. */
+test("zoom 200 % et 400 % : lecteur utilisable", async ({ page }, info) => {
+  test.skip(info.project.name !== "ordinateur", "le zoom concerne la fenêtre d'ordinateur");
+  await page.goto("/#livre/8");
+  await press(chapter(page, "Ruth 1"));
+  await playing(page);
+  for (const [width, height] of [
+    [640, 400],
+    [320, 256],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await layout(page, `livre à ${width}×${height}`);
+    // Le contenu garde de la place entre les barres fixes, et le dernier élément reste atteignable.
+    const last = page.locator("#contenu li button").last();
+    await last.focus();
+    await expect(last).toBeInViewport({ ratio: 1 });
+    expect(await last.evaluate((e) => {
+      const { x, y, width: w, height: h } = e.getBoundingClientRect();
+      return e.contains(document.elementFromPoint(x + w / 2, y + h / 2));
+    })).toBe(true);
+    const player = await openPlayer(page);
+    await layout(page, `lecteur à ${width}×${height}`);
+    for (const name of ["Réduire le lecteur", "Pause", "Chapitre suivant"]) {
+      const control = player.getByRole("button", { name });
+      await control.scrollIntoViewIfNeeded();
+      await expect(control).toBeInViewport({ ratio: 1 });
+    }
+    await page.keyboard.press("Escape");
+    await expect(player).toBeHidden();
+  }
+});
+
+test("texte agrandi à 200 % : rien ne déborde", async ({ page }) => {
+  for (const address of ["/", "/#bibliotheque", "/#livre/46", "/#telechargements"]) {
+    await page.goto(address);
+    await page.addStyleTag({ content: ":root { font-size: 200% }" });
+    await layout(page, `texte à 200 %, ${address}`);
+  }
+});
+
+test("mouvement réduit : ni transition ni défilement animé", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await press(page.getByRole("button", { name: "Écouter Genèse 1" }));
+  await expect(fullPlayer(page)).toBeVisible();
+  const moving = await page.evaluate(() =>
+    [...document.querySelectorAll("*")]
+      .filter((element) => {
+        const style = getComputedStyle(element);
+        const seconds = (list: string) => list.split(",").some((value) => parseFloat(value) > 0.001);
+        return seconds(style.transitionDuration) || seconds(style.animationDuration);
+      })
+      .map((element) => `${element.tagName}.${element.getAttribute("class")}`),
+  );
+  expect(moving).toEqual([]);
+});
+
+test("ordre du focus : celui de la lecture, et le lecteur retient le focus", async ({ page }) => {
+  await page.goto("/");
+  expect(await page.locator("[tabindex]:not([tabindex='0']):not([tabindex='-1'])").count()).toBe(0);
+  await press(page.getByRole("button", { name: "Écouter Genèse 1" }));
+  const player = fullPlayer(page);
+  await expect(player.getByRole("button", { name: "Réduire le lecteur" })).toBeFocused();
+  for (let i = 0; i < 16; i++) {
+    await page.keyboard.press("Tab");
+    // « body » : le focus passe par les commandes du navigateur, jamais par la page sous le lecteur.
+    expect(
+      await page.evaluate(() => {
+        const focused = document.activeElement;
+        return focused === document.body || !!focused?.closest("dialog");
+      }),
+    ).toBe(true);
+  }
+});
