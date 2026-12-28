@@ -1,0 +1,36 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+}
+
+.welcome {
+  font-size: clamp(3rem, 1.2rem + 9vw, 9rem);
+  line-height: 1;
+  letter-spacing: var(--track-title);
+}
+
+.meta {
+  max-width: 34rem;
+  color: var(--ink-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s2);
+}
+
+.second {
+  min-height: 3.75rem;
+}
+
+@media (min-width: 56rem) {
+  .hero {
+    gap: var(--s6);
+  }
+  .meta {
+    font-size: var(--text-l);
+  }
+}

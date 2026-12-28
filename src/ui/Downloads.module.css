@@ -1,0 +1,127 @@
+.control {
+  display: grid;
+  justify-items: start;
+  gap: var(--s2);
+}
+
+.tall {
+  min-height: 3.75rem;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--s4);
+  width: 100%;
+}
+
+.help {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.bar {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: var(--r-full);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ink);
+  transition: width var(--slow) var(--ease);
+}
+
+.row {
+  display: grid;
+  grid-template: "name action" auto "state action" auto "bar bar" auto / 1fr auto;
+  align-items: center;
+  column-gap: var(--s3);
+  padding-block: var(--s2);
+  border-top: 1px solid var(--line);
+}
+
+.name {
+  grid-area: name;
+  justify-self: start;
+  min-width: 3rem;
+  min-height: 2.75rem;
+  font-size: var(--text-l);
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  text-align: start;
+}
+
+.state {
+  grid-area: state;
+  padding-bottom: var(--s2);
+  font-size: var(--text-s);
+  line-height: 1.4;
+}
+
+.action {
+  grid-area: action;
+  margin-inline-end: calc(-1 * var(--s3));
+}
+
+.rowBar {
+  grid-area: bar;
+  padding-block: var(--s1) var(--s3);
+}
+
+@media (hover: hover) {
+  .name:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+}
+
+.gauge {
+  display: grid;
+  gap: var(--s2);
+}
+
+.used {
+  color: var(--ink-2);
+}
+
+.used strong {
+  color: var(--ink);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: var(--track-tight);
+  margin-inline-end: 0.15em;
+}
+
+.space {
+  height: 0.75rem;
+  border-radius: var(--r-full);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  overflow: hidden;
+}
+
+.space span {
+  display: block;
+  min-width: 0.75rem;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ink);
+}
+
+@media (forced-colors: active) {
+  .bar,
+  .space {
+    border: 1px solid;
+  }
+  .bar span,
+  .space span {
+    background: Highlight;
+  }
+}

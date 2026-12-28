@@ -1,0 +1,14 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--ink-2);
+}
+
+.label svg {
+  flex: none;
+}
+
+.strong {
+  color: var(--ink);
+}

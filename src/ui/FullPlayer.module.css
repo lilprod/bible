@@ -1,0 +1,131 @@
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  min-height: 100dvh;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: calc(var(--s3) + var(--safe-t)) max(var(--gutter), var(--safe-r)) calc(var(--s4) + var(--safe-b))
+    max(var(--gutter), var(--safe-l));
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Aligne le dessin des icônes, pas leur zone de touche, sur la marge. */
+  margin-inline: -0.625rem -0.75rem;
+}
+
+.favorite {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--target);
+  padding-inline: var(--s3);
+  border-radius: var(--r-full);
+  font-weight: 500;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s6);
+  flex: 1;
+}
+
+.title {
+  display: grid;
+  gap: var(--s3);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s1) var(--s5);
+  color: var(--ink-2);
+}
+
+.controls,
+.deck {
+  display: grid;
+  gap: var(--s5);
+}
+
+.deck {
+  justify-items: center;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding-top: var(--s3);
+}
+
+.option {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--s1);
+  min-height: 5rem;
+  padding: var(--s2) var(--s1);
+  border-radius: var(--r-m);
+  line-height: 1.25;
+  text-align: center;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.optionName {
+  font-size: var(--text-s);
+  font-weight: 500;
+}
+
+.optionValue {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-height: 44rem) {
+  .player,
+  .main,
+  .controls,
+  .deck {
+    gap: var(--s3);
+  }
+  .title {
+    gap: var(--s1);
+  }
+}
+
+@media (hover: hover) {
+  .option:hover,
+  .favorite:hover {
+    background: var(--surface);
+  }
+}
+
+@media (min-width: 56rem) {
+  .player {
+    padding-block: calc(var(--s5) + var(--safe-t)) calc(var(--s6) + var(--safe-b));
+  }
+  .main {
+    gap: var(--s7);
+  }
+  .deck {
+    grid-template-columns: 26rem 1fr;
+    align-items: center;
+    justify-items: start;
+    gap: var(--s7);
+  }
+  .options {
+    justify-self: end;
+    max-width: 34rem;
+    border: 0;
+    padding: 0;
+  }
+}

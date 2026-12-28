@@ -1,0 +1,67 @@
+.relief {
+  display: block;
+  width: 100%;
+  /* La largeur dit la longueur du livre : Ruth reste court, Psaumes remplit la page. */
+  max-width: calc(var(--count) * var(--pitch, 1.75rem));
+  overflow: visible;
+}
+
+.s {
+  height: 4.5rem;
+}
+
+.m {
+  height: clamp(6rem, 22vw, 10rem);
+}
+
+.l {
+  height: clamp(8rem, 24vh, 18rem);
+}
+
+.bar {
+  fill: var(--ink);
+}
+
+.faint {
+  fill: var(--quiet);
+}
+
+/* Le repère garde une largeur visible, même parmi 150 psaumes. */
+.mark {
+  fill: var(--mark);
+}
+
+.relief rect {
+  transform-box: fill-box;
+  transform: translateX(-50%);
+}
+
+/* Petits téléphones : le bouton de lecture doit rester visible sans défiler. */
+@media (max-height: 44rem) {
+  .l {
+    height: 5.5rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  .l {
+    --pitch: 3rem;
+  }
+}
+
+.here {
+  fill: var(--on-mark);
+}
+
+@media (forced-colors: active) {
+  .bar,
+  .here {
+    fill: CanvasText;
+  }
+  .faint {
+    fill: GrayText;
+  }
+  .mark {
+    fill: Highlight;
+  }
+}

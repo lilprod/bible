@@ -55,8 +55,13 @@ d'Ezéchiel contient un doublon à ignorer, `17 (1).mp3`.
 
 Décision : copier les MP3 sur notre hébergement. Volume total : 1,52 Go (Ancien Testament
 1,31 Go, Nouveau Testament 0,21 Go). Le débit varie selon les livres, de 24 à 96 kbit/s.
-Cela dépasse le Go de GitHub Pages et de l'offre gratuite de Vercel Blob. Fournisseur recommandé,
-pas encore confirmé : Cloudflare R2.
+Cela dépasse le Go de GitHub Pages et de l'offre gratuite de Vercel Blob.
+
+Fait le 28 décembre 2026 : les 1 189 MP3 sont dans le bucket Cloudflare R2 `bible-audio`, sous
+`{livre}/{chapitre}.mp3`, avec CORS en lecture pour toutes les origines. Adresse de test :
+`https://pub-70d9597688e2423aacf60186f4491bde.r2.dev` (débit limité par Cloudflare ; un nom de
+domaine sera nécessaire pour la mise en ligne). Les fichiers sont servis avec un cache d'un an :
+pour en corriger un, il faudra changer son adresse.
 
 ## Droits
 

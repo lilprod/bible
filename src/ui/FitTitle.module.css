@@ -1,0 +1,24 @@
+.box {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.hero,
+.book {
+  /* 0,58 : largeur moyenne d'un caractère de Geist semi-gras, marge comprise. */
+  font-size: clamp(1.5rem, 100cqi / (var(--letters) * 0.58), var(--max));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--track-title);
+  padding-bottom: 0.08em;
+  /* Compense l’approche gauche des capitales, visible à cette taille. */
+  margin-inline-start: -0.035em;
+}
+
+.hero {
+  --max: 9rem;
+}
+
+.book {
+  --max: 5.5rem;
+}

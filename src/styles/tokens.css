@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light;
+
+  /* Couleurs, thème clair */
+  --bg: #ffffff;
+  --surface: #f4f4f4;
+  --surface-press: #e6e6e6;
+  --ink: #000000;
+  --ink-2: #575757;
+  --on-ink: #ffffff;
+  --ink-press: #333333;
+  /* Filets décoratifs. */
+  --line: #e2e2e2;
+  /* Contours de commandes et pistes : 3:1 au moins sur --bg et --surface. */
+  --line-strong: #7f7f7f;
+  /* Traits du relief qui ne sont pas sur l'appareil. */
+  --quiet: #8a8a8a;
+  --veil: rgb(0 0 0 / 0.45);
+  /* Feuilles et fenêtres posées sur la page. */
+  --raised: #ffffff;
+
+  /* Accent unique, identique dans les deux thèmes : le repère « vous êtes ici ».
+     Toujours sous de l'encre noire, jamais comme couleur de texte sur fond clair. */
+  --mark: #ffd02e;
+  --on-mark: #000000;
+
+  /* Typographie */
+  --font: "Geist Variable", system-ui, sans-serif;
+  --text-s: 0.9375rem;
+  --text-m: 1.0625rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+  --track-tight: -0.035em;
+  --track-title: -0.05em;
+
+  /* Espacements */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4.5rem;
+  --s9: 7rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --page: 72rem;
+
+  /* Tailles et rayons */
+  --target: 3rem;
+  --r-s: 0.5rem;
+  --r-m: 0.875rem;
+  --r-l: 1.5rem;
+  --r-full: 999px;
+
+  /* Mouvement, seulement en réponse à une action */
+  --fast: 200ms;
+  --slow: 300ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+}
+
+/* Le thème sombre est écrit deux fois : selon le système, puis forcé par data-theme.
+   light-dark() l'éviterait, mais exclurait les iPhone d'avant iOS 17.5. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #000000;
+    --surface: #171717;
+    --surface-press: #2a2a2a;
+    --ink: #ffffff;
+    --ink-2: #ababab;
+    --on-ink: #000000;
+    --ink-press: #d0d0d0;
+    --line: #2c2c2c;
+    --line-strong: #7a7a7a;
+    --quiet: #6e6e6e;
+    --veil: rgb(0 0 0 / 0.7);
+    --raised: #171717;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #171717;
+  --surface-press: #2a2a2a;
+  --ink: #ffffff;
+  --ink-2: #ababab;
+  --on-ink: #000000;
+  --ink-press: #d0d0d0;
+  --line: #2c2c2c;
+  --line-strong: #7a7a7a;
+  --quiet: #6e6e6e;
+  --veil: rgb(0 0 0 / 0.7);
+  --raised: #171717;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0ms;
+    --slow: 0ms;
+  }
+}
