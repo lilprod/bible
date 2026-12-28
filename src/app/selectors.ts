@@ -133,7 +133,7 @@ export function announcements(before: string, after: string): string[] {
     if (status === "failed") messages.push(`Échec du téléchargement de ${name(id)}.`);
   }
   for (const [id, status] of old) {
-    if (!now.has(id) && (status === "ready" || status === "partial")) messages.push(`${name(id)} n’est plus sur cet appareil.`);
+    if (!now.has(id) && (status === "ready" || status === "partial" || status === "failed")) messages.push(`${name(id)} n’est plus sur cet appareil.`);
   }
   return messages;
 }

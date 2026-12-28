@@ -17,6 +17,17 @@
   width: 100%;
 }
 
+/* Un bouton souligné a une marge intérieure : la compenser aligne son texte sur celui du dessus. */
+.line > button {
+  margin-inline: calc(-1 * var(--s3));
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
 .help {
   color: var(--ink-2);
   font-size: var(--text-s);
@@ -67,6 +78,8 @@
 
 .action {
   grid-area: action;
+  display: grid;
+  justify-items: end;
   margin-inline-end: calc(-1 * var(--s3));
 }
 

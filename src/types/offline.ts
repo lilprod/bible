@@ -8,7 +8,9 @@ export type DownloadFailure =
   /** Plus de place. Toute la file passe en pause. */
   | "storage-full"
   /** Taille reçue différente de celle du catalogue : rien n'est conservé. */
-  | "corrupt";
+  | "corrupt"
+  /** MP3 enregistré puis effacé ou rendu illisible par le navigateur. */
+  | "missing";
 
 /** L'absence d'état signifie « en ligne seulement ». */
 export type ChapterDownload =

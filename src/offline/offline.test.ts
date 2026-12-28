@@ -546,7 +546,7 @@ describe("redémarrage", () => {
     await deleteAudio("8/1");
 
     const reopened = await browser.start();
-    expect(statuses(reopened, 1, 2)).toEqual(["failed:corrupt", "ready"]);
+    expect(statuses(reopened, 1, 2)).toEqual(["failed:missing", "ready"]);
     expect((await reopened.downloads.storage()).audioBytes).toBe(SIZE);
     await reopened.downloads.enqueue(ruth(1));
     await settle();
@@ -562,7 +562,7 @@ describe("redémarrage", () => {
     await deleteAudio("8/1");
     expect(await bytesOf(tab, 1)).toBeUndefined();
     await settle();
-    expect(statuses(tab, 1)).toEqual(["failed:corrupt"]);
+    expect(statuses(tab, 1)).toEqual(["failed:missing"]);
   });
 });
 

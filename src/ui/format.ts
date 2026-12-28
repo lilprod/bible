@@ -62,6 +62,7 @@ export const FAILURE_TEXT: Readonly<Record<DownloadFailure, string>> = {
   server: "Ce livre n’a pas pu être téléchargé. Réessayez dans quelques minutes.",
   "storage-full": "Il n’y a plus de place sur cet appareil. Supprimez un livre, puis réessayez.",
   corrupt: "Un chapitre est arrivé incomplet. Réessayez.",
+  missing: "Le navigateur a effacé des chapitres de ce livre. Touchez Réessayer pour les télécharger à nouveau.",
 };
 
 export const PAUSE_TEXT: Readonly<Record<PauseReason, string>> = {

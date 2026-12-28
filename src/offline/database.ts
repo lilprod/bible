@@ -103,7 +103,7 @@ async function failMissing(tx: IDBTransaction, keys: readonly ChapterKey[]): Pro
   for (const key of keys) {
     tx.objectStore(AUDIO).delete(key);
     tx.objectStore(FILES).delete(key);
-    tx.objectStore(QUEUE).put({ order: order++, failure: "corrupt" } satisfies QueueRecord, key);
+    tx.objectStore(QUEUE).put({ order: order++, failure: "missing" } satisfies QueueRecord, key);
   }
 }
 
