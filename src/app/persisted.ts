@@ -1,3 +1,4 @@
+import { warnUnsaved } from "./notice";
 import { createValue } from "./store";
 
 /** Valeur gardée dans localStorage et suivie d'un onglet à l'autre. `parse` doit accepter n'importe quoi. */
@@ -38,9 +39,13 @@ export function createPersisted<T>(key: string, parse: (data: unknown) => T) {
         localStorage.setItem(key, JSON.stringify(next));
         writable = true;
       } catch {
-        writable = false; // Stockage plein ou refusé : le changement vaut pour cette ouverture.
+        // Le changement vaut pour cette ouverture. Prévenir une fois, pas à chaque chapitre.
+        if (writable) warnUnsaved();
+        writable = false;
       }
       value.set(next);
     },
+    /** Faux si la dernière écriture a été refusée. */
+    isSaved: () => writable,
   };
 }

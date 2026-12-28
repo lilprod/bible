@@ -182,6 +182,12 @@ export function createPlayer(options: PlayerOptions): Player {
     });
   }
 
+  /** Réglage changé sans écoute : la position enregistrée peut venir d'un autre onglet, on la garde. */
+  function saveSettings(): void {
+    if (snapshot.status === "playing") return save();
+    writeMemory(storage, { ...readMemory(storage, catalog), rate: snapshot.rate, auto: snapshot.autoAdvance });
+  }
+
   /* ---------- Media Session ---------- */
 
   function media(action: (session: MediaSession) => void): void {
@@ -557,12 +563,12 @@ export function createPlayer(options: PlayerOptions): Player {
         audio.playbackRate = audio.defaultPlaybackRate = rate;
         set({ rate });
         showPosition();
-        save();
+        saveSettings();
       }),
     setAutoAdvance: (autoAdvance) =>
       batch(() => {
         set({ autoAdvance });
-        save();
+        saveSettings();
       }),
     setSleepTimer: (timer) => batch(() => setSleepTimer(timer)),
   };

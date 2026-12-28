@@ -123,7 +123,12 @@ export function createUpdater(overrides: Partial<UpdateDeps> = {}): Updater {
     apply() {
       const waiting = registration?.waiting;
       const container = deps.container;
-      if (!waiting || !container || applying) return;
+      if (!container || applying) return;
+      if (!waiting) {
+        // Déjà appliquée depuis un autre onglet : il ne reste qu'à recharger celui-ci.
+        if (snapshot.available) deps.reload();
+        return;
+      }
       applying = true;
       // Un seul rechargement, même si le contrôleur change plusieurs fois.
       container.addEventListener("controllerchange", () => {

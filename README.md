@@ -2,7 +2,7 @@
 
 Application installable pour écouter la Bible en français (Louis Segond 1910), avec ou sans connexion.
 
-**En construction.** Le lecteur en ligne d'origine se trouve dans `legacy/` : ouvrez `legacy/index.html`.
+**En construction.**
 
 ```bash
 npm install

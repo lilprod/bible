@@ -73,6 +73,11 @@ export function InstallGuide({ open, method, onClose, onInstall }: InstallGuideP
         Installer Bible audio
       </h2>
       <p className={styles.why}>{WHY}</p>
+      {(method === "ios" || method === "mac-safari") && (
+        <p className={styles.why}>
+          Installez-la avant de télécharger : ce que vous avez déjà dans Safari (livres, favoris, progression) ne passe pas dans l’application.
+        </p>
+      )}
       <ol className={styles.steps}>
         {steps.map((step, index) => (
           <li key={index}>{step}</li>

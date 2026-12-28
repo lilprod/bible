@@ -128,6 +128,15 @@ describe("mise à jour disponible", () => {
     expect(deps.reload).toHaveBeenCalledTimes(1);
   });
 
+  it("apply() recharge si un autre onglet a déjà appliqué la mise à jour", async () => {
+    const { container, updater, deps } = setup();
+    container.registration.waiting = new FakeWorker();
+    await flush();
+    container.registration.waiting = null;
+    updater.apply();
+    expect(deps.reload).toHaveBeenCalledTimes(1);
+  });
+
   it("apply() sans version en attente ne fait rien", async () => {
     const { container, updater, deps } = setup();
     await flush();

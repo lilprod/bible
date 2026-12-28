@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { catalog } from "../data";
 import type { ChapterRef, PlayerSnapshot } from "../types";
-import { describeRefs, parsePlan, planDays, PLANS, planStatus, secondsOf, splitIntoDays, type PlanId } from "./plans";
-import { createListenTracker, parseProgress, type Progress } from "./progress";
+import { canMark, describeRefs, parsePlan, planDays, PLANS, planStatus, secondsOf, splitIntoDays, type PlanId } from "./plans";
+import { createListenTracker, markListened, parseProgress, progress, type Progress } from "./progress";
 
 const plan = (id: PlanId) => PLANS.find((item) => item.id === id) ?? PLANS[0];
 const heard = (refs: readonly ChapterRef[], at: number): Progress =>
@@ -47,6 +47,28 @@ describe("avancement d'un plan", () => {
     const yesterday = planStatus(choice, heard(first, seconds - 86_400), now);
     expect(yesterday).toMatchObject({ day: 2, doneToday: false });
     expect(yesterday?.finish.toDateString()).toBe(new Date(2026, 11, 28 + 28).toDateString());
+  });
+
+  it("compte une portion finie dans le désordre", () => {
+    const status = planStatus(choice, heard(second, seconds), now);
+    expect(status).toMatchObject({ day: 1, doneToday: true });
+    expect(status?.finish.toDateString()).toBe(new Date(2026, 11, 28 + 29).toDateString());
+  });
+
+  it("propose de marquer un chapitre écouté avant le plan, pas après", () => {
+    const old = heard(first, choice.startedAt - 1);
+    expect(canMark(first, old, null)).toBe(false);
+    expect(canMark(first, old, choice)).toBe(true);
+    expect(canMark(first, heard(first, seconds), choice)).toBe(false);
+    expect(canMark([{ book: 1, chapter: 1 }], { "1/1": 5 }, choice)).toBe(false);
+  });
+
+  it("réécouter pendant le plan garde la date, marquer rattrape l'ancien", () => {
+    markListened([{ book: 1, chapter: 1 }], 100_000);
+    markListened([{ book: 1, chapter: 1 }], 900_000, 50);
+    expect(progress.get()["1/1"]).toBe(100);
+    markListened([{ book: 1, chapter: 1 }], 900_000, 500);
+    expect(progress.get()["1/1"]).toBe(900);
   });
 
   it("reconnaît un plan terminé", () => {
@@ -110,9 +132,20 @@ describe("chapitres écoutés", () => {
   it("compte à nouveau si on revient en arrière pour écouter la fin", () => {
     observe(at(20), 0);
     observe(at(265), 250);
-    observe(at(200), 500);
-    observe(at(259), 59_500);
-    observe(at(261), 61_500);
+    observe(at(25), 500);
+    observe(at(259), 234_500);
+    observe(at(261), 236_500);
+    expect(onListened).toHaveBeenCalledTimes(1);
+  });
+
+  it("cumule les sauts : avancer par « +15 s » n'est pas écouter", () => {
+    for (let i = 0; i <= 17; i += 1) observe(at(i * 15), i * 300);
+    observe(at(262), 12_100);
+    expect(onListened).not.toHaveBeenCalled();
+  });
+
+  it("suit la vitesse 2×", () => {
+    for (let i = 0; i <= 27; i += 1) observe(at(i * 10, { rate: 2 }), i * 5000);
     expect(onListened).toHaveBeenCalledTimes(1);
   });
 

@@ -13,6 +13,8 @@ import { DownloadError, fetchChapter } from "./fetchChapter";
 
 const MAX_CONCURRENT = 2;
 const PROGRESS_INTERVAL = 250;
+/** Nouvel essai après une coupure que l'appareil n'a pas vue : Wi-Fi sans internet, par exemple. */
+const NETWORK_RETRY_DELAY = 60_000;
 /** Nom du verrou et du canal partagés par les onglets. */
 const SHARED_NAME = "bible-audio-downloads";
 
@@ -58,6 +60,10 @@ export class QueueManager implements DownloadManager {
   /** La base ne répond plus : ne pas retélécharger en boucle ce qu'on ne peut pas écrire. */
   #halted = false;
 
+  /** Le stockage refuse les MP3 : la file attend un nouvel essai de l'utilisateur, et le dit. */
+  #unsaved = false;
+
+  #cancelRetry: (() => void) | undefined;
   #lastPublish = -Infinity;
   #cancelPublish: (() => void) | undefined;
 
@@ -143,6 +149,7 @@ export class QueueManager implements DownloadManager {
     this.#disposal.abort();
     for (const job of this.#jobs.values()) job.controller.abort();
     this.#cancelPublish?.();
+    this.#cancelRetry?.();
     this.#channel?.close();
     this.#listeners.clear();
   };
@@ -215,6 +222,7 @@ export class QueueManager implements DownloadManager {
     if (this.#disposed) return;
     if (message.type === "changed") {
       this.#storageFullUnsaved = false;
+      this.#unsaved = false;
       if (message.resumed) this.#offline = false;
       void this.#wake();
     } else if (message.type === "hello") {
@@ -247,6 +255,7 @@ export class QueueManager implements DownloadManager {
       throw error;
     }
     this.#halted = false;
+    this.#unsaved = false;
     this.#post({ type: "changed", resumed });
     await this.#refresh();
     this.#pump();
@@ -303,8 +312,18 @@ export class QueueManager implements DownloadManager {
     return this.#offline ? "offline" : null;
   }
 
+  /** Tant que l'application est ouverte, les échecs du réseau sont retentés. */
+  #retryLater(): void {
+    if (this.#cancelRetry !== undefined || !this.#state.queue.some((item) => item.failure === "network")) return;
+    this.#cancelRetry = this.#deps.clock.after(NETWORK_RETRY_DELAY, () => {
+      this.#cancelRetry = undefined;
+      if (this.#pauseReason() === null) void this.#recover();
+    });
+  }
+
   #pump(): void {
-    if (!this.#leader || this.#halted || this.#disposed || this.#pauseReason() !== null) return;
+    if (this.#leader && !this.#disposed) this.#retryLater();
+    if (!this.#leader || this.#halted || this.#unsaved || this.#disposed || this.#pauseReason() !== null) return;
     for (const { key, failure } of this.#state.queue) {
       if (this.#jobs.size >= MAX_CONCURRENT) break;
       if (failure !== undefined || this.#jobs.has(key)) continue;
@@ -354,7 +373,7 @@ export class QueueManager implements DownloadManager {
     if (hasErrorName(error, "QuotaExceededError")) {
       await this.#pauseForStorage();
     } else if (!(error instanceof DownloadError)) {
-      this.#halted = true;
+      this.#unsaved = true;
     } else if (error.reason === "network" && !this.#deps.isOnline()) {
       this.#offline = true;
       this.#update();
@@ -363,7 +382,7 @@ export class QueueManager implements DownloadManager {
         await this.#db.fail(key, error.reason);
         this.#post({ type: "changed", resumed: false });
       } catch {
-        this.#halted = true;
+        this.#unsaved = true;
       }
     }
   }
@@ -413,6 +432,7 @@ export class QueueManager implements DownloadManager {
     for (const { key, failure } of this.#state.queue) {
       const receivedBytes = this.#receivedBytes(key);
       if (failure !== undefined) add(key, { status: "failed", reason: failure });
+      else if (this.#unsaved) add(key, { status: "failed", reason: "unsaved" });
       else if (receivedBytes !== undefined) add(key, { status: "downloading", receivedBytes });
       else add(key, { status: "queued" });
     }

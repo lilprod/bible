@@ -284,6 +284,24 @@ describe("erreurs du réseau et du serveur", () => {
   });
 });
 
+describe("coupure que l'appareil ne voit pas", () => {
+  it("réessaie tout seul après une minute, application ouverte", async () => {
+    const tab = await browser.start();
+    await tab.downloads.enqueue(ruth(1));
+    await settle();
+    for (let i = 0; i < 10 && statuses(tab, 1)[0] !== "failed:network"; i += 1) {
+      browser.server.chapter(1).cut();
+      await browser.clock.advance(15_000);
+    }
+    expect(statuses(tab, 1)).toEqual(["failed:network"]);
+    const before = browser.server.requests.length;
+    await browser.clock.advance(60_000);
+    expect(browser.server.requests.length).toBe(before + 1);
+    await complete(1);
+    expect(statuses(tab, 1)).toEqual(["ready"]);
+  });
+});
+
 describe("stockage", () => {
   it("plein : toute la file en pause sans rien perdre, puis reprise après une suppression", async () => {
     const tab = await browser.start();
@@ -331,14 +349,14 @@ describe("stockage", () => {
     await settle();
     const failing = breakAudioWrites((store) => store.transaction.abort());
     await complete(1);
-    expect(statuses(tab, 1)).toEqual(["queued"]);
+    expect(statuses(tab, 1)).toEqual(["failed:unsaved"]);
     expect(await bytesOf(tab, 1)).toBeUndefined();
     expect((await tab.downloads.storage()).audioBytes).toBe(0);
     await browser.clock.advance(60_000);
     expect(browser.server.requests).toHaveLength(1);
 
     failing.current = false;
-    browser.page.dispatchEvent(new Event("visibilitychange"));
+    await tab.downloads.enqueue(ruth(1));
     await settle();
     await complete(1);
     expect(statuses(tab, 1)).toEqual(["ready"]);
@@ -356,9 +374,23 @@ describe("stockage", () => {
       return request;
     });
     await complete(1);
-    expect(statuses(tab, 1)).toEqual(["queued"]);
+    expect(statuses(tab, 1)).toEqual(["failed:unsaved"]);
     expect(await bytesOf(tab, 1)).toBeUndefined();
     expect(browser.server.requests).toHaveLength(1);
+  });
+
+  it("stockage en panne : toute la file le dit, sans télécharger la suite pour rien", async () => {
+    const tab = await browser.start();
+    await tab.downloads.enqueue(ruth(1, 2, 3, 4));
+    await settle();
+    breakAudioWrites(() => {
+      throw new DOMException("panne", "UnknownError");
+    });
+    await complete(1, 2);
+    expect(statuses(tab, 1, 2, 3, 4)).toEqual(Array(4).fill("failed:unsaved"));
+    browser.page.dispatchEvent(new Event("visibilitychange"));
+    await settle();
+    expect(browser.server.keys).toEqual(["8/1", "8/2"]);
   });
 
   it("donne la taille réelle des MP3 et l'estimation du navigateur", async () => {

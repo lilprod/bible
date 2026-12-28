@@ -1,6 +1,6 @@
 import { useState, useSyncExternalStore } from "react";
 import { useDownloads, useFavorites, usePlayer, useSleepLeft } from "../app/hooks";
-import { addBookmark, type Bookmark } from "../app/kept";
+import { addBookmark, bookmarks, type Bookmark } from "../app/kept";
 import { favorites, hasStarted, navigation, notice, player, playerActions } from "../app/services";
 import { catalog } from "../data";
 import { chapterStatus, downloadOf, ErrorMessage, FullPlayer, MiniPlayer, PLAYER_ERROR_TEXT } from "../ui";
@@ -30,7 +30,7 @@ export function PlayerDock() {
     <>
       {message !== null && (
         <div className={styles.dockError}>
-          <ErrorMessage title={message} text="Réessayez dans un instant." actionLabel="Fermer" onAction={() => notice.set(null)} />
+          <ErrorMessage title={message.title} text={message.text} actionLabel="Fermer" onAction={() => notice.set(null)} />
         </div>
       )}
       {error !== null && (
@@ -57,6 +57,7 @@ export function FullPlayerPanel({ open }: { open: boolean }) {
   const favorite = useFavorites().has(catalog.toKey(current));
   const left = useSleepLeft();
   const [added, setAdded] = useState<Bookmark | null>(null);
+  if (!open && added !== null) setAdded(null);
   const book = catalog.book(current.book);
   if (!book) return null;
   return (
@@ -79,7 +80,7 @@ export function FullPlayerPanel({ open }: { open: boolean }) {
         setAdded(addBookmark(now.current, now.positionSeconds));
       }}
     >
-      <BookmarkDialog bookmark={added} title="Marque-page ajouté" onClose={() => setAdded(null)} />
+      <BookmarkDialog bookmark={open ? added : null} title={bookmarks.isSaved() ? "Marque-page ajouté" : "Marque-page non enregistré"} onClose={() => setAdded(null)} />
     </FullPlayer>
   );
 }

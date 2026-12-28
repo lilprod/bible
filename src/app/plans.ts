@@ -2,7 +2,7 @@
 import { catalog } from "../data";
 import type { BookId, ChapterRef } from "../types";
 import { createPersisted } from "./persisted";
-import { toSeconds, type Progress } from "./progress";
+import { markListened, toSeconds, type Progress } from "./progress";
 
 export const PLANS = [
   { id: "bible", name: "La Bible en un an", from: 1, to: 66, days: 365 },
@@ -35,6 +35,20 @@ export function startPlan(id: PlanId, now = Date.now()): void {
 
 export function stopPlan(): void {
   planChoice.update(() => null);
+}
+
+/** Note des chapitres comme écoutés, en tenant compte du plan en cours. */
+export function markHeard(refs: readonly ChapterRef[], now = Date.now()): void {
+  markListened(refs, now, planChoice.get()?.startedAt);
+}
+
+/** Vrai s'il reste un chapitre jamais écouté, ou écouté avant le début du plan qui le contient. */
+export function canMark(refs: readonly ChapterRef[], progress: Progress, choice: PlanChoice | null): boolean {
+  const plan = PLANS.find(({ id }) => id === choice?.id);
+  return refs.some((ref) => {
+    const inPlan = plan !== undefined && ref.book >= plan.from && ref.book <= plan.to;
+    return (progress[catalog.toKey(ref)] ?? 0) < (inPlan ? (choice?.startedAt ?? 1) : 1);
+  });
 }
 
 /**
@@ -88,7 +102,7 @@ export interface PlanStatus {
   readonly heard: number;
   /** Prochain chapitre à écouter. */
   readonly next: ChapterRef | null;
-  /** La portion précédente a été finie aujourd'hui. */
+  /** Une portion a été finie aujourd'hui. */
   readonly doneToday: boolean;
   /** À raison d'une portion par jour. */
   readonly finish: Date;
@@ -107,11 +121,10 @@ export function planStatus(choice: PlanChoice, progress: Progress, now: Date): P
   const found = days.findIndex((refs) => refs.some((ref) => at(ref) === 0));
   const index = found === -1 ? days.length : found;
   const portion = days[index] ?? [];
-  const previous = days[index - 1] ?? [];
-  const lastTime = Math.max(0, ...previous.map(at));
-  const doneToday = lastTime > 0 && sameDay(new Date(lastTime * 1000), now);
+  const finished = days.filter((refs) => refs.every((ref) => at(ref) > 0));
+  const doneToday = finished.some((refs) => sameDay(new Date(Math.max(...refs.map(at)) * 1000), now));
   const finish = new Date(now);
-  finish.setDate(finish.getDate() + Math.max(0, days.length - index - (doneToday ? 0 : 1)));
+  finish.setDate(finish.getDate() + Math.max(0, days.length - finished.length - (doneToday ? 0 : 1)));
   return {
     plan,
     day: Math.min(index + 1, days.length),

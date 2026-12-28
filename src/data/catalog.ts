@@ -8,7 +8,7 @@ const SIZES: Readonly<Record<string, readonly number[]>> = sizesJson;
 /** Durées en secondes, calculées depuis les en-têtes des MP3 : même forme que SIZES. */
 const DURATIONS: Readonly<Record<string, readonly number[]>> = durationsJson;
 
-/** Nom et section de chaque livre, dans l'ordre (position + 1 = numéro du livre). Source : legacy/books.js. */
+/** Nom et section de chaque livre, dans l'ordre (position + 1 = numéro du livre). */
 const TABLE: ReadonlyArray<readonly [name: string, section: string]> = [
   ["Genèse", "Pentateuque"],
   ["Exode", "Pentateuque"],
@@ -48,7 +48,7 @@ const TABLE: ReadonlyArray<readonly [name: string, section: string]> = [
   ["Sophonie", "Prophètes"],
   ["Aggée", "Prophètes"],
   ["Zacharie", "Prophètes"],
-  ["Malachi", "Prophètes"],
+  ["Malachie", "Prophètes"],
   ["Matthieu", "Évangiles et Actes"],
   ["Marc", "Évangiles et Actes"],
   ["Luc", "Évangiles et Actes"],

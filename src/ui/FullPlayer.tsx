@@ -38,6 +38,8 @@ interface FullPlayerProps {
 export function FullPlayer(props: FullPlayerProps) {
   const { open, onClose, book, snapshot, offline, favorite, sleepLeft, hasPrevious, hasNext, actions } = props;
   const [picker, setPicker] = useState<"rate" | "timer" | null>(null);
+  // « Retour » ferme le lecteur sans passer par le dialogue ouvert dessus : resté modal, il bloquerait tout.
+  if (!open && picker !== null) setPicker(null);
   const { current, status, error, positionSeconds, durationSeconds, rate, autoAdvance } = snapshot;
   const timerText = sleepLeft === null ? "Désactivée" : sleepLeft === "end-of-chapter" ? "Fin du chapitre" : `Dans ${sleepLeft}\u00a0min`;
 
@@ -115,8 +117,8 @@ export function FullPlayer(props: FullPlayerProps) {
           </div>
         </div>
       </div>
-      <RatePicker open={picker === "rate"} rate={rate} onChoose={props.onRate} onClose={() => setPicker(null)} />
-      <SleepTimerPicker open={picker === "timer"} left={sleepLeft} chosen={snapshot.sleepTimer} onChoose={props.onSleepTimer} onClose={() => setPicker(null)} />
+      <RatePicker open={open && picker === "rate"} rate={rate} onChoose={props.onRate} onClose={() => setPicker(null)} />
+      <SleepTimerPicker open={open && picker === "timer"} left={sleepLeft} chosen={snapshot.sleepTimer} onChoose={props.onSleepTimer} onClose={() => setPicker(null)} />
       {props.children}
     </Dialog>
   );

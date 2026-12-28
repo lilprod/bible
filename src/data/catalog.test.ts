@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { catalog } from "./catalog";
 import type { ChapterRef } from "../types/catalog";
 
-/** Nombre de chapitres par livre, de la Genèse à l'Apocalypse (legacy/books.js). */
+/** Nombre de chapitres par livre, de la Genèse à l'Apocalypse. */
 const EXPECTED_CHAPTERS = [
   50, 40, 27, 36, 34, 24, 21, 4, 31, 24, 22, 25, 29, 36, 10, 13, 10, 42, 150, 31, 12, 8, 66, 52, 5, 48, 12, 14, 3, 9,
   1, 4, 7, 3, 3, 3, 2, 14, 4, 28, 16, 24, 21, 28, 16, 16, 13, 6, 6, 4, 4, 5, 3, 6, 4, 3, 1, 13, 5, 5, 3, 5, 1, 1, 1,
@@ -77,7 +77,7 @@ describe("catalog : navigation", () => {
     expect(catalog.next(ref(66, 22))).toBeUndefined();
   });
 
-  it("next passe d'un livre à l'autre : Malachi 4 vers Matthieu 1", () => {
+  it("next passe d'un livre à l'autre : Malachie 4 vers Matthieu 1", () => {
     expect(catalog.next(ref(39, 4))).toEqual(ref(40, 1));
     expect(catalog.previous(ref(40, 1))).toEqual(ref(39, 4));
   });

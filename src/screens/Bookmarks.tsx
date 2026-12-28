@@ -14,28 +14,21 @@ interface BookmarkDialogProps {
   onClose: () => void;
 }
 
-/** Note facultative. L'instant est déjà enregistré : fermer ne perd rien. */
+/** Note facultative, enregistrée à mesure : fermer de n'importe quelle façon ne perd rien. */
 export function BookmarkDialog({ bookmark, title, onClose }: BookmarkDialogProps) {
   const id = useId();
-  // Garde le contenu affiché pendant l'animation de fermeture.
   const [shown, setShown] = useState(bookmark);
   const [note, setNote] = useState("");
-  if (bookmark !== null && bookmark.id !== shown?.id) {
+  if (bookmark?.id !== shown?.id) {
     setShown(bookmark);
-    setNote(bookmark.note);
+    setNote(bookmark?.note ?? "");
   }
-  const close = () => {
-    if (bookmark !== null && note.trim() !== bookmark.note) noteBookmark(bookmark.id, note);
-    setShown(null);
-    onClose();
-  };
   const remove = () => {
     if (bookmark !== null) removeBookmark(bookmark.id);
-    setShown(null);
     onClose();
   };
   return (
-    <Dialog open={bookmark !== null} onClose={close} labelledBy={id}>
+    <Dialog open={bookmark !== null} onClose={onClose} labelledBy={id}>
       {/* Reçoit le focus à l'ouverture : le clavier du téléphone ne s'ouvre pas tout seul. */}
       <h2 id={id} className={styles.title} tabIndex={-1}>
         {title}
@@ -44,12 +37,15 @@ export function BookmarkDialog({ bookmark, title, onClose }: BookmarkDialogProps
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          close();
+          onClose();
         }}
       >
         <label className={styles.field}>
           Note, si vous voulez
-          <input type="text" value={note} maxLength={NOTE_MAX} enterKeyHint="done" autoComplete="off" onChange={(event) => setNote(event.target.value)} />
+          <input type="text" value={note} maxLength={NOTE_MAX} enterKeyHint="done" autoComplete="off" onChange={(event) => {
+              setNote(event.target.value);
+              if (bookmark !== null) noteBookmark(bookmark.id, event.target.value);
+            }} />
         </label>
         <div className={styles.actions}>
           <Button onClick={remove}>Supprimer</Button>

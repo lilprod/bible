@@ -101,14 +101,27 @@ export function useStorage(): StorageStatus | null {
   return status;
 }
 
-function subscribeVisible(listener: () => void): () => void {
+function subscribeDay(listener: () => void): () => void {
+  let timer: ReturnType<typeof setTimeout>;
+  const waitForMidnight = () => {
+    const now = new Date();
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    timer = setTimeout(() => {
+      listener();
+      waitForMidnight();
+    }, midnight.getTime() - now.getTime() + 500);
+  };
+  waitForMidnight();
   document.addEventListener("visibilitychange", listener);
-  return () => document.removeEventListener("visibilitychange", listener);
+  return () => {
+    clearTimeout(timer);
+    document.removeEventListener("visibilitychange", listener);
+  };
 }
 
-/** Redessine au retour dans l'application si le jour a changé. */
+/** Redessine à minuit, ou au retour dans l'application si le jour a changé. */
 export function useToday(): string {
-  return useSyncExternalStore(subscribeVisible, () => new Date().toDateString());
+  return useSyncExternalStore(subscribeDay, () => new Date().toDateString());
 }
 
 export function useSleepLeft() {

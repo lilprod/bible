@@ -65,10 +65,11 @@ export function formatRate(rate: PlaybackRate): string {
 }
 
 export const FAILURE_TEXT: Readonly<Record<DownloadFailure, string>> = {
-  network: "La connexion a été coupée. Le téléchargement reprendra tout seul.",
+  network: "La connexion a été coupée. L’application réessaie toutes les minutes tant qu’elle est ouverte.",
   server: "Ce livre n’a pas pu être téléchargé. Réessayez dans quelques minutes.",
   "storage-full": "Il n’y a plus de place sur cet appareil. Supprimez un livre, puis réessayez.",
   corrupt: "Un chapitre est arrivé incomplet. Réessayez.",
+  unsaved: "Cet appareil n’a pas pu enregistrer le livre. Réessayez, ou fermez puis rouvrez l’application.",
   missing: "Le navigateur a effacé des chapitres de ce livre. Touchez Réessayer pour les télécharger à nouveau.",
 };
 

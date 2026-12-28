@@ -14,7 +14,6 @@ import console from "node:console";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const BOOKS_FILE = join(ROOT, "legacy", "books.js");
 const OUTPUT_FILE = join(ROOT, "src", "data", "sizes.json");
 // Progression hors dépôt : supprimée à la fin si tout est complet.
 const PROGRESS_FILE = join(tmpdir(), "bible-audio-measure-progress.json");
@@ -25,16 +24,10 @@ const TIMEOUT_MS = 30_000;
 const ATTEMPTS = 3;
 const BACKOFF_MS = [2_000, 6_000];
 
-/** Nombre de chapitres par livre, lu dans legacy/books.js (ordre = numéro du livre). */
+/** Nombre de chapitres par livre, lu dans les tailles déjà connues (ordre = numéro du livre). */
 function readChapterCounts() {
-  const source = readFileSync(BOOKS_FILE, "utf8");
-  const counts = [];
-  for (const match of source.matchAll(/\["([^"]+)", (\d+)\]/g)) {
-    counts.push(Number(match[2]));
-  }
-  if (counts.length !== 66) {
-    throw new Error(`legacy/books.js : 66 livres attendus, ${counts.length} trouvés`);
-  }
+  const counts = Object.values(JSON.parse(readFileSync(OUTPUT_FILE, "utf8"))).map((sizes) => sizes.length);
+  if (counts.length !== 66) throw new Error(`sizes.json : 66 livres attendus, ${counts.length} trouvés`);
   return counts;
 }
 

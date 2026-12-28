@@ -7,7 +7,7 @@ test.beforeEach(async () => {
 });
 test.afterEach(() => site.close());
 
-test("la mise à jour garde les MP3, les favoris et la position", async ({ page, mp3 }) => {
+test("la mise à jour garde les MP3, la position et tout ce qui est noté", async ({ page, mp3 }) => {
   await page.goto(site.url);
   await page.evaluate(async () => void (await navigator.serviceWorker.ready));
   await page.reload();
@@ -19,6 +19,14 @@ test("la mise à jour garde les MP3, les favoris et la position", async ({ page,
   const player = await openPlayer(page);
   await press(player.getByRole("button", { name: "Favori" }));
   await press(player.getByRole("button", { name: "Avancer de 15 secondes" }));
+
+  const kept = {
+    "bible-audio-livres-favoris": "[8]",
+    "bible-audio-marque-pages": JSON.stringify([{ id: "a", ref: { book: 8, chapter: 2 }, seconds: 12, note: "Boaz" }]),
+    "bible-audio-progression": '{"8/1":1700000000}',
+    "bible-audio-plan": '{"id":"evangiles","startedAt":1700000000}',
+  };
+  await page.evaluate((values) => Object.entries(values).forEach(([key, value]) => localStorage.setItem(key, value)), kept);
 
   await site.release();
   await page.goto(`${site.url}#ecouter`);
@@ -41,4 +49,7 @@ test("la mise à jour garde les MP3, les favoris et la position", async ({ page,
   await press(page.getByRole("button", { name: "Reprendre", exact: true }));
   await playing(page, "stockage", 14);
   expect(mp3.downloads).toHaveLength(4);
+  expect(await page.evaluate((keys) => Object.fromEntries(keys.map((key) => [key, localStorage.getItem(key)])), Object.keys(kept))).toEqual(kept);
+  await expect(page.getByRole("button", { name: /^Boaz/ })).toBeVisible();
+  await expect(page.getByText("Les Évangiles en 30 jours, jour 1 sur 30")).toBeVisible();
 });

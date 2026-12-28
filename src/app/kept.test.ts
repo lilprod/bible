@@ -48,6 +48,9 @@ describe("livres favoris", () => {
     const kept = await load();
     full = true;
     kept.toggleFavoriteBook(1);
+    const { notice } = await import("./notice");
+    expect(notice.get()?.title).toMatch(/refuse d’enregistrer/);
+    expect(kept.favoriteBooks.isSaved()).toBe(false);
     kept.toggleFavoriteBook(2);
     expect(kept.favoriteBooks.get()).toEqual([1, 2]);
   });

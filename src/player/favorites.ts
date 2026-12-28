@@ -10,6 +10,8 @@ export interface FavoritesOptions {
   readonly storage?: KeyValueStorage | null;
   /** Source des événements « storage » des autres onglets. */
   readonly window?: EventTarget | null;
+  /** Écriture refusée : le changement ne vaut que pour cette ouverture. */
+  readonly onUnsaved?: () => void;
 }
 
 export function createFavorites(options: FavoritesOptions = {}): Favorites {
@@ -74,7 +76,9 @@ export function createFavorites(options: FavoritesOptions = {}): Favorites {
       else next.add(key);
       try {
         storage?.setItem(FAVORITES_KEY, JSON.stringify([...next]));
+        writable = true;
       } catch {
+        if (writable) options.onUnsaved?.();
         writable = false; // Stockage plein : le favori vaut pour cette session.
       }
       replace(next);

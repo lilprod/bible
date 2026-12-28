@@ -101,6 +101,15 @@ describe("geste de l'utilisateur et préchargement", () => {
     expect(s.audio.plays).toEqual([SILENCE, "blob:1"]);
   });
 
+  it("changer un réglage à l'arrêt garde la position écrite par un autre onglet", async () => {
+    const s = await playing();
+    s.player.pause();
+    s.storage.values.set(PLAYER_KEY, JSON.stringify({ book: 64, chapter: 1, time: 40, speed: 1, auto: true, listened: true }));
+    s.player.setRate(1.5);
+    s.player.setAutoAdvance(false);
+    expect(stored(s)).toEqual({ book: 64, chapter: 1, time: 40, speed: 1.5, auto: false, listened: true });
+  });
+
   it("ouvre un chapitre à l'instant demandé", async () => {
     const s = setup({ store: new FakeStore(ref(43, 3)) });
     s.player.open(ref(43, 3), 84);

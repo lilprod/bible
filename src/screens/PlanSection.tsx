@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore } from "react";
-import { useDatabase, useOnline, usePlayer, useStatuses, useToday } from "../app/hooks";
+import { useDatabase, useOnline, usePaused, usePlayer, useStatuses, useToday } from "../app/hooks";
 import { describeRefs, planChoice, planDays, PLANS, planStatus, secondsOf, startPlan, stopPlan, type PlanId, type PlanStatus } from "../app/plans";
 import { progress } from "../app/progress";
 import { commandFor } from "../app/selectors";
@@ -18,6 +18,7 @@ function WeekDownload({ status }: { status: PlanStatus }) {
   const chapters = useStatuses();
   const online = useOnline();
   const database = useDatabase();
+  const paused = usePaused();
   const state = (ref: PlanStatus["week"][number]) => chapters.get(catalog.toKey(ref))?.status;
   const missing = status.week.filter((ref) => state(ref) === undefined || state(ref) === "failed");
   if (database === "unavailable" || status.week.length === 0) return null;
@@ -25,8 +26,8 @@ function WeekDownload({ status }: { status: PlanStatus }) {
     const ready = status.week.every((ref) => state(ref) === "ready");
     return (
       <p className={styles.note}>
-        <StatusLabel status={ready ? "ready" : "downloading"} progress={0.4}>
-          {ready ? "Les 7 prochains jours sont disponibles hors ligne" : "Téléchargement des 7 prochains jours"}
+        <StatusLabel status={ready ? "ready" : paused ? "queued" : "downloading"} progress={0.4}>
+          {ready ? "Les 7 prochains jours sont disponibles hors ligne" : `Téléchargement des 7 prochains jours${paused ? " en pause" : ""}`}
         </StatusLabel>
       </p>
     );

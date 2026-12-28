@@ -6,7 +6,9 @@ import { createFavorites, createPlayer, hasListened } from "../player";
 import type { ChapterRef } from "../types";
 import type { PlayerActions } from "../ui/Transport";
 import { createNavigation } from "./navigation";
-import { createListenTracker, markListened } from "./progress";
+import { notice, warnUnsaved } from "./notice";
+import { markHeard } from "./plans";
+import { createListenTracker } from "./progress";
 import { commandFor } from "./selectors";
 import { createValue } from "./store";
 import { COMMAND_FAILED } from "./texts";
@@ -14,10 +16,22 @@ import { COMMAND_FAILED } from "./texts";
 export const offline = createOffline();
 export const downloads = offline.downloads;
 export const player = createPlayer({ store: offline.audio });
-export const favorites = createFavorites();
+export const favorites = createFavorites({ onUnsaved: warnUnsaved });
 
-const track = createListenTracker((ref) => markListened([ref]));
+const track = createListenTracker((ref) => markHeard([ref]));
 player.subscribe(() => track(player.getSnapshot(), Date.now()));
+
+/** Deux onglets ouverts : lancer l'un met l'autre en pause. */
+if (typeof BroadcastChannel !== "undefined") {
+  const channel = new BroadcastChannel("bible-audio-lecture");
+  let playing = false;
+  player.subscribe(() => {
+    const now = player.getSnapshot().status === "playing";
+    if (now && !playing) channel.postMessage("playing");
+    playing = now;
+  });
+  channel.onmessage = () => player.pause();
+}
 
 export const navigation = createNavigation(window);
 
@@ -32,8 +46,7 @@ export function startDownloads(): void {
 }
 startDownloads();
 
-/** Message d'une commande refusée, affiché jusqu'à ce qu'on le ferme. */
-export const notice = createValue<string | null>(null);
+export { notice };
 
 /** Vrai si la commande a abouti. */
 export async function run(kind: keyof typeof COMMAND_FAILED, command: () => Promise<void>): Promise<boolean> {
@@ -42,7 +55,7 @@ export async function run(kind: keyof typeof COMMAND_FAILED, command: () => Prom
     await command();
     return true;
   } catch {
-    notice.set(COMMAND_FAILED[kind]);
+    notice.set({ title: COMMAND_FAILED[kind], text: "Réessayez dans un instant." });
     return false;
   }
 }

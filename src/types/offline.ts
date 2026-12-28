@@ -10,7 +10,9 @@ export type DownloadFailure =
   /** Taille reçue différente de celle du catalogue : rien n'est conservé. */
   | "corrupt"
   /** MP3 enregistré puis effacé ou rendu illisible par le navigateur. */
-  | "missing";
+  | "missing"
+  /** Reçu, mais refusé par le stockage pour une autre raison que la place. */
+  | "unsaved";
 
 /** L'absence d'état signifie « en ligne seulement ». */
 export type ChapterDownload =

@@ -1,5 +1,6 @@
 import { useState, useSyncExternalStore } from "react";
-import { clearListened, listenedIn, markListened, progress } from "../app/progress";
+import { canMark, markHeard, planChoice } from "../app/plans";
+import { clearListened, listenedIn, progress } from "../app/progress";
 import { catalog } from "../data";
 import type { Book } from "../types";
 import { Button, ConfirmDialog, formatCount, formatDuration, plural, ProgressBar } from "../ui";
@@ -32,16 +33,18 @@ export function BibleProgress() {
 
 /** Avancement dans un livre, avec de quoi le corriger. */
 export function BookProgress({ book }: { book: Book }) {
-  const count = listenedIn(book.id, useProgress());
+  const heard = useProgress();
+  const plan = useSyncExternalStore(planChoice.subscribe, planChoice.get);
+  const count = listenedIn(book.id, heard);
   const [asking, setAsking] = useState(false);
   const total = book.sizes.length;
   const refs = catalog.chaptersOf(book.id);
   return (
     <div className={styles.book}>
-      <p>{count === total ? "Livre écouté en entier" : `${count} sur ${plural(total, "chapitre")} ${count > 1 ? "écoutés" : "écouté"}`}</p>
+      <p>{count === total ? "Livre écouté en entier" : `Chapitres écoutés : ${count} sur ${total}`}</p>
       <div className={styles.buttons}>
-        {count < total && (
-          <Button variant="quiet" onClick={() => markListened(refs.filter((ref) => progress.get()[catalog.toKey(ref)] === undefined))}>
+        {canMark(refs, heard, plan) && (
+          <Button variant="quiet" onClick={() => markHeard(refs)}>
             Tout marquer comme écouté
           </Button>
         )}
