@@ -40,8 +40,9 @@ export interface Player {
   /**
    * Charge un chapitre et lance la lecture. À appeler directement dans le gestionnaire
    * du geste de l'utilisateur : Safari refuse sinon la lecture.
+   * `atSeconds` : instant de départ, le début par défaut.
    */
-  open(ref: ChapterRef): void;
+  open(ref: ChapterRef, atSeconds?: number): void;
   play(): void;
   pause(): void;
   /** Relance le chapitre en erreur, à la même position. */

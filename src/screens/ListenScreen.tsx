@@ -5,6 +5,7 @@ import { catalog } from "../data";
 import type { ChapterRef } from "../types";
 import { ChapterList, Columns, downloadOf, ResumeHero, Section, WelcomeHero } from "../ui";
 import { AppearancePanel } from "./AppearancePanel";
+import { BookmarkSection } from "./Bookmarks";
 import { InstallOffer } from "./InstallOffer";
 
 const UPCOMING = 3;
@@ -58,6 +59,7 @@ export function ListenScreen() {
         <>
           <Hero />
           <Lists />
+          <BookmarkSection />
         </>
       ) : (
         <WelcomeHero

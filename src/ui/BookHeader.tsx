@@ -4,7 +4,7 @@ import styles from "./BookHeader.module.css";
 import { Button } from "./Button";
 import { FitTitle } from "./FitTitle";
 import { plural } from "./format";
-import { ChevronLeftIcon, PlayIcon } from "./icons";
+import { ChevronLeftIcon, PlayIcon, StarIcon } from "./icons";
 import { BookRelief } from "./Relief";
 
 interface BookHeaderProps {
@@ -18,17 +18,26 @@ interface BookHeaderProps {
   onListen: () => void;
   /** Faux si le chapitre de départ n'est pas écoutable maintenant. */
   canListen: boolean;
+  favorite: boolean;
+  onToggleFavorite: () => void;
   /** `DownloadButton`. */
   download: ReactNode;
 }
 
-export function BookHeader({ book, startAt, resume, current, isReady, onBack, onListen, canListen, download }: BookHeaderProps) {
+export function BookHeader(props: BookHeaderProps) {
+  const { book, startAt, resume, current, isReady, onBack, onListen, canListen, favorite, onToggleFavorite, download } = props;
   return (
     <header className={styles.header}>
-      <button type="button" className={styles.back} onClick={onBack}>
-        <ChevronLeftIcon size={20} />
-        Bibliothèque
-      </button>
+      <div className={styles.top}>
+        <button type="button" className={styles.back} onClick={onBack}>
+          <ChevronLeftIcon size={20} />
+          Bibliothèque
+        </button>
+        <button type="button" className={styles.favorite} aria-pressed={favorite} onClick={onToggleFavorite}>
+          <StarIcon filled={favorite} />
+          Favori
+        </button>
+      </div>
       <FitTitle size="book">{book.name}</FitTitle>
       <BookRelief book={book} chapter={current} isReady={isReady} size="m" />
       <p className={styles.meta}>{plural(book.sizes.length, "chapitre")}. Un trait par chapitre, plus haut s’il est plus long.</p>

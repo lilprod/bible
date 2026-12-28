@@ -49,7 +49,8 @@ Passage à la mise en page ordinateur : 56 rem.
 - `Player.open`, `play` et `retry` s'appellent directement dans le rappel du composant, sinon Safari bloque le son.
 - `summarizeBook` donne l'état d'un livre. Mettre le livre en cours en tête de la liste des téléchargements.
 - `ChapterGrid` appelle `onPlay` même pour un chapitre indisponible : afficher alors l'erreur `offline`.
-- Une suppression passe toujours par `ConfirmDialog`.
+- « Marquer » enregistre l'instant tout de suite ; la note vient après et reste facultative.
+- Une suppression de MP3 passe toujours par `ConfirmDialog`.
 - `sleepLeft` se calcule depuis `sleepAt`, en minutes arrondies vers le haut.
 - Au changement d'écran, placer le focus sur `#contenu` et remonter en haut de page.
 - Ajouter `<meta name="theme-color">` : `#ffffff` en clair, `#000000` en sombre.

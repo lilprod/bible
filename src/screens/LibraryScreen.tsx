@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useOnline, usePlayer, useStatuses } from "../app/hooks";
+import { favoriteBooks } from "../app/kept";
 import { hasStarted, navigation } from "../app/services";
 import { catalog } from "../data";
 import type { Book, BookId } from "../types";
@@ -17,6 +18,8 @@ export function LibraryScreen() {
   const current = usePlayer((s) => (hasStarted() ? s.current.book : null));
   const [selected, setSelected] = useState(() => shelfSelection ?? current ?? 1);
   const items = catalog.books.map((book) => ({ book, offline: summarizeBook(book, downloads) }));
+  const favorites = useSyncExternalStore(favoriteBooks.subscribe, favoriteBooks.get);
+  const kept = items.filter((item) => favorites.includes(item.book.id));
   return (
     <>
       <PageTitle>Bibliothèque</PageTitle>
@@ -30,6 +33,11 @@ export function LibraryScreen() {
         onOpen={openBook}
         isReady={(book) => items[book.id - 1]?.offline.status === "ready"}
       />
+      {kept.length > 0 && (
+        <Section title="Livres favoris">
+          <BookList items={kept} current={current} online={online} onOpen={open} />
+        </Section>
+      )}
       <Section
         title="Ancien Testament"
         aside={

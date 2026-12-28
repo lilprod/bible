@@ -1,5 +1,5 @@
 import type { Book, PlaybackRate, PlayerSnapshot, SleepTimer } from "../types";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { IconButton } from "./Button";
 import { RatePicker, SleepTimerPicker, type SleepLeft } from "./Choices";
 import { Dialog } from "./Dialog";
@@ -7,7 +7,7 @@ import { ErrorMessage } from "./Messages";
 import { FitTitle } from "./FitTitle";
 import { formatRate, PLAYER_ERROR_TEXT } from "./format";
 import styles from "./FullPlayer.module.css";
-import { ChainIcon, ChevronDownIcon, SpeedIcon, StarIcon, TimerIcon } from "./icons";
+import { BookmarkIcon, ChainIcon, ChevronDownIcon, SpeedIcon, StarIcon, TimerIcon } from "./icons";
 import { BookRelief } from "./Relief";
 import { SeekSlider } from "./SeekSlider";
 import { StatusLabel, type ShownStatus } from "./Status";
@@ -26,9 +26,13 @@ interface FullPlayerProps {
   hasNext: boolean;
   actions: PlayerActions;
   onToggleFavorite: () => void;
+  /** Garde l'instant en cours. */
+  onBookmark: () => void;
   onRate: (rate: PlaybackRate) => void;
   onAutoAdvance: (enabled: boolean) => void;
   onSleepTimer: (timer: SleepTimer | null) => void;
+  /** Dialogue posé sur le lecteur. */
+  children?: ReactNode;
 }
 
 export function FullPlayer(props: FullPlayerProps) {
@@ -44,10 +48,16 @@ export function FullPlayer(props: FullPlayerProps) {
           <IconButton label="Réduire le lecteur" onClick={onClose}>
             <ChevronDownIcon size={28} />
           </IconButton>
-          <button type="button" className={styles.favorite} aria-pressed={favorite} onClick={props.onToggleFavorite}>
-            <StarIcon filled={favorite} />
-            <span>Favori</span>
-          </button>
+          <div className={styles.keep}>
+            <button type="button" className={styles.favorite} aria-haspopup="dialog" onClick={props.onBookmark}>
+              <BookmarkIcon />
+              <span>Marquer</span>
+            </button>
+            <button type="button" className={styles.favorite} aria-pressed={favorite} onClick={props.onToggleFavorite}>
+              <StarIcon filled={favorite} />
+              <span>Favori</span>
+            </button>
+          </div>
         </header>
 
         <div className={styles.main}>
@@ -107,6 +117,7 @@ export function FullPlayer(props: FullPlayerProps) {
       </div>
       <RatePicker open={picker === "rate"} rate={rate} onChoose={props.onRate} onClose={() => setPicker(null)} />
       <SleepTimerPicker open={picker === "timer"} left={sleepLeft} chosen={snapshot.sleepTimer} onChoose={props.onSleepTimer} onClose={() => setPicker(null)} />
+      {props.children}
     </Dialog>
   );
 }

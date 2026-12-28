@@ -1,8 +1,10 @@
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useDownloads, useFavorites, usePlayer, useSleepLeft } from "../app/hooks";
+import { addBookmark, type Bookmark } from "../app/kept";
 import { favorites, hasStarted, navigation, notice, player, playerActions } from "../app/services";
 import { catalog } from "../data";
 import { chapterStatus, downloadOf, ErrorMessage, FullPlayer, MiniPlayer, PLAYER_ERROR_TEXT } from "../ui";
+import { BookmarkDialog } from "./Bookmarks";
 import styles from "./screens.module.css";
 
 const neighbours = (ref: Parameters<typeof catalog.next>[0]) => ({
@@ -54,6 +56,7 @@ export function FullPlayerPanel({ open }: { open: boolean }) {
   const offline = useDownloads((chapters) => chapterStatus(downloadOf(chapters, current)));
   const favorite = useFavorites().has(catalog.toKey(current));
   const left = useSleepLeft();
+  const [added, setAdded] = useState<Bookmark | null>(null);
   const book = catalog.book(current.book);
   if (!book) return null;
   return (
@@ -71,6 +74,12 @@ export function FullPlayerPanel({ open }: { open: boolean }) {
       onRate={player.setRate}
       onAutoAdvance={player.setAutoAdvance}
       onSleepTimer={player.setSleepTimer}
-    />
+      onBookmark={() => {
+        const now = player.getSnapshot();
+        setAdded(addBookmark(now.current, now.positionSeconds));
+      }}
+    >
+      <BookmarkDialog bookmark={added} title="Marque-page ajouté" onClose={() => setAdded(null)} />
+    </FullPlayer>
   );
 }

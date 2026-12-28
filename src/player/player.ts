@@ -537,9 +537,9 @@ export function createPlayer(options: PlayerOptions): Player {
       return () => void listeners.delete(listener);
     },
     getSnapshot: () => snapshot,
-    open: (ref) =>
+    open: (ref, atSeconds = 0) =>
       batch(() => {
-        if (catalog.isValid(ref)) load(ref, 0, true, true);
+        if (catalog.isValid(ref)) load(ref, resumable(atSeconds, catalog.durationOf(ref)), true, true);
       }),
     play: () => batch(play),
     pause: () => batch(pause),

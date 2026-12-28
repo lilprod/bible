@@ -195,6 +195,8 @@ function BookPage({ player }: { player: Fake }) {
     <>
       <BookHeader
         book={book}
+        favorite={false}
+        onToggleFavorite={() => {}}
         startAt={chapter ?? 1}
         resume={chapter !== null}
         current={chapter}
@@ -369,6 +371,7 @@ function App() {
         {...nav}
         actions={actions}
         onToggleFavorite={() => setFavorite(!favorite)}
+        onBookmark={() => {}}
         onRate={(rate) => change({ rate })}
         onAutoAdvance={(autoAdvance) => change({ autoAdvance })}
         onSleepTimer={setSleep}

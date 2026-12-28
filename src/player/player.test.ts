@@ -101,6 +101,17 @@ describe("geste de l'utilisateur et préchargement", () => {
     expect(s.audio.plays).toEqual([SILENCE, "blob:1"]);
   });
 
+  it("ouvre un chapitre à l'instant demandé", async () => {
+    const s = setup({ store: new FakeStore(ref(43, 3)) });
+    s.player.open(ref(43, 3), 84);
+    await flush();
+    s.audio.start(270);
+    expect(s.audio.currentTime).toBe(84);
+    expect(state(s)).toMatchObject({ current: ref(43, 3), positionSeconds: 84 });
+    s.player.open(ref(43, 3), 99999);
+    expect(state(s).positionSeconds).toBe(0);
+  });
+
   it("ignore les événements du silence", async () => {
     const s = setup({ store: new FakeStore() });
     s.store.mode = "hold";

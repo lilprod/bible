@@ -1,4 +1,4 @@
-import { memo, useCallback } from "react";
+import { memo, useCallback, useSyncExternalStore } from "react";
 import {
   useDatabase,
   useDownloads,
@@ -9,6 +9,7 @@ import {
   usePaused,
   usePlayer,
 } from "../app/hooks";
+import { favoriteBooks, toggleFavoriteBook } from "../app/kept";
 import { DOWNLOADS, LIBRARY } from "../app/routes";
 import { sameOffline } from "../app/selectors";
 import { downloads, hasStarted, navigation, playChapter, playerActions, run } from "../app/services";
@@ -95,6 +96,7 @@ export function BookScreen({ id }: { id: BookId }) {
   const startAt = current ?? 1;
   const startReady = useDownloads((chapters) => downloadOf(chapters, { book: id, chapter: startAt })?.status === "ready");
   const downloaded = useGridDownloads();
+  const favorite = useSyncExternalStore(favoriteBooks.subscribe, favoriteBooks.get).includes(id);
   const removal = useRemoval();
   const isReady = useCallback((chapter: number) => downloadOf(downloaded, { book: id, chapter })?.status === "ready", [downloaded, id]);
   if (!book) return null;
@@ -107,6 +109,8 @@ export function BookScreen({ id }: { id: BookId }) {
         current={current}
         isReady={isReady}
         canListen={online || startReady}
+        favorite={favorite}
+        onToggleFavorite={() => toggleFavoriteBook(id)}
         onBack={() => navigation.backTo(LIBRARY)}
         onListen={current === null ? () => playChapter({ book: id, chapter: 1 }) : playerActions.onPlay}
         download={<BookDownload book={book} onRemove={removal.ask} />}

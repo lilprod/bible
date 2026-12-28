@@ -77,6 +77,11 @@ export const StarIcon = ({ filled = false, ...p }: IconProps & { filled?: boolea
     <path d={STAR} fill={filled ? "currentColor" : "none"} />
   </Stroke>
 );
+export const BookmarkIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M6.5 4.5h11v15L12 15.5l-5.5 4z" />
+  </Stroke>
+);
 export const ChevronDownIcon = (p: IconProps) => (
   <Stroke {...p}>
     <path d="m5 9 7 7 7-7" />
