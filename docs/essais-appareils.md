@@ -12,7 +12,7 @@ Premiers essais confirmés le 28 décembre 2026. Modèle et version d’iOS non 
 - [x] **Écran verrouillé** : lancer Ruth 1 et laisser finir. Ruth 2 s’enchaîne.
 - [x] Arrêter l’écoute : le son s’arrête et la barre disparaît.
 - [x] Ruth téléchargée s’écoute en mode avion après fermeture et réouverture. Non précisé : dans Safari ou dans l’application installée.
-- [ ] La même chose en mode avion.
+- [ ] Écran verrouillé et mode avion : Ruth 2 s’enchaîne après Ruth 1.
 - [ ] Les commandes de l’écran verrouillé marchent : pause, lecture, chapitre suivant.
 - [ ] Minuterie de 15 minutes et « À la fin du chapitre », écran verrouillé.
 - [ ] Un appel entrant ou un casque débranché met en pause. La lecture ne repart pas toute seule.
