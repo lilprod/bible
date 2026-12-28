@@ -536,3 +536,109 @@ describe("Media Session", () => {
     expect(state(s).status).toBe("playing");
   });
 });
+
+describe("position retenue tant que le nouveau chapitre n'a pas joué", () => {
+  /** Écoute Jean 3 jusqu'à 42 s, puis touche hors ligne un chapitre non enregistré. */
+  async function offlineTap(): Promise<Setup> {
+    const s = await playing();
+    s.audio.at(42);
+    s.navigator.onLine = false;
+    s.player.open(ref(1, 5));
+    await flush();
+    return s;
+  }
+
+  it("garde la position précédente, avec l'erreur et Réessayer", async () => {
+    const s = await offlineTap();
+    expect(state(s)).toMatchObject({ current: ref(1, 5), status: "error", error: "offline" });
+    expect(stored(s)).toMatchObject({ book: 43, chapter: 3, time: 42 });
+    s.window.dispatchEvent(new Event("pagehide"));
+    s.player.setRate(1.2);
+    expect(stored(s)).toMatchObject({ book: 43, chapter: 3, time: 42, speed: 1.2 });
+    expect(state(setup({ storage: s.storage }))).toMatchObject({ current: ref(43, 3), positionSeconds: 42 });
+  });
+
+  it("retient le nouveau chapitre dès qu'il joue, après Réessayer", async () => {
+    const s = await offlineTap();
+    s.navigator.onLine = true;
+    s.player.retry();
+    await flush();
+    expect(stored(s)).toMatchObject({ book: 43, chapter: 3, time: 42 });
+    s.audio.start();
+    expect(stored(s)).toMatchObject({ book: 1, chapter: 5, time: 0 });
+  });
+
+  it("garde le chapitre écouté après plusieurs essais sans son", async () => {
+    const s = await offlineTap();
+    s.player.open(ref(2, 2));
+    s.player.next();
+    await flush();
+    expect(stored(s)).toMatchObject({ book: 43, chapter: 3, time: 42 });
+  });
+});
+
+describe("chargement réseau sans progrès", () => {
+  async function loading(): Promise<Setup> {
+    const s = setup();
+    await flush();
+    s.player.open(ref(43, 3));
+    await flush();
+    return s;
+  }
+
+  it("mène à une erreur après 20 secondes, et Réessayer relance", async () => {
+    const s = await loading();
+    s.clock.advance(19_999);
+    expect(state(s).status).toBe("loading");
+    s.clock.advance(1);
+    expect(state(s)).toMatchObject({ status: "error", error: "unavailable" });
+    s.player.retry();
+    await flush();
+    expect(s.audio.src).toBe(urlOf(ref(43, 3)));
+    s.audio.start();
+    expect(state(s).status).toBe("playing");
+  });
+
+  it("repart à chaque progression", async () => {
+    const s = await loading();
+    for (let i = 0; i < 5; i++) {
+      s.clock.advance(15_000);
+      s.audio.emit("progress");
+    }
+    expect(state(s).status).toBe("loading");
+    s.clock.advance(20_000);
+    expect(state(s).status).toBe("error");
+  });
+
+  it("surveille aussi une coupure en cours d'écoute", async () => {
+    const s = await playing();
+    s.clock.advance(60_000);
+    expect(state(s).status).toBe("playing");
+    s.audio.emit("waiting");
+    s.clock.advance(20_000);
+    expect(state(s)).toMatchObject({ status: "error", error: "unavailable" });
+  });
+
+  it("s'arrête avec la pause, et ne concerne pas un fichier enregistré", async () => {
+    const s = await loading();
+    s.player.pause();
+    s.clock.advance(60_000);
+    expect(state(s).status).toBe("paused");
+
+    const saved = setup({ store: new FakeStore(ref(43, 3)) });
+    await flush();
+    saved.player.open(ref(43, 3));
+    await flush();
+    saved.clock.advance(60_000);
+    expect(state(saved).status).toBe("loading");
+  });
+
+  it("repart de zéro pour chaque nouveau chapitre", async () => {
+    const s = await loading();
+    s.clock.advance(15_000);
+    s.player.next();
+    await flush();
+    s.clock.advance(15_000);
+    expect(state(s).status).toBe("loading");
+  });
+});

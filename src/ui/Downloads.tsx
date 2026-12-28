@@ -36,6 +36,8 @@ interface DownloadButtonProps extends BookDownloadActions {
   /** Pause de toute la file. */
   paused: PauseReason | null;
   online: boolean;
+  /** Lève la pause demandée par l'utilisateur. */
+  onResume?: (() => void) | undefined;
 }
 
 function progressText(offline: BookOffline): string {
@@ -43,7 +45,7 @@ function progressText(offline: BookOffline): string {
 }
 
 /** Téléchargement d'un livre, dans tous ses états. La taille est annoncée avant. */
-export function DownloadButton({ book, offline, paused, online, onDownload, onCancel, onRetry, onRemove }: DownloadButtonProps) {
+export function DownloadButton({ book, offline, paused, online, onDownload, onCancel, onRetry, onRemove, onResume }: DownloadButtonProps) {
   const { status, failure, receivedBytes, totalBytes } = offline;
 
   if (status === "online" || status === "partial") {
@@ -77,9 +79,16 @@ export function DownloadButton({ book, offline, paused, online, onDownload, onCa
       <div className={styles.control}>
         <StatusLabel status="failed" />
         <p className={styles.help}>{FAILURE_TEXT[failure ?? "server"]}</p>
-        <Button onClick={onRetry} disabled={!online}>
-          Réessayer
-        </Button>
+        <div className={styles.choices}>
+          <Button onClick={onRetry} disabled={!online}>
+            Réessayer
+          </Button>
+          {offline.readyChapters > 0 && (
+            <Button variant="quiet" aria-label={`Supprimer ${book.name} de cet appareil`} onClick={onRemove}>
+              Supprimer
+            </Button>
+          )}
+        </div>
       </div>
     );
   }
@@ -94,6 +103,7 @@ export function DownloadButton({ book, offline, paused, online, onDownload, onCa
         </Button>
       </div>
       <ProgressBar value={receivedBytes / totalBytes} label={`Téléchargement de ${book.name}`} />
+      {paused === "user" && onResume && <Button onClick={onResume}>Reprendre</Button>}
     </div>
   );
 }
@@ -140,9 +150,16 @@ export function DownloadRow({ book, offline, paused, onOpen, onCancel, onRetry, 
             Annuler
           </Button>
         ) : status === "failed" ? (
-          <Button variant="quiet" aria-label={`Réessayer le téléchargement de ${book.name}`} onClick={onRetry}>
-            Réessayer
-          </Button>
+          <>
+            <Button variant="quiet" aria-label={`Réessayer le téléchargement de ${book.name}`} onClick={onRetry}>
+              Réessayer
+            </Button>
+            {offline.readyChapters > 0 && (
+              <Button variant="quiet" aria-label={`Supprimer ${book.name} de cet appareil`} onClick={onRemove}>
+                Supprimer
+              </Button>
+            )}
+          </>
         ) : (
           <Button variant="quiet" aria-label={`Supprimer ${book.name} de cet appareil`} onClick={onRemove}>
             Supprimer

@@ -45,6 +45,8 @@ const POSITION_EVERY_MS = 250;
 /** Attente du stockage avant de tenter le réseau ; plus longue hors ligne, faute d'alternative. */
 const STORE_TIMEOUT_MS = 3000;
 const STORE_TIMEOUT_OFFLINE_MS = 10000;
+/** Chargement en ligne sans aucun progrès : le réseau est mort, même si l'appareil se dit connecté. */
+const NETWORK_TIMEOUT_MS = 20000;
 
 const same = (a: ChapterRef, b: ChapterRef): boolean => a.book === b.book && a.chapter === b.chapter;
 
@@ -113,6 +115,11 @@ export function createPlayer(options: PlayerOptions): Player {
   let lastSave = clock.now();
   let lastPosition = 0;
   let sleepHandle: unknown;
+  let stallHandle: unknown;
+  /** Le chapitre courant a joué, ou c'est celui retrouvé dans la mémoire. */
+  let started = true;
+  /** Tant que le chapitre courant n'a pas joué : celui qu'on écoutait, seul à retenir. */
+  let heard: { readonly ref: ChapterRef; readonly time: number } | null = null;
 
   /* ---------- Instantané ---------- */
 
@@ -126,9 +133,12 @@ export function createPlayer(options: PlayerOptions): Player {
       action();
     } finally {
       depth -= 1;
-      if (depth === 0 && changed) {
-        changed = false;
-        for (const listener of [...listeners]) listener();
+      if (depth === 0) {
+        watchNetwork();
+        if (changed) {
+          changed = false;
+          for (const listener of [...listeners]) listener();
+        }
       }
     }
   }
@@ -140,6 +150,22 @@ export function createPlayer(options: PlayerOptions): Player {
     changed = true;
   }
 
+  /* ---------- Réseau muet ---------- */
+
+  function stopWatching(): void {
+    clock.clearTimeout(stallHandle);
+    stallHandle = undefined;
+  }
+
+  /** Le délai court seulement pendant un chargement en ligne. */
+  function watchNetwork(): void {
+    if (source !== "chapter" || !fromNetwork || snapshot.status !== "loading") return stopWatching();
+    stallHandle ??= clock.setTimeout(
+      () => batch(() => fail(network.onLine ? "unavailable" : "offline")),
+      NETWORK_TIMEOUT_MS,
+    );
+  }
+
   /* ---------- Mémoire ---------- */
 
   const time = (): number => (source === "chapter" && ready ? audio.currentTime : snapshot.positionSeconds);
@@ -148,8 +174,8 @@ export function createPlayer(options: PlayerOptions): Player {
     lastSave = clock.now();
     dirty = false;
     writeMemory(storage, {
-      ref: snapshot.current,
-      time: finished ? 0 : resumable(time(), snapshot.durationSeconds),
+      ref: heard?.ref ?? snapshot.current,
+      time: heard?.time ?? (finished ? 0 : resumable(time(), snapshot.durationSeconds)),
       rate: snapshot.rate,
       auto: snapshot.autoAdvance,
       listened,
@@ -279,6 +305,13 @@ export function createPlayer(options: PlayerOptions): Player {
 
   function load(ref: ChapterRef, position: number, play: boolean, gesture: boolean): void {
     generation += 1;
+    stopWatching(); // Chaque chargement a droit au délai entier.
+    if (!same(ref, snapshot.current)) {
+      if (started) {
+        heard = { ref: snapshot.current, time: finished ? 0 : resumable(time(), snapshot.durationSeconds) };
+      }
+      started = false;
+    }
     const current = same(ref, snapshot.current) ? snapshot.current : Object.freeze({ book: ref.book, chapter: ref.chapter });
     wanted = play;
     finished = false;
@@ -388,7 +421,9 @@ export function createPlayer(options: PlayerOptions): Player {
     );
   }
 
+  on("progress", stopWatching); // Relancé aussitôt par `batch` si le chargement continue.
   on("loadedmetadata", () => {
+    stopWatching();
     ready = true;
     const duration = audio.duration;
     if (Number.isFinite(duration) && duration > 0) set({ durationSeconds: duration });
@@ -426,7 +461,9 @@ export function createPlayer(options: PlayerOptions): Player {
     wanted = true;
     set({ status: "playing", error: null });
     showPosition();
-    if (!listened) {
+    if (!started || !listened) {
+      started = true;
+      heard = null;
       listened = true;
       save();
     }

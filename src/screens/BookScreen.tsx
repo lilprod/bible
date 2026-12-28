@@ -52,6 +52,7 @@ function BookDownload({ book, onRemove }: { book: Book; onRemove: (book: Book) =
         onRetry={download}
         onCancel={() => void run("cancel", () => downloads.cancel(refs))}
         onRemove={() => onRemove(book)}
+        onResume={() => void run("resume", () => downloads.resume())}
       />
       {paused === "storage-full" && offline.status === "queued" && (
         <ErrorMessage
