@@ -1,0 +1,34 @@
+.title {
+  font-size: var(--text-xl);
+}
+
+.why {
+  margin-top: var(--s3);
+  color: var(--ink-2);
+}
+
+.steps {
+  display: grid;
+  gap: var(--s4);
+  margin-top: var(--s5);
+  padding-left: var(--s6);
+  font-size: var(--text-m);
+  line-height: 1.4;
+}
+
+.steps li::marker {
+  font-weight: 500;
+}
+
+.glyph {
+  display: inline-block;
+  vertical-align: -0.3em;
+  margin-inline: var(--s1);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
