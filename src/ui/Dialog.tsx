@@ -36,6 +36,10 @@ export function Dialog({ open, onClose, labelledBy, label, shape = "sheet", chil
         event.preventDefault();
         onClose();
       }}
+      // Le navigateur peut fermer sans « cancel » (Échap répété) : prévenir l'appelant.
+      onClose={(event) => {
+        if (event.target === event.currentTarget && open) onClose();
+      }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

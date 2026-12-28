@@ -52,7 +52,15 @@ interface AppShellProps extends NavigationProps {
 export function AppShell({ banner, player, children, ...nav }: AppShellProps) {
   return (
     <div className={styles.shell}>
-      <a className={styles.skip} href="#contenu">
+      <a
+        className={styles.skip}
+        href="#contenu"
+        onClick={(event) => {
+          // Le hash sert à la navigation : déplacer le focus sans toucher à l'adresse.
+          event.preventDefault();
+          document.getElementById("contenu")?.focus();
+        }}
+      >
         Aller au contenu
       </a>
       <header className={styles.bar}>

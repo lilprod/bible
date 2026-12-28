@@ -1,12 +1,15 @@
+// En premier : `beforeinstallprompt` arrive tôt.
+import "./install";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { App } from "./screens/App";
+import "./styles/index.css";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Élément #root introuvable");
 
-// Remplacé par les écrans du sous-projet 5.
 createRoot(root).render(
   <StrictMode>
-    <h1>Bible audio</h1>
+    <App />
   </StrictMode>,
 );

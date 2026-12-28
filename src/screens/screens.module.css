@@ -1,0 +1,50 @@
+.note {
+  color: var(--ink-2);
+  margin-bottom: var(--s4);
+}
+
+.spaced {
+  margin-bottom: var(--s6);
+}
+
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3) var(--s4);
+  margin-top: var(--s7);
+  padding-block: var(--s4);
+  border-block: 1px solid var(--line);
+}
+
+.update {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+  margin-bottom: var(--s5);
+  padding-bottom: var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+
+.offer p,
+.update p {
+  flex: 1 1 16rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.dockError {
+  margin-bottom: var(--s2);
+}
+
+/* Laisse défiler le dernier contenu au-dessus d'un message posé sur le lecteur. */
+.clearance {
+  height: 12rem;
+}
