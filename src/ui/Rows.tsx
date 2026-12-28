@@ -9,6 +9,8 @@ import styles from "./Rows.module.css";
 export interface BookListItem {
   readonly book: Book;
   readonly offline: BookOffline;
+  /** Nombre de chapitres écoutés. */
+  readonly listened?: number;
 }
 
 interface BookListProps {
@@ -34,7 +36,7 @@ export function BookList({ items, current = null, online, onOpen }: BookListProp
         <section key={group.section} className={styles.group}>
           <h3>{group.section}</h3>
           <ul>
-            {group.items.map(({ book, offline }) => (
+            {group.items.map(({ book, offline, listened = 0 }) => (
               <li key={book.id}>
                 <button type="button" className={cx(styles.row, !online && offline.readyChapters === 0 && styles.away)} onClick={() => onOpen(book)}>
                   <span className={styles.main}>
@@ -45,6 +47,9 @@ export function BookList({ items, current = null, online, onOpen }: BookListProp
                     <span className={styles.sub}>
                       <BookSubtitle offline={offline} online={online} />
                     </span>
+                    {listened > 0 && (
+                      <span className={styles.sub}>{listened === book.sizes.length ? "Écouté en entier" : `${plural(listened, "chapitre")} ${listened > 1 ? "écoutés" : "écouté"}`}</span>
+                    )}
                   </span>
                   <ChevronRightIcon size={20} />
                 </button>

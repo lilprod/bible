@@ -50,6 +50,9 @@ Passage à la mise en page ordinateur : 56 rem.
 - `summarizeBook` donne l'état d'un livre. Mettre le livre en cours en tête de la liste des téléchargements.
 - `ChapterGrid` appelle `onPlay` même pour un chapitre indisponible : afficher alors l'erreur `offline`.
 - « Marquer » enregistre l'instant tout de suite ; la note vient après et reste facultative.
+- Grille des chapitres : le signe dit s'il est sur l'appareil, le trait du bas dit qu'il est écouté.
+- Un chapitre est écouté quand le son arrive à la fin, pas quand on y saute avec le curseur.
+- Plan d'écoute : on montre la première portion non finie, jamais un retard.
 - Une suppression de MP3 passe toujours par `ConfirmDialog`.
 - `sleepLeft` se calcule depuis `sleepAt`, en minutes arrondies vers le haut.
 - Au changement d'écran, placer le focus sur `#contenu` et remonter en haut de page.

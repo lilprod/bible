@@ -23,7 +23,7 @@ interface ChoiceDialogProps<T> {
 }
 
 /** Liste de choix : une touche applique et ferme. */
-function ChoiceDialog<T extends string | number>(props: ChoiceDialogProps<T>) {
+export function ChoiceDialog<T extends string | number>(props: ChoiceDialogProps<T>) {
   const { open, title, intro, options, value, onChoose, onClose } = props;
   const id = useId();
   return (

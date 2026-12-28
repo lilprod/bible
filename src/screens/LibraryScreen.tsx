@@ -1,10 +1,12 @@
 import { useState, useSyncExternalStore } from "react";
 import { useOnline, usePlayer, useStatuses } from "../app/hooks";
 import { favoriteBooks } from "../app/kept";
+import { listenedIn } from "../app/progress";
 import { hasStarted, navigation } from "../app/services";
 import { catalog } from "../data";
 import type { Book, BookId } from "../types";
 import { BookList, Button, PageTitle, Section, Shelf, summarizeBook } from "../ui";
+import { BibleProgress, useProgress } from "./Progression";
 
 /** Livre pointé sur l'étagère, retrouvé quand on revient. */
 let shelfSelection: BookId | null = null;
@@ -17,7 +19,8 @@ export function LibraryScreen() {
   const online = useOnline();
   const current = usePlayer((s) => (hasStarted() ? s.current.book : null));
   const [selected, setSelected] = useState(() => shelfSelection ?? current ?? 1);
-  const items = catalog.books.map((book) => ({ book, offline: summarizeBook(book, downloads) }));
+  const heard = useProgress();
+  const items = catalog.books.map((book) => ({ book, offline: summarizeBook(book, downloads), listened: listenedIn(book.id, heard) }));
   const favorites = useSyncExternalStore(favoriteBooks.subscribe, favoriteBooks.get);
   const kept = items.filter((item) => favorites.includes(item.book.id));
   return (
@@ -33,6 +36,7 @@ export function LibraryScreen() {
         onOpen={openBook}
         isReady={(book) => items[book.id - 1]?.offline.status === "ready"}
       />
+      <BibleProgress />
       {kept.length > 0 && (
         <Section title="Livres favoris">
           <BookList items={kept} current={current} online={online} onOpen={open} />

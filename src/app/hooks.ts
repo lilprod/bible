@@ -101,6 +101,16 @@ export function useStorage(): StorageStatus | null {
   return status;
 }
 
+function subscribeVisible(listener: () => void): () => void {
+  document.addEventListener("visibilitychange", listener);
+  return () => document.removeEventListener("visibilitychange", listener);
+}
+
+/** Redessine au retour dans l'application si le jour a changé. */
+export function useToday(): string {
+  return useSyncExternalStore(subscribeVisible, () => new Date().toDateString());
+}
+
 export function useSleepLeft() {
   const sleepAt = usePlayer((s) => s.sleepAt);
   const [, setTick] = useState(0);

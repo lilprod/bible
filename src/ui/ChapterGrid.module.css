@@ -20,6 +20,20 @@
   transition: background-color var(--fast) var(--ease);
 }
 
+/* Écouté : un trait en bas de la case, distinct des signes de téléchargement. */
+.listened {
+  position: relative;
+}
+
+.listened::after {
+  content: "";
+  position: absolute;
+  inset: auto 22% 0.3125rem;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
 .state {
   display: grid;
   place-items: center;
@@ -81,6 +95,14 @@
   background: var(--surface-press);
 }
 
+.legend .listened {
+  color: var(--ink);
+}
+
+.legend .listened::after {
+  bottom: 0.1875rem;
+}
+
 @media (min-width: 56rem) {
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
@@ -96,5 +118,8 @@
   }
   .here {
     border-width: 4px;
+  }
+  .listened::after {
+    background: CanvasText;
   }
 }

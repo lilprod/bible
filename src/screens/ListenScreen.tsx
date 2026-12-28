@@ -7,6 +7,7 @@ import { ChapterList, Columns, downloadOf, ResumeHero, Section, WelcomeHero } fr
 import { AppearancePanel } from "./AppearancePanel";
 import { BookmarkSection } from "./Bookmarks";
 import { InstallOffer } from "./InstallOffer";
+import { PlanSection } from "./PlanSection";
 
 const UPCOMING = 3;
 
@@ -58,6 +59,7 @@ export function ListenScreen() {
       {started ? (
         <>
           <Hero />
+          <PlanSection />
           <Lists />
           <BookmarkSection />
         </>
@@ -69,6 +71,7 @@ export function ListenScreen() {
           onBrowse={() => navigation.go(LIBRARY)}
         />
       )}
+      {!started && <PlanSection />}
       <AppearancePanel />
       <InstallOffer />
     </>

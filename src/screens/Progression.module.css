@@ -1,0 +1,28 @@
+.bible {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s6);
+  color: var(--ink-2);
+}
+
+.bible strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.book {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--s4);
+  margin-top: var(--s5);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--line);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: calc(-1 * var(--s3));
+}

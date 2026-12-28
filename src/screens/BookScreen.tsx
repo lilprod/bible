@@ -10,6 +10,7 @@ import {
   usePlayer,
 } from "../app/hooks";
 import { favoriteBooks, toggleFavoriteBook } from "../app/kept";
+import { listenedIn } from "../app/progress";
 import { DOWNLOADS, LIBRARY } from "../app/routes";
 import { sameOffline } from "../app/selectors";
 import { downloads, hasStarted, navigation, playChapter, playerActions, run } from "../app/services";
@@ -27,6 +28,7 @@ import {
   Section,
   summarizeBook,
 } from "../ui";
+import { BookProgress, useProgress } from "./Progression";
 import { useRemoval } from "./RemoveDialog";
 import styles from "./screens.module.css";
 
@@ -71,9 +73,11 @@ const Chapters = memo(function Chapters({ book }: { book: Book }) {
   const chapters = useGridDownloads();
   const online = useOnline();
   const favorites = useFavorites();
+  const heard = useProgress();
   const current = usePlayer((s) => (hasStarted() && s.current.book === book.id ? s.current.chapter : null));
   const status = (chapter: number) => downloadOf(chapters, { book: book.id, chapter });
   const shown = SIGNS.filter((sign) => book.sizes.some((_, index) => chapterStatus(status(index + 1)) === sign));
+  const listened = listenedIn(book.id, heard) > 0;
   return (
     <Section title="Chapitres">
       <ChapterGrid
@@ -81,10 +85,12 @@ const Chapters = memo(function Chapters({ book }: { book: Book }) {
         current={current}
         downloadOf={status}
         isFavorite={(chapter) => favorites.has(`${book.id}/${chapter}`)}
+        isListened={(chapter) => heard[`${book.id}/${chapter}`] !== undefined}
         online={online}
         onPlay={(chapter) => playChapter({ book: book.id, chapter })}
       />
-      {shown.length > 0 && <ChapterLegend statuses={shown} />}
+      {(shown.length > 0 || listened) && <ChapterLegend statuses={shown} listened={listened} />}
+      <BookProgress book={book} />
     </Section>
   );
 });

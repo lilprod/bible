@@ -34,6 +34,13 @@ export function formatTime(seconds: number | null): string {
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${rest}` : `${m}:${rest}`;
 }
 
+/** « 13 min », « 1 h 05 ». Au moins une minute. */
+export function formatDuration(seconds: number): string {
+  const minutes = Math.max(1, Math.round(seconds / 60));
+  if (minutes < 60) return `${minutes}${NBSP}min`;
+  return `${Math.floor(minutes / 60)}${NBSP}h${NBSP}${String(minutes % 60).padStart(2, "0")}`;
+}
+
 /** Durée lue par un lecteur d'écran : « 4 minutes 7 secondes ». */
 export function speakTime(seconds: number): string {
   const s = Math.max(0, Math.floor(seconds));

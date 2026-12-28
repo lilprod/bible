@@ -10,12 +10,13 @@ interface ChapterGridProps {
   /** `undefined` : en ligne seulement. */
   downloadOf: (chapter: number) => ChapterDownload | undefined;
   isFavorite?: ((chapter: number) => boolean) | undefined;
+  isListened?: ((chapter: number) => boolean) | undefined;
   online: boolean;
   /** Appelé aussi pour un chapitre indisponible hors ligne : l'écran explique alors pourquoi. */
   onPlay: (chapter: number) => void;
 }
 
-export function ChapterGrid({ book, current = null, downloadOf, isFavorite, online, onPlay }: ChapterGridProps) {
+export function ChapterGrid({ book, current = null, downloadOf, isFavorite, isListened, online, onPlay }: ChapterGridProps) {
   return (
     <ul className={styles.grid}>
       {book.sizes.map((size, index) => {
@@ -24,17 +25,19 @@ export function ChapterGrid({ book, current = null, downloadOf, isFavorite, onli
         const status = chapterStatus(download);
         const away = !online && status !== "ready";
         const here = chapter === current;
+        const listened = isListened?.(chapter) ?? false;
         const name = [
           `${book.name} ${chapter}`,
           here && "chapitre en cours",
           statusText(status).toLowerCase(),
           isFavorite?.(chapter) && "favori",
+          listened && "écouté",
         ];
         return (
           <li key={chapter}>
             <button
               type="button"
-              className={cx(styles.cell, here && styles.here, away && styles.away)}
+              className={cx(styles.cell, here && styles.here, away && styles.away, listened && styles.listened)}
               aria-label={name.filter(Boolean).join(", ")}
               aria-current={here ? "true" : undefined}
               aria-disabled={away || undefined}
@@ -54,8 +57,14 @@ export function ChapterGrid({ book, current = null, downloadOf, isFavorite, onli
   );
 }
 
+interface ChapterLegendProps {
+  statuses: readonly ("ready" | "queued" | "downloading" | "failed")[];
+  /** Au moins un chapitre du livre est écouté. */
+  listened?: boolean;
+}
+
 /** Explique les signes de la grille. À afficher dès qu'un chapitre du livre a un état. */
-export function ChapterLegend({ statuses }: { statuses: readonly ("ready" | "queued" | "downloading" | "failed")[] }) {
+export function ChapterLegend({ statuses, listened = false }: ChapterLegendProps) {
   return (
     <ul className={styles.legend}>
       {statuses.map((status) => (
@@ -64,10 +73,18 @@ export function ChapterLegend({ statuses }: { statuses: readonly ("ready" | "que
           {statusText(status)}
         </li>
       ))}
-      <li>
-        <span className={styles.blank} aria-hidden="true" />
-        Sans signe : en ligne seulement
-      </li>
+      {listened && (
+        <li>
+          <span className={cx(styles.blank, styles.listened)} aria-hidden="true" />
+          Trait en bas : écouté
+        </li>
+      )}
+      {statuses.length > 0 && (
+        <li>
+          <span className={styles.blank} aria-hidden="true" />
+          Sans signe : en ligne seulement
+        </li>
+      )}
     </ul>
   );
 }
