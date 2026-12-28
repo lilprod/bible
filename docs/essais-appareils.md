@@ -7,11 +7,12 @@ Tout le reste est vérifié automatiquement, dans Chromium seulement. Ces points
 Premiers essais confirmés le 28 décembre 2026. Modèle et version d’iOS non précisés.
 
 - [ ] Dans Safari : la première écoute part en un seul toucher.
-- [ ] Installer par Partager, puis « Sur l’écran d’accueil ». L’icône et le nom sont justes.
-- [ ] Dans l’application installée : télécharger Ruth, passer en mode avion, fermer complètement l’application, la rouvrir, écouter Ruth et se déplacer dans le chapitre.
+- [x] Installer par Partager, puis « Sur l’écran d’accueil ».
+- [ ] L’icône et le nom sont justes.
+- [ ] En mode avion : se déplacer dans un chapitre téléchargé.
 - [x] **Écran verrouillé** : lancer Ruth 1 et laisser finir. Ruth 2 s’enchaîne.
 - [x] Arrêter l’écoute : le son s’arrête et la barre disparaît.
-- [x] Ruth téléchargée s’écoute en mode avion après fermeture et réouverture. Non précisé : dans Safari ou dans l’application installée.
+- [x] Dans l’application installée : Ruth téléchargée s’écoute en mode avion après fermeture et réouverture.
 - [ ] Écran verrouillé et mode avion : Ruth 2 s’enchaîne après Ruth 1.
 - [ ] Les commandes de l’écran verrouillé marchent : pause, lecture, chapitre suivant.
 - [ ] Minuterie de 15 minutes et « À la fin du chapitre », écran verrouillé.
