@@ -4,6 +4,7 @@ import { hasStarted, navigation, playChapter, playerActions } from "../app/servi
 import { catalog } from "../data";
 import type { ChapterRef } from "../types";
 import { ChapterList, Columns, downloadOf, ResumeHero, Section, WelcomeHero } from "../ui";
+import { AppearancePanel } from "./AppearancePanel";
 import { InstallOffer } from "./InstallOffer";
 
 const UPCOMING = 3;
@@ -66,6 +67,7 @@ export function ListenScreen() {
           onBrowse={() => navigation.go(LIBRARY)}
         />
       )}
+      <AppearancePanel />
       <InstallOffer />
     </>
   );

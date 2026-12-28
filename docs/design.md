@@ -24,6 +24,9 @@ C'est le geste de qui marque sa Bible. Il évite le bleu des interfaces courante
 lirait comme une erreur. Il a un seul sens, « vous êtes ici », et porte toujours de l'encre noire
 (14,3:1). Jamais en texte, en bouton ni en décor.
 
+L'utilisateur peut choisir une autre teinte de surligneur et forcer le thème (Écouter, « Apparence »).
+Les teintes sont dans `src/app/appearance.ts` ; un test impose 7:1 avec l'encre noire.
+
 ## Jetons (`src/styles/tokens.css`)
 
 | Rôle | Variables |

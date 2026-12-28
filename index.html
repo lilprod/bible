@@ -12,6 +12,13 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Bible audio" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <script>
+      // Thème choisi, appliqué avant le premier affichage (voir src/app/appearance.ts).
+      try {
+        const theme = JSON.parse(localStorage.getItem("bible-audio-apparence"))?.theme;
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
