@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bible audio en français</title>
+<meta name="description" content="Écouter la Bible en français, version Louis Segond 1910, chapitre par chapitre.">
+<meta name="theme-color" content="#16233f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='2' width='22' height='28' rx='3' fill='%231f3a68'/%3E%3Cpath d='M18 2h6v15l-3-3-3 3z' fill='%23c8203a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Bible audio</h1>
+  <p>Louis Segond 1910. Choisissez un livre, puis un chapitre.</p>
+</header>
+
+<main id="library"></main>
+
+<footer>
+  <p>Enregistrements diffusés par <a href="https://www.wordproject.org/bibles/audio/07_french/index.htm">WordProject</a>.</p>
+</footer>
+
+<section id="player" aria-label="Lecteur">
+  <p id="message" role="alert" hidden><span></span> <button type="button" id="retry">Réessayer</button></p>
+  <div class="seek">
+    <span id="elapsed">0:00</span>
+    <input id="seek" type="range" min="0" max="0" value="0" step="1" aria-label="Position dans le chapitre">
+    <span id="duration">–:––</span>
+  </div>
+  <div class="deck">
+    <button type="button" id="now" title="Voir ce livre"></button>
+    <div class="transport">
+      <button type="button" id="prev" aria-label="Chapitre précédent"><svg viewBox="0 0 24 24"><path d="M5 5h2.5v14H5zM20 5v14L9 12z"/></svg></button>
+      <button type="button" id="back" aria-label="Reculer de 15 secondes">−15 s</button>
+      <button type="button" id="play" aria-label="Lire"><svg viewBox="0 0 24 24"><path class="i-play" d="M7 4v16l13-8z"/><path class="i-pause" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+      <button type="button" id="forward" aria-label="Avancer de 15 secondes">+15 s</button>
+      <button type="button" id="next" aria-label="Chapitre suivant"><svg viewBox="0 0 24 24"><path d="M16.5 5H19v14h-2.5zM4 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="options">
+      <label><input type="checkbox" id="auto" checked> Enchaîner les chapitres</label>
+      <label>Vitesse
+        <select id="speed">
+          <option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.5">1,5×</option><option value="2">2×</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+</section>
+<noscript>Activez JavaScript pour utiliser le lecteur.</noscript>
+<script src="books.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
