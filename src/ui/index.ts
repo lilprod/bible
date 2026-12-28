@@ -11,7 +11,7 @@ export * from "./format";
 export { FullPlayer } from "./FullPlayer";
 export * from "./icons";
 export { ResumeHero, WelcomeHero } from "./ListenHero";
-export { EmptyState, ErrorMessage, OfflineBanner } from "./Messages";
+export { EmptyState, ErrorMessage, Notice, OfflineBanner } from "./Messages";
 export { MiniPlayer } from "./MiniPlayer";
 export { downloadOf, summarizeBook, type BookOffline } from "./offline";
 export { BibleRelief, BookRelief, Relief } from "./Relief";

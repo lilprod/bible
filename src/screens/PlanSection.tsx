@@ -51,7 +51,7 @@ function Today({ status }: { status: PlanStatus }) {
       <p className={styles.note}>
         {plan.name}, jour {day} sur {plan.days}
       </p>
-      <ProgressBar value={(day - 1) / plan.days} label={`Avancement du plan : ${plan.name}`} />
+      <ProgressBar value={(day - 1 + heard / portion.length) / plan.days} label={`Avancement du plan : ${plan.name}`} />
       {doneToday && heard === 0 && <p className={styles.lead}>C’est fait pour aujourd’hui.</p>}
       <p className={doneToday && heard === 0 ? styles.note : styles.lead}>
         {doneToday && heard === 0 && "Ensuite : "}

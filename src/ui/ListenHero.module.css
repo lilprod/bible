@@ -10,6 +10,13 @@
   letter-spacing: var(--track-title);
 }
 
+/* Le mini-lecteur montre déjà la lecture : place aux favoris et au plan. */
+@media (max-width: 55.99rem) {
+  .relief > svg {
+    height: 6rem;
+  }
+}
+
 .meta {
   max-width: 34rem;
   color: var(--ink-2);

@@ -20,7 +20,7 @@ export function MiniPlayer({ book, snapshot, hasPrevious, hasNext, actions, onEx
   const title = `${book.name} ${current.chapter}`;
   const detail =
     error !== null
-      ? PLAYER_ERROR_TEXT[error].title
+      ? error === "offline" ? "Hors ligne" : PLAYER_ERROR_TEXT[error].title
       : status === "loading"
         ? "Chargement"
         : (formatRemaining(positionSeconds, durationSeconds, rate) ?? (positionSeconds > 0 ? `Arrêté à ${formatTime(positionSeconds)}` : "Prêt à écouter"));

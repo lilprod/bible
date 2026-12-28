@@ -116,6 +116,7 @@ function Listen({ player }: { player: Fake }) {
       <WelcomeHero
         books={catalog.books}
         totalChapters={catalog.totalChapters}
+        canStart
         onStart={() => go("lecteur", "lecture")}
         onBrowse={() => go("bibliotheque")}
       />
@@ -199,6 +200,8 @@ function BookPage({ player }: { player: Fake }) {
         onToggleFavorite={() => {}}
         startAt={chapter ?? 1}
         resume={chapter !== null}
+        playing={chapter !== null && player.snapshot.status === "playing"}
+        onPause={player.actions.onPause}
         current={chapter}
         isReady={(n) => status(n)?.status === "ready"}
         canListen={online || status(chapter ?? 1)?.status === "ready"}

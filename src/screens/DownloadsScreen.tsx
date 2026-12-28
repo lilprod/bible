@@ -108,7 +108,9 @@ function Lists() {
   const isReady = (book: Book) => summarizeBook(book, chapters).status === "ready";
   const readyBooks = kept.filter(({ status }) => status === "ready").length;
   const books = (list: readonly ListedBook[]) => list.map(({ book }) => <Row key={book.id} book={book} onRemove={removal.ask} />);
-  const pending = active.filter(({ status }) => status !== "failed").map(({ book }) => book);
+  const failed = active.filter(({ status }) => status === "failed");
+  const waiting = active.filter(({ status }) => status !== "failed");
+  const pending = waiting.map(({ book }) => book);
   const held = !online || paused !== null;
 
   return (
@@ -146,11 +148,16 @@ function Lists() {
           </p>
           {storage && <StorageGauge audioBytes={storage.audioBytes} availableBytes={storage.availableBytes} />}
           <Columns>
-            {active.length > 0 && (
+            {failed.length > 0 && (
+              <Section title="À réessayer">
+                <DownloadList>{books(failed)}</DownloadList>
+              </Section>
+            )}
+            {pending.length > 0 && (
               <Section
-                title={held && pending.length > 0 ? "En pause" : "En cours"}
+                title={held ? "En pause" : "En cours"}
                 aside={
-                  paused === "storage-full" || !online || pending.length === 0 ? undefined : (
+                  paused === "storage-full" || !online ? undefined : (
                     <Button
                       variant="primary"
                       style={{ minHeight: "3rem", fontSize: "var(--text-m)", margin: 0 }}
@@ -163,19 +170,20 @@ function Lists() {
                   )
                 }
               >
-                {!held && pending.length > 0 && <p className={styles.note}>Gardez l’application ouverte.</p>}
+                {!held && <p className={styles.note}>Gardez l’application ouverte.</p>}
                 {pending.length > 1 && (
                   <>
                     <QueueProgress books={pending} />
                     <Button
                       variant="quiet"
+                      className={styles.flush}
                       onClick={() => void run("cancel", () => downloads.cancel(pending.flatMap((book) => catalog.chaptersOf(book.id))))}
                     >
                       Tout annuler
                     </Button>
                   </>
                 )}
-                <DownloadList>{books(active)}</DownloadList>
+                <DownloadList>{books(waiting)}</DownloadList>
               </Section>
             )}
             {kept.length > 0 && (

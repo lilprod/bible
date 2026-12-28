@@ -9,12 +9,14 @@ import { BibleRelief, BookRelief } from "./Relief";
 interface WelcomeHeroProps {
   books: readonly Book[];
   totalChapters: number;
+  /** Faux sans connexion, tant que le premier chapitre n'est pas sur l'appareil. */
+  canStart: boolean;
   onStart: () => void;
   onBrowse: () => void;
 }
 
 /** Première visite : la Bible entière, et un seul geste pour commencer. */
-export function WelcomeHero({ books, totalChapters, onStart, onBrowse }: WelcomeHeroProps) {
+export function WelcomeHero({ books, totalChapters, canStart, onStart, onBrowse }: WelcomeHeroProps) {
   return (
     <section className={styles.hero}>
       <h1 className={styles.welcome}>La Bible à écouter</h1>
@@ -24,7 +26,7 @@ export function WelcomeHero({ books, totalChapters, onStart, onBrowse }: Welcome
         {formatCount(totalChapters)} chapitres.
       </p>
       <div className={styles.actions}>
-        <Button variant="primary" wide icon={<PlayIcon />} onClick={onStart}>
+        <Button variant="primary" wide icon={<PlayIcon />} disabled={!canStart} onClick={onStart}>
           Écouter {books[0]?.name} 1
         </Button>
         <Button wide className={styles.second} onClick={onBrowse}>
@@ -50,7 +52,9 @@ export function ResumeHero({ book, snapshot, onPlay, onPause }: ResumeHeroProps)
   return (
     <section className={styles.hero}>
       <FitTitle>{`${book.name} ${current.chapter}`}</FitTitle>
-      <BookRelief book={book} chapter={current.chapter} size="l" />
+      <div className={styles.relief}>
+        <BookRelief book={book} chapter={current.chapter} size="l" />
+      </div>
       <p className={styles.meta}>
         Chapitre {current.chapter} sur {book.sizes.length}. {time !== null && `${time}.`}
       </p>

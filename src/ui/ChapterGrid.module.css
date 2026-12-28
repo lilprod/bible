@@ -50,7 +50,7 @@
   box-shadow: inset 0 0 0 2px var(--on-mark);
 }
 
-.away {
+.away:not(.here) {
   background: none;
   color: var(--ink-2);
   font-weight: 400;
@@ -58,7 +58,24 @@
   outline-offset: -1px;
 }
 
-.away:focus-visible {
+/* En cours mais hors de portée : le repère reste, le contour pointillé dit le reste. */
+.here.away {
+  box-shadow: none;
+  outline: 2px dashed var(--on-mark);
+  outline-offset: -2px;
+}
+
+.cell:active {
+  background: var(--surface-press);
+  transition-duration: 0s;
+}
+
+.here:active {
+  filter: brightness(0.88);
+  background: var(--mark);
+}
+
+.cell.away:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }

@@ -21,6 +21,7 @@
   padding-inline: var(--s3);
   border-radius: var(--r-full);
   font-weight: 500;
+  transition: background-color var(--fast) var(--ease);
 }
 
 @media (hover: hover) {
@@ -35,16 +36,31 @@
   gap: var(--s1);
   min-height: var(--target);
   padding-inline-end: var(--s3);
+  border-radius: var(--r-full);
   color: var(--ink-2);
+  transition: background-color var(--fast) var(--ease);
 }
 
 .back svg {
   margin-inline-start: -0.375rem;
 }
 
+/* Sur téléphone, les chapitres doivent se voir sans défiler. */
+@media (max-width: 55.99rem) {
+  .relief > svg {
+    height: 4.5rem;
+  }
+}
+
 .meta {
   color: var(--ink-2);
   font-size: var(--text-s);
+}
+
+.favorite:active,
+.back:active {
+  background: var(--surface-press);
+  transition-duration: 0s;
 }
 
 .actions {

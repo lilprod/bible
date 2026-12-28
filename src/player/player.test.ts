@@ -228,7 +228,7 @@ describe("sources et erreurs", () => {
     expect(s.audio.src).toBe(urlOf(ref(43, 3)));
   });
 
-  it("signale « offline » hors ligne pour un chapitre non enregistré, sans relancer au retour du réseau", async () => {
+  it("signale « offline » hors ligne pour un chapitre non enregistré, et l'efface au retour du réseau sans relancer", async () => {
     const s = setup();
     s.navigator.onLine = false;
     s.player.open(ref(43, 3));
@@ -237,9 +237,9 @@ describe("sources et erreurs", () => {
     s.navigator.onLine = true;
     s.window.dispatchEvent(new Event("online"));
     await flush();
-    expect(state(s).status).toBe("error");
+    expect(state(s)).toMatchObject({ current: ref(43, 3), status: "idle", error: null });
     expect(s.audio.paused).toBe(true);
-    s.player.retry();
+    s.player.play();
     await flush();
     expect(s.audio.src).toBe(urlOf(ref(43, 3)));
   });

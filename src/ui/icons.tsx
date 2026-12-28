@@ -102,6 +102,12 @@ export const CheckIcon = (p: IconProps) => (
     <path d="m5 12.5 4.5 4.5L19 7.5" />
   </Stroke>
 );
+export const CloseIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="m6 6 12 12M18 6 6 18" />
+  </Stroke>
+);
+
 /** Disponible hors ligne : disque plein, reconnaissable en très petit. */
 export const ReadyIcon = (p: IconProps) => (
   <Solid {...p}>

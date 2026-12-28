@@ -25,6 +25,8 @@ interface FullPlayerProps {
   hasPrevious: boolean;
   hasNext: boolean;
   actions: PlayerActions;
+  /** Bouton du message d'erreur, s'il y a quelque chose à faire. */
+  errorAction?: { actionLabel: string; onAction: () => void } | null;
   onToggleFavorite: () => void;
   /** Garde l'instant en cours. */
   onBookmark: () => void;
@@ -76,12 +78,7 @@ export function FullPlayer(props: FullPlayerProps) {
             </div>
           </div>
           {error !== null && (
-            <ErrorMessage
-              title={PLAYER_ERROR_TEXT[error].title}
-              text={PLAYER_ERROR_TEXT[error].text}
-              actionLabel="Réessayer"
-              onAction={actions.onRetry}
-            />
+            <ErrorMessage {...PLAYER_ERROR_TEXT[error]} {...props.errorAction} />
           )}
         </div>
 

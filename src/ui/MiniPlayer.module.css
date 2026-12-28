@@ -8,6 +8,12 @@
   background: var(--surface);
   border-radius: var(--r-m);
   overflow: hidden;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.mini:has(.open:active) {
+  background: var(--surface-press);
+  transition-duration: 0s;
 }
 
 .progress {

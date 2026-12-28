@@ -1,9 +1,10 @@
 import { useState, useSyncExternalStore } from "react";
-import { useDownloads, useFavorites, usePlayer, useSleepLeft } from "../app/hooks";
+import { useDownloads, useFavorites, usePlayer, useReadyCount, useSleepLeft } from "../app/hooks";
 import { addBookmark, bookmarks, type Bookmark } from "../app/kept";
-import { favorites, hasStarted, navigation, notice, player, playerActions } from "../app/services";
+import { DOWNLOADS } from "../app/routes";
+import { errorClosed, favorites, hasStarted, navigation, notice, player, playerActions } from "../app/services";
 import { catalog } from "../data";
-import { chapterStatus, downloadOf, ErrorMessage, FullPlayer, MiniPlayer, PLAYER_ERROR_TEXT } from "../ui";
+import { chapterStatus, downloadOf, FullPlayer, MiniPlayer, Notice, PLAYER_ERROR_TEXT } from "../ui";
 import { BookmarkDialog } from "./Bookmarks";
 import styles from "./screens.module.css";
 
@@ -21,26 +22,42 @@ function Mini() {
   );
 }
 
+const showBooks = () => {
+  errorClosed.set(true);
+  navigation.go(DOWNLOADS);
+};
+
+/** Ce qui débloque : relancer, ou sans connexion choisir parmi ce qui est sur l'appareil. */
+function useErrorAction(): { actionLabel: string; onAction: () => void } | null {
+  const error = usePlayer((s) => s.error);
+  const ready = useReadyCount();
+  if (error !== "offline") return { actionLabel: "Réessayer", onAction: playerActions.onRetry };
+  return ready > 0 ? { actionLabel: "Voir mes livres", onAction: showBooks } : null;
+}
+
+/** Erreur de lecture à montrer, sauf si la personne a fermé le message. */
+export function useShownError() {
+  const error = usePlayer((s) => s.error);
+  return useSyncExternalStore(errorClosed.subscribe, errorClosed.get) ? null : error;
+}
+
 /** En bas de l'écran : messages à voir où que l'on soit, puis le mini-lecteur. */
 export function PlayerDock() {
   const started = usePlayer(hasStarted);
-  const error = usePlayer((s) => s.error);
+  const error = useShownError();
+  const action = useErrorAction();
   const message = useSyncExternalStore(notice.subscribe, notice.get);
   return (
     <>
       {message !== null && (
         <div className={styles.dockError}>
-          <ErrorMessage title={message.title} text={message.text} actionLabel="Fermer" onAction={() => notice.set(null)} />
+          <Notice title={message.title} text={message.text} onClose={() => notice.set(null)} />
         </div>
       )}
       {error !== null && (
         <div className={styles.dockError}>
-          <ErrorMessage
-            title={PLAYER_ERROR_TEXT[error].title}
-            text={PLAYER_ERROR_TEXT[error].text}
-            actionLabel="Réessayer"
-            onAction={playerActions.onRetry}
-          />
+          {/* Hors ligne, le bandeau du haut dit déjà de se reconnecter. */}
+          <Notice title={PLAYER_ERROR_TEXT[error].title} text={error === "offline" ? undefined : PLAYER_ERROR_TEXT[error].text} {...action} onClose={() => errorClosed.set(true)} />
         </div>
       )}
       {started && <Mini />}
@@ -56,6 +73,7 @@ export function FullPlayerPanel({ open }: { open: boolean }) {
   const offline = useDownloads((chapters) => chapterStatus(downloadOf(chapters, current)));
   const favorite = useFavorites().has(catalog.toKey(current));
   const left = useSleepLeft();
+  const errorAction = useErrorAction();
   const [added, setAdded] = useState<Bookmark | null>(null);
   if (!open && added !== null) setAdded(null);
   const book = catalog.book(current.book);
@@ -71,6 +89,7 @@ export function FullPlayerPanel({ open }: { open: boolean }) {
       sleepLeft={left}
       {...neighbours(current)}
       actions={playerActions}
+      errorAction={errorAction}
       onToggleFavorite={() => favorites.toggle(current)}
       onRate={player.setRate}
       onAutoAdvance={player.setAutoAdvance}

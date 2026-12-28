@@ -88,6 +88,11 @@
   padding-block: var(--s1) var(--s3);
 }
 
+.name:active {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 @media (hover: hover) {
   .name:hover {
     text-decoration: underline;

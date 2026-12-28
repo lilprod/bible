@@ -45,7 +45,7 @@ function BookDownload({ book, onRemove }: { book: Book; onRemove: (book: Book) =
   const refs = catalog.chaptersOf(book.id);
   const download = () => void run("download", () => downloads.enqueue(refs));
   return (
-    <div ref={keepFocus}>
+    <div ref={keepFocus} className={styles.stack}>
       <DownloadButton
         book={book}
         offline={offline}
@@ -99,6 +99,7 @@ export function BookScreen({ id }: { id: BookId }) {
   const book = catalog.book(id);
   const online = useOnline();
   const current = usePlayer((s) => (hasStarted() && s.current.book === id ? s.current.chapter : null));
+  const playing = usePlayer((s) => s.current.book === id && (s.status === "playing" || s.status === "loading"));
   const startAt = current ?? 1;
   const startReady = useDownloads((chapters) => downloadOf(chapters, { book: id, chapter: startAt })?.status === "ready");
   const downloaded = useGridDownloads();
@@ -112,6 +113,7 @@ export function BookScreen({ id }: { id: BookId }) {
         book={book}
         startAt={startAt}
         resume={current !== null}
+        playing={playing}
         current={current}
         isReady={isReady}
         canListen={online || startReady}
@@ -119,6 +121,7 @@ export function BookScreen({ id }: { id: BookId }) {
         onToggleFavorite={() => toggleFavoriteBook(id)}
         onBack={() => navigation.backTo(LIBRARY)}
         onListen={current === null ? () => playChapter({ book: id, chapter: 1 }) : playerActions.onPlay}
+        onPause={playerActions.onPause}
         download={<BookDownload book={book} onRemove={removal.ask} />}
       />
       <Chapters book={book} />

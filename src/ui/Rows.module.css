@@ -75,6 +75,12 @@
   }
 }
 
+.row:active {
+  background: linear-gradient(var(--surface-press), var(--surface-press)) padding-box;
+  box-shadow: 0 0 0 0.75rem var(--surface-press);
+  clip-path: inset(0 -0.75rem);
+}
+
 @media (min-width: 56rem) {
   .group {
     display: grid;

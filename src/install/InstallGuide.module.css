@@ -12,6 +12,7 @@
   gap: var(--s4);
   margin-top: var(--s5);
   padding-left: var(--s6);
+  list-style: decimal;
   font-size: var(--text-m);
   line-height: 1.4;
 }

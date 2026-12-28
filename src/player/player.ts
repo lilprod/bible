@@ -515,7 +515,12 @@ export function createPlayer(options: PlayerOptions): Player {
     }),
   );
   win?.addEventListener("pagehide", saveIfDirty);
-  // Rien à faire au retour du réseau : le son ne repart jamais tout seul.
+  // Au retour du réseau, « hors ligne » n'est plus vrai. Le son ne repart jamais tout seul.
+  win?.addEventListener("online", () =>
+    batch(() => {
+      if (snapshot.error === "offline") set({ status: "idle", error: null });
+    }),
+  );
   win?.addEventListener("offline", () =>
     batch(() => {
       if (source === "chapter" && fromNetwork && snapshot.status === "loading") fail("offline");

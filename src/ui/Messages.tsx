@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { Button } from "./Button";
-import { AlertIcon, OfflineIcon } from "./icons";
+import { Button, IconButton } from "./Button";
+import { AlertIcon, CloseIcon, OfflineIcon } from "./icons";
 import styles from "./Messages.module.css";
 
 interface OfflineBannerProps {
@@ -41,6 +41,31 @@ export function ErrorMessage({ title, text, actionLabel, onAction }: ErrorMessag
           </Button>
         )}
       </div>
+    </div>
+  );
+}
+
+interface NoticeProps extends Omit<ErrorMessageProps, "text"> {
+  text?: string | undefined;
+  onClose: () => void;
+}
+
+/** Message court posé sur le lecteur : visible sur tous les écrans, et toujours refermable. */
+export function Notice({ title, text, actionLabel, onAction, onClose }: NoticeProps) {
+  return (
+    <div className={styles.notice} role="alert">
+      <p>
+        <strong>{title}</strong>
+        {text !== undefined && <span>{text}</span>}
+      </p>
+      <IconButton label="Fermer le message" onClick={onClose}>
+        <CloseIcon />
+      </IconButton>
+      {actionLabel !== undefined && onAction !== undefined && (
+        <Button variant="quiet" onClick={onAction}>
+          {actionLabel}
+        </Button>
+      )}
     </div>
   );
 }

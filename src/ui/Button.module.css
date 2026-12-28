@@ -20,6 +20,18 @@
   transform: scale(0.98);
 }
 
+.secondary:active:not(:disabled),
+.quiet:active:not(:disabled),
+.icon:active:not(:disabled) {
+  background: var(--surface-press);
+  transition-duration: 0s;
+}
+
+.primary:active:not(:disabled) {
+  background: var(--ink-press);
+  transition-duration: 0s;
+}
+
 .primary {
   min-height: 3.75rem;
   padding-inline: var(--s6);

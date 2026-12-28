@@ -178,7 +178,7 @@ Quand une nouvelle version est prête, un message indique « Nouvelle version di
 
 **« Vous êtes hors ligne. »** Ce message s’affiche en haut de l’écran. S’il reste des livres téléchargés, ils restent disponibles. Sinon, reconnectez-vous pour écouter ou télécharger.
 
-**« Ce chapitre n’est pas sur cet appareil. »** Reconnectez-vous pour l’écouter, ou choisissez un livre téléchargé.
+**« Ce chapitre n’est pas sur cet appareil. »** Touchez **Voir mes livres** pour choisir un livre téléchargé, ou reconnectez-vous. Le message disparaît au retour de la connexion.
 
 **« Ce chapitre ne se lance pas. »** Vérifiez votre connexion, puis touchez **Réessayer**.
 

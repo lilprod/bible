@@ -33,6 +33,12 @@ if (typeof BroadcastChannel !== "undefined") {
   channel.onmessage = () => player.pause();
 }
 
+/** Message d'erreur de lecture fermé à la main. Une nouvelle erreur se montre à nouveau. */
+export const errorClosed = createValue(false);
+player.subscribe(() => {
+  if (player.getSnapshot().error === null) errorClosed.set(false);
+});
+
 export const navigation = createNavigation(window);
 
 /** « unavailable » : base refusée par le navigateur. L'écoute en ligne reste possible. */

@@ -53,6 +53,8 @@ Passage à la mise en page ordinateur : 56 rem.
 - Grille des chapitres : le signe dit s'il est sur l'appareil, le trait du bas dit qu'il est écouté.
 - Un chapitre est écouté quand le son arrive à la fin, pas quand on y saute avec le curseur.
 - Plan d'écoute : on montre la première portion non finie, jamais un retard.
+- Tout ce qui se touche réagit aussitôt : fond `--surface-press` sans délai, puis fondu au relâchement.
+- Un message posé sur le lecteur (`Notice`) est court et se ferme toujours.
 - Une suppression de MP3 passe toujours par `ConfirmDialog`.
 - `sleepLeft` se calcule depuis `sleepAt`, en minutes arrondies vers le haut.
 - Au changement d'écran, placer le focus sur `#contenu` et remonter en haut de page.

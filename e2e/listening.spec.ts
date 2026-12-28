@@ -64,9 +64,21 @@ test("un chapitre hors de portée ne remplace pas la position", async ({ page, m
   // Marqué indisponible (aria-disabled), mais touchable : l'application explique pourquoi.
   await chapter(page, "Ruth 4").click({ force: true });
   await expect(page.getByRole("alert")).toContainText("Ce chapitre n’est pas sur cet appareil");
-  await expect(page.getByRole("button", { name: "Réessayer" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Réessayer" })).toHaveCount(0);
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("bible-audio") ?? "null") as object);
   expect(stored).toMatchObject({ book: 8, chapter: 2 });
+
+  // Le message se ferme, revient pour une nouvelle erreur, et part avec le retour du réseau.
+  await press(page.getByRole("button", { name: "Fermer le message" }));
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await chapter(page, "Ruth 3").click({ force: true });
+  await expect(page.getByRole("alert")).toBeVisible();
+  await mp3.setOffline(false);
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await press(page.getByRole("button", { name: "Reprendre au chapitre 3" }));
+  await playing(page, "en ligne");
+  await press(page.locator("#contenu").getByRole("button", { name: "Pause", exact: true }));
+  await expect.poll(async () => (await audio(page))?.paused).toBe(true);
 });
 
 test("le bouton Retour ferme le lecteur, puis revient à l'écran et à sa place", async ({ page }) => {

@@ -9,7 +9,7 @@ import { BookScreen } from "./BookScreen";
 import { DownloadsScreen } from "./DownloadsScreen";
 import { LibraryScreen } from "./LibraryScreen";
 import { ListenScreen } from "./ListenScreen";
-import { FullPlayerPanel, PlayerDock } from "./PlayerViews";
+import { FullPlayerPanel, PlayerDock, useShownError } from "./PlayerViews";
 import styles from "./screens.module.css";
 import { UpdateNotice } from "./UpdateNotice";
 
@@ -38,7 +38,7 @@ export function App() {
   const online = useOnline();
   const downloading = useDownloads(hasActiveDownload);
   const started = usePlayer(hasStarted);
-  const error = usePlayer((s) => s.error !== null);
+  const error = useShownError() !== null;
   const message = useSyncExternalStore(notice.subscribe, notice.get);
   const shown = useRef(hash);
 

@@ -65,8 +65,13 @@
   font-weight: 650;
 }
 
-.tab[aria-current] .icon {
+.tab[aria-current] .icon,
+.tab:active .icon {
   background: var(--surface-press);
+}
+
+.tab:active .icon {
+  transition-duration: 0s;
 }
 
 .tab:focus-visible {
@@ -104,6 +109,11 @@
   outline: none;
 }
 
+/* Reçoit le focus par programme : pas de cadre autour de la page entière. */
+.main:focus-visible {
+  outline: none;
+}
+
 .shell > [role="status"] {
   padding-top: calc(var(--s3) + var(--safe-t));
 }
@@ -132,7 +142,7 @@
 }
 
 .section {
-  margin-top: var(--s7);
+  margin-top: var(--s6);
 }
 
 .sectionHead {
@@ -242,6 +252,9 @@
   .player > * {
     max-width: var(--page);
     margin-inline: auto;
+  }
+  .section {
+    margin-top: var(--s7);
   }
   .columns {
     grid-template-columns: 1fr 1fr;

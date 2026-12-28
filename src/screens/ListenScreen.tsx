@@ -1,4 +1,4 @@
-import { useFavorites, usePlayer, useStatuses } from "../app/hooks";
+import { useDownloads, useFavorites, useOnline, usePlayer, useStatuses } from "../app/hooks";
 import { LIBRARY } from "../app/routes";
 import { hasStarted, navigation, playChapter, playerActions } from "../app/services";
 import { catalog } from "../data";
@@ -10,10 +10,11 @@ import { InstallOffer } from "./InstallOffer";
 import { PlanSection } from "./PlanSection";
 
 const UPCOMING = 3;
+const FIRST: ChapterRef = { book: 1, chapter: 1 };
 
 /** La lecture est lancée d'abord : `player.open` doit rester dans le geste. */
 function startListening() {
-  playChapter({ book: 1, chapter: 1 });
+  playChapter(FIRST);
   navigation.openPlayer();
 }
 
@@ -38,14 +39,15 @@ function Lists() {
   const kept = [...favorites].flatMap((key) => catalog.parseKey(key) ?? []);
   return (
     <Columns>
-      {upcoming.length > 0 && (
-        <Section title="Ensuite">
-          <ChapterList items={upcoming.map(item)} onPlay={playChapter} />
-        </Section>
-      )}
       {kept.length > 0 && (
         <Section title="Favoris">
           <ChapterList items={kept.map(item)} onPlay={playChapter} />
+        </Section>
+      )}
+      <BookmarkSection />
+      {upcoming.length > 0 && (
+        <Section title="Ensuite">
+          <ChapterList items={upcoming.map(item)} onPlay={playChapter} />
         </Section>
       )}
     </Columns>
@@ -54,6 +56,8 @@ function Lists() {
 
 export function ListenScreen() {
   const started = usePlayer(hasStarted);
+  const online = useOnline();
+  const firstReady = useDownloads((chapters) => downloadOf(chapters, FIRST)?.status === "ready");
   return (
     <>
       {started ? (
@@ -61,12 +65,12 @@ export function ListenScreen() {
           <Hero />
           <PlanSection />
           <Lists />
-          <BookmarkSection />
         </>
       ) : (
         <WelcomeHero
           books={catalog.books}
           totalChapters={catalog.totalChapters}
+          canStart={online || firstReady}
           onStart={startListening}
           onBrowse={() => navigation.go(LIBRARY)}
         />

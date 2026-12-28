@@ -58,7 +58,14 @@
   min-width: 0;
   min-height: 4.25rem;
   padding-block: var(--s2);
+  border-radius: var(--r-s);
   text-align: start;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.play:active {
+  background: var(--surface-press);
+  transition-duration: 0s;
 }
 
 .play > svg {

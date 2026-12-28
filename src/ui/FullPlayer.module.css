@@ -31,6 +31,7 @@
   padding-inline: var(--s3);
   border-radius: var(--r-full);
   font-weight: 500;
+  transition: background-color var(--fast) var(--ease);
 }
 
 .main {
@@ -106,6 +107,23 @@
   }
   .title {
     gap: var(--s1);
+  }
+}
+
+.option:active,
+.favorite:active {
+  background: var(--surface-press);
+  transition-duration: 0s;
+}
+
+/* Très petits téléphones : toutes les commandes tiennent sans défiler. */
+@media (max-width: 55.99rem) and (max-height: 37rem) {
+  .relief > svg {
+    height: 3.5rem;
+  }
+  .option {
+    min-height: 4.5rem;
+    padding-block: var(--s1);
   }
 }
 

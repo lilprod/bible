@@ -24,6 +24,12 @@
   font-size: var(--text-l);
   text-align: start;
   font-variant-numeric: tabular-nums;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.option:active {
+  background: var(--surface-press);
+  transition-duration: 0s;
 }
 
 .option[aria-pressed="true"] {

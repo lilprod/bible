@@ -38,6 +38,48 @@
   margin-top: var(--s3);
 }
 
+.notice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: var(--s1) var(--s1) var(--s1) var(--s4);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-m);
+  font-size: var(--text-s);
+  line-height: 1.35;
+}
+
+.notice p {
+  display: grid;
+  padding-block: var(--s3);
+}
+
+.notice p:has(~ :nth-child(3)) {
+  padding-bottom: 0;
+}
+
+.notice > :nth-child(2) {
+  grid-area: 1 / 2 / span 2;
+}
+
+.notice strong {
+  font-weight: 600;
+}
+
+.notice span {
+  color: var(--ink-2);
+}
+
+.notice button span {
+  color: inherit;
+}
+
+.notice > :nth-child(3) {
+  grid-area: 2 / 1;
+  justify-self: start;
+  margin-inline-start: calc(-1 * var(--s3));
+}
+
 .empty {
   display: grid;
   justify-items: start;
