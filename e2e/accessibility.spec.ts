@@ -53,6 +53,44 @@ const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<
     await check(page, "téléchargements vides");
   },
 
+  "préférences, marque-pages et plan": async (page, _mp3, check) => {
+    await page.goto("/");
+    await press(page.getByRole("button", { name: /Choisir un plan/ }));
+    await check(page, "choix du plan");
+    await press(page.getByRole("button", { name: /Les Évangiles en 30 jours/ }));
+    await press(page.getByRole("button", { name: "Écouter la portion du jour" }));
+    await playing(page);
+    const player = await openPlayer(page);
+    await press(player.getByRole("button", { name: "Marquer" }));
+    await expect(page.getByRole("heading", { name: "Marque-page ajouté" })).toBeVisible();
+    await check(page, "marque-page ajouté");
+    await page.getByRole("textbox", { name: "Note, si vous voulez" }).fill("Une note assez longue pour passer à la ligne sur un petit écran");
+    await press(page.getByRole("button", { name: "Terminé" }));
+    await page.keyboard.press("Escape");
+    await expect(player).toBeHidden();
+    await page.goto("/#livre/40");
+    await press(page.getByRole("button", { name: "Favori", exact: true }));
+    await press(page.getByRole("button", { name: "Tout marquer comme écouté" }));
+    await expect(page.getByText("Livre écouté en entier")).toBeVisible();
+    await check(page, "livre écouté et favori");
+    await press(page.getByRole("button", { name: "Remettre à zéro" }));
+    await check(page, "remise à zéro");
+    await page.keyboard.press("Escape");
+    await press(tab(page, "Bibliothèque"));
+    await expect(page.getByRole("heading", { name: "Livres favoris" })).toBeVisible();
+    await check(page, "bibliothèque avec favoris et progression");
+    await press(tab(page, "Écouter"));
+    await expect(page.getByRole("heading", { name: "Marque-pages" })).toBeVisible();
+    await check(page, "plan en cours et marque-pages");
+    await press(page.getByRole("button", { name: /Changer de plan/ }));
+    await press(page.getByRole("button", { name: "Arrêter le plan" }));
+    await expect(page.getByRole("heading", { name: "Arrêter ce plan ?" })).toBeVisible();
+    await check(page, "arrêt du plan");
+    await page.keyboard.press("Escape");
+    await press(page.getByRole("button", { name: /^Modifier.*apparence/i }));
+    await check(page, "apparence");
+  },
+
   téléchargements: async (page, mp3, check) => {
     mp3.hold = (key) => key !== "8/1";
     await page.goto("/#livre/8");
@@ -207,6 +245,12 @@ test("texte agrandi à 200 % : rien ne déborde", async ({ page }) => {
     await page.addStyleTag({ content: ":root { font-size: 200% }" });
     await layout(page, `texte à 200 %, ${address}`);
   }
+  await page.goto("/#livre/46");
+  await press(chapter(page, "1 Corinthiens 1"));
+  await playing(page);
+  await openPlayer(page);
+  await page.addStyleTag({ content: ":root { font-size: 200% }" });
+  await layout(page, "texte à 200 %, lecteur");
 });
 
 test("mouvement réduit : ni transition ni défilement animé", async ({ page }) => {

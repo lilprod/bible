@@ -108,6 +108,7 @@ export function PlanSection() {
         title="Plan d’écoute"
         intro="Chaque jour, une portion de durée semblable. Un jour manqué ne crée pas de retard."
         options={choice ? [...OPTIONS, { value: "stop" as const, label: "Arrêter le plan" }] : OPTIONS}
+        stacked
         value={choice?.id ?? null}
         onChoose={choose}
         onClose={() => setOpen(false)}

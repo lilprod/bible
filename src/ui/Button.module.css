@@ -76,6 +76,8 @@
 @media (max-width: 40rem) {
   .wide {
     width: 100%;
+    /* Texte très agrandi : la marge cède la place aux mots. */
+    padding-inline: min(var(--s6), 8%);
   }
 }
 

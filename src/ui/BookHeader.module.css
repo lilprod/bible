@@ -6,6 +6,7 @@
 
 .top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   margin-block: -0.75rem -0.25rem;
@@ -48,6 +49,7 @@
 
 .actions {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s4);
   margin-top: var(--s2);
 }

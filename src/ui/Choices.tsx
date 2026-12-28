@@ -17,6 +17,8 @@ interface ChoiceDialogProps<T> {
   title: string;
   intro?: string | undefined;
   options: readonly Option<T>[];
+  /** Note sous le nom, pour des noms longs. */
+  stacked?: boolean;
   value: T | null;
   onChoose: (value: T) => void;
   onClose: () => void;
@@ -24,7 +26,7 @@ interface ChoiceDialogProps<T> {
 
 /** Liste de choix : une touche applique et ferme. */
 export function ChoiceDialog<T extends string | number>(props: ChoiceDialogProps<T>) {
-  const { open, title, intro, options, value, onChoose, onClose } = props;
+  const { open, title, intro, options, stacked = false, value, onChoose, onClose } = props;
   const id = useId();
   return (
     <Dialog open={open} onClose={onClose} labelledBy={id}>
@@ -44,8 +46,10 @@ export function ChoiceDialog<T extends string | number>(props: ChoiceDialogProps
                 onClose();
               }}
             >
-              <span>{option.label}</span>
-              {option.note !== undefined && <span className={styles.note}>{option.note}</span>}
+              <span className={stacked ? styles.stacked : styles.inline}>
+                <span>{option.label}</span>
+                {option.note !== undefined && <span className={styles.note}>{option.note}</span>}
+              </span>
               <span className={styles.check}>{option.value === value && <CheckIcon />}</span>
             </button>
           </li>

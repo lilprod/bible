@@ -35,8 +35,14 @@
 }
 
 .group input {
+  /* Couvre toute la case : c'est elle que touchent le doigt et le lecteur d'écran. */
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   opacity: 0;
+  cursor: pointer;
 }
 
 .marks,

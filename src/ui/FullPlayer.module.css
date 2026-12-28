@@ -19,6 +19,8 @@
 
 .keep {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .favorite {
@@ -55,6 +57,7 @@
 .controls,
 .deck {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s5);
 }
 
@@ -64,7 +67,7 @@
 
 .options {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.25rem), 1fr));
   width: 100%;
   border-top: 1px solid var(--line);
   padding-top: var(--s3);
@@ -121,7 +124,7 @@
     gap: var(--s7);
   }
   .deck {
-    grid-template-columns: 26rem 1fr;
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
     align-items: center;
     justify-items: start;
     gap: var(--s7);
