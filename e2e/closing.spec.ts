@@ -43,3 +43,30 @@ test("la croix paraît en pause seulement, sans déplacer le bouton de lecture",
   await playing(page);
   await expect(bar).toContainText("Ruth 3");
 });
+
+test("fermer l'encart Reprendre laisse choisir autre chose, et garde la position", async ({ page }) => {
+  const player = await openPlayer(page);
+  await player.getByRole("slider").fill("60");
+  await playing(page, "", 60);
+  await press(player.getByRole("button", { name: "Pause" }));
+  await press(player.getByRole("button", { name: "Réduire le lecteur" }));
+  await press(tab(page, "Accueil"));
+  await press(page.getByRole("button", { name: "Fermer Ruth 2" }));
+  const choice = page.getByRole("heading", { level: 1, name: "À vous de choisir" });
+  const resume = page.getByRole("button", { name: "Reprendre", exact: true });
+  await expect(choice).toBeVisible();
+  await expect(resume).toHaveCount(0);
+  await expect(miniPlayer(page)).toHaveCount(0);
+  await expect(page.locator("#contenu")).toBeFocused();
+
+  // Toujours fermé à la réouverture. Le livre reste en tête, et reprend au même endroit.
+  await page.reload();
+  await expect(choice).toBeVisible();
+  await press(page.getByRole("main").getByRole("button", { name: /^Ruth/ }).first());
+  await press(page.getByRole("button", { name: "Reprendre au chapitre 2" }));
+  await playing(page, "", 60);
+  await press(tab(page, "Accueil"));
+  await expect(page.getByRole("heading", { level: 1, name: "Ruth 2" })).toBeVisible();
+  // Pas de croix pendant l'écoute.
+  await expect(page.getByRole("button", { name: "Fermer Ruth 2" })).toHaveCount(0);
+});

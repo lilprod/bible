@@ -57,6 +57,12 @@ player.subscribe(() => {
   if (playerClosed.get() && player.getSnapshot().status !== "idle") playerClosed.update(() => false);
 });
 
+/** Encart « Reprendre » de l'accueil fermé à la main, pour choisir autre chose. Il revient à la prochaine écoute. */
+export const resumeClosed = createPersisted("bible-audio-reprise-fermee", (data) => data === true);
+player.subscribe(() => {
+  if (resumeClosed.get() && player.getSnapshot().status !== "idle") resumeClosed.update(() => false);
+});
+
 export const navigation = createNavigation(window);
 
 /** « unavailable » : base refusée par le navigateur. L'écoute en ligne reste possible. */
@@ -99,6 +105,12 @@ export const playerActions: PlayerActions = {
 export function stopListening(): void {
   playerClosed.update(() => true);
   player.stop();
+}
+
+/** Ferme l'encart « Reprendre », et l'écoute avec. */
+export function dismissResume(): void {
+  stopListening();
+  resumeClosed.update(() => true);
 }
 
 export function playChapter(ref: ChapterRef): void {

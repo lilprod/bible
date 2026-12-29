@@ -4,9 +4,9 @@ import { favoriteBooks } from "../app/kept";
 import { progress } from "../app/progress";
 import { LIBRARY } from "../app/routes";
 import { commandFor, homeBooks } from "../app/selectors";
-import { hasStarted, navigation, playChapter, playerActions } from "../app/services";
+import { dismissResume, hasStarted, navigation, playChapter, playerActions, resumeClosed } from "../app/services";
 import { bookCover, CALM, catalog, chapterCover, chapterOfDay, GREAT_STORIES, LIFE_OF_JESUS, SECTIONS, storyAt } from "../data";
-import type { ChapterRef, Testament } from "../types";
+import type { BookId, ChapterRef, Testament } from "../types";
 import {
   Backdrop,
   Button,
@@ -18,6 +18,7 @@ import {
   EmptyState,
   Feature,
   formatDuration,
+  PageTitle,
   PauseIcon,
   Pills,
   PlayIcon,
@@ -57,14 +58,20 @@ function startListening() {
 function Hero() {
   const snapshot = usePlayer((s) => s);
   const book = catalog.book(snapshot.current.book);
-  return book ? <ResumeHero book={book} snapshot={snapshot} onPlay={playerActions.onPlay} onPause={playerActions.onPause} /> : null;
+  return book ? <ResumeHero book={book} snapshot={snapshot} onPlay={playerActions.onPlay} onPause={playerActions.onPause} onClose={closeHero} /> : null;
 }
 
-/** Livres récents, puis favoris, puis de quoi commencer : toujours six. */
-function QuickAccess() {
+/** La croix disparaît avec l'encart : le focus revient au contenu. */
+function closeHero() {
+  dismissResume();
+  document.getElementById("contenu")?.focus({ preventScroll: true });
+}
+
+/** `first`, livre dont l'encart est fermé : on y revient d'ici. Puis livres récents, favoris, puis de quoi commencer : toujours six. */
+function QuickAccess({ first }: { first: BookId | null }) {
   const heard = useSyncExternalStore(progress.subscribe, progress.get);
   const favorites = useSyncExternalStore(favoriteBooks.subscribe, favoriteBooks.get);
-  const books = homeBooks(heard, favorites).flatMap((id) => catalog.book(id) ?? []);
+  const books = homeBooks(heard, favorites, first).flatMap((id) => catalog.book(id) ?? []);
   return (
     <Tiles
       items={books.map((book) => ({ key: String(book.id), cover: bookCover(book.id), title: book.name, onSelect: () => openBook(book) }))}
@@ -181,6 +188,7 @@ export function ListenScreen() {
   const online = useOnline();
   const firstReady = useDownloads((chapters) => downloadOf(chapters, FIRST)?.status === "ready");
   const current = usePlayer((s) => s.current);
+  const closed = useSyncExternalStore(resumeClosed.subscribe, resumeClosed.get);
   const [filter, setFilter] = useState(kept.home);
   const title = FILTERS.find((item) => item.value === filter)?.label;
   const pills = (
@@ -208,12 +216,12 @@ export function ListenScreen() {
   );
   return (
     <>
-      {started && <Backdrop color={chapterCover(current).tint} />}
+      {started && !closed && <Backdrop color={chapterCover(current).tint} />}
       <div className={styles.home}>
         {!started && welcome}
         {pills}
-        {started && <Hero />}
-        <QuickAccess />
+        {started && (closed ? <PageTitle>À vous de choisir</PageTitle> : <Hero />)}
+        <QuickAccess first={started && closed ? current.book : null} />
       </div>
       <Everything started={started} />
     </>

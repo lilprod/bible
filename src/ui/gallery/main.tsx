@@ -133,7 +133,7 @@ function Listen({ player }: { player: Fake }) {
   }
   return (
     <>
-      <ResumeHero book={bookOf(snapshot.current.book)} snapshot={snapshot} onPlay={actions.onPlay} onPause={actions.onPause} />
+      <ResumeHero book={bookOf(snapshot.current.book)} snapshot={snapshot} onPlay={actions.onPlay} onPause={actions.onPause} onClose={() => {}} />
       <Columns>
         <Section title="Ensuite">
           <ChapterList items={upcoming.map(item)} onPlay={open} />

@@ -50,6 +50,7 @@
 }
 
 .resume {
+  position: relative;
   display: grid;
   grid-template-columns: min(6.5rem, 32%) minmax(0, 1fr);
   align-items: center;
@@ -68,9 +69,23 @@
   gap: var(--s1);
 }
 
+.close {
+  position: absolute;
+  top: var(--s1);
+  right: var(--s1);
+}
+
 .now h1 {
   font-size: clamp(1.25rem, 6.6vw, var(--text-xl));
   overflow-wrap: anywhere;
+}
+
+/* La place de la croix : la première ligne seulement, pour ne pas couper les noms longs. */
+.now h1::before {
+  content: "";
+  float: right;
+  width: 2.25rem;
+  height: 1em;
 }
 
 .now p {
@@ -90,7 +105,7 @@
   }
   .go {
     grid-column: auto;
-    margin-inline-end: var(--s3);
+    margin-inline-end: var(--s7);
   }
 }
 

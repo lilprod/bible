@@ -67,6 +67,8 @@ Pour arrêter complètement :
 
 Le son s’arrête et la barre disparaît. Votre position est gardée : **Reprendre**, sur l’écran Accueil, repart du même endroit.
 
+Pour choisir autre chose, touchez la croix en haut de l’encart **Reprendre**. L’encart disparaît, et votre position reste gardée : le livre passe en tête des accès rapides. L’encart revient à la prochaine écoute.
+
 Pour quitter l’application elle-même, fermez-la comme les autres applications de votre téléphone.
 
 Pour ouvrir le lecteur en grand, touchez la barre du lecteur réduit, en bas de l’écran. En bas du grand lecteur, « À propos de ce livre » présente le livre et l’œuvre affichée. L’application garde votre position. Quand vous revenez, vous reprenez là où vous étiez.

@@ -162,9 +162,9 @@ export function commandFor(snapshot: Pick<PlayerSnapshot, "current" | "status">,
 const CLASSICS: readonly BookId[] = [19, 43, 1, 20, 40, 45];
 
 /** Accès rapides : les derniers livres écoutés, un favori ou plus, puis les classiques. Toujours six. */
-export function homeBooks(heard: Readonly<Partial<Record<ChapterKey, number>>>, favorites: readonly BookId[]): readonly BookId[] {
+export function homeBooks(heard: Readonly<Partial<Record<ChapterKey, number>>>, favorites: readonly BookId[], first: BookId | null = null): readonly BookId[] {
   const recent = Object.entries(heard)
     .sort(([, a], [, b]) => (b ?? 0) - (a ?? 0))
     .flatMap(([key]) => catalog.parseKey(key)?.book ?? []);
-  return [...new Set([...[...new Set(recent)].slice(0, 4), ...favorites, ...CLASSICS])].slice(0, 6);
+  return [...new Set([...(first === null ? [] : [first]), ...[...new Set(recent)].slice(0, 4), ...favorites, ...CLASSICS])].slice(0, 6);
 }
