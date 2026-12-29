@@ -33,7 +33,7 @@ test("présentation : sans connexion, l'écoute dit pourquoi elle échoue", asyn
 test("présentation : ouvre l'application, et reste visible une fois l'application installée", async ({ page }) => {
   await page.goto(PAGE);
   await press(page.getByRole("link", { name: "Ouvrir l’application" }).first());
-  await expect(page).toHaveTitle("Bible audio");
+  await expect(page).toHaveTitle("Accueil · Bible audio");
   await page.evaluate(async () => void (await navigator.serviceWorker.ready));
   await page.reload();
   await page.goto(PAGE);
