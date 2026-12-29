@@ -471,7 +471,7 @@ describe("mémoire", () => {
 });
 
 describe("fermer l'écoute", () => {
-  it("coupe le son, vide l'élément et les commandes du téléphone, garde la position", async () => {
+  it("coupe le son, vide l'élément, garde la position et le titre", async () => {
     const s = await playing({ store: new FakeStore(ref(43, 3)) });
     s.player.setSleepTimer(15);
     s.audio.at(42);
@@ -479,7 +479,8 @@ describe("fermer l'écoute", () => {
     expect(state(s)).toMatchObject({ status: "idle", current: ref(43, 3), positionSeconds: 42, sleepTimer: null, sleepAt: null });
     expect(s.audio.paused).toBe(true);
     expect(s.audio.src).toBe("");
-    expect(s.session.metadata).toBeNull();
+    // iOS garde sa carte sur l'écran verrouillé : elle doit nommer le chapitre, pas la page.
+    expect(s.session.metadata).toMatchObject({ title: "Jean 3" });
     expect(s.session.playbackState).toBe("none");
     expect(stored(s)).toMatchObject({ book: 43, chapter: 3, time: 42 });
 

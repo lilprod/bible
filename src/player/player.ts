@@ -385,8 +385,8 @@ export function createPlayer(options: PlayerOptions): Player {
     setSource(null);
     set({ status: "idle", error: null, positionSeconds: position });
     save();
+    // Le titre reste : iOS garde sa carte sur l'écran verrouillé, et y mettrait sinon le nom de la page.
     media((s) => {
-      s.metadata = null;
       s.playbackState = "none";
     });
     media((s) => s.setPositionState());

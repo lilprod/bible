@@ -83,6 +83,8 @@ interface ChapterListItem {
   readonly label: string;
   readonly bytes: number;
   readonly available: boolean;
+  /** Remplace l'état hors ligne sous le nom. */
+  readonly detail?: string;
 }
 
 interface ChapterListProps {
@@ -94,14 +96,14 @@ interface ChapterListProps {
 export function ChapterList({ items, onPlay }: ChapterListProps) {
   return (
     <ul>
-      {items.map(({ ref, label, bytes, available }) => (
+      {items.map(({ ref, label, bytes, available, detail }) => (
         <li key={`${ref.book}/${ref.chapter}`}>
           <button type="button" className={styles.row} onClick={() => onPlay(ref)}>
             <CoverArt cover={chapterCover(ref)} size="s" />
             <span className={styles.main}>
               <span className={styles.name}>{label}</span>
               <span className={styles.sub}>
-                {available ? <StatusLabel status="ready" size={18} /> : `En ligne, ${formatBytes(bytes)}`}
+                {detail ?? (available ? <StatusLabel status="ready" size={18} /> : `En ligne, ${formatBytes(bytes)}`)}
               </span>
             </span>
             <span className="sr-only">. Écouter</span>

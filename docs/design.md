@@ -18,8 +18,19 @@ Quatre onglets, inspirés des applications de musique.
 - **Bibliothèque** : les 66 livres en liste, avec les mêmes filtres.
 - **Téléchargements**.
 
+Le bouton du menu, en haut à gauche des onglets, ouvre un volet : stats d'écoute, récents, favoris et marque-pages, fil
+d'actualités, préférences et confidentialité, aide, partage. Pas de compte : l'en-tête montre l'application, pas un profil.
+Le fil réunit le chapitre du jour, les livres terminés et les nouveautés de `src/app/news.ts` ; ajouter une entrée en tête y
+pose le repère « Nouveau ». Rien ne vient d'un serveur.
+
 La barre de lecture flotte au-dessus des onglets. Le lecteur est toujours sombre, dans la couleur de l'image ;
 « À propos » dépasse en bas pour montrer que la page continue.
+
+## Logo
+
+Une Bible fermée, vue de face, croix sur la couverture jaune, tranche blanche, fond noir. Sources : `public/icon.svg` et
+`public/favicon.svg` (plus serré, pour 16 px). Fond plein jusqu'aux bords : le téléphone arrondit lui-même les coins, et des
+coins transparents deviendraient blancs sur l'écran verrouillé.
 
 ## Images (`CoverArt`)
 
@@ -34,7 +45,7 @@ C'est le geste de qui marque sa Bible. Il évite le bleu des interfaces courante
 lirait comme une erreur. Il a un seul sens, « vous êtes ici » (filtre choisi, chapitre ou livre en cours),
 et porte toujours de l'encre noire (14,3:1). Jamais en texte ni en décor.
 
-L'utilisateur peut choisir une autre teinte de surligneur et forcer le thème (Accueil, « Apparence »).
+L'utilisateur peut choisir une autre teinte de surligneur et forcer le thème (menu, Préférences, « Apparence »).
 Les teintes sont dans `src/app/appearance.ts` ; un test impose 7:1 avec l'encre noire.
 
 ## Jetons (`src/styles/tokens.css`)
@@ -56,7 +67,7 @@ Passage à la mise en page ordinateur : 56 rem.
 ## Page de présentation (`/presentation/`)
 
 Elle reprend les jetons, la police et les tableaux de l'application. Un seul élément fort : la frise des 66 livres,
-qui rappelle les barres du logo. Le curseur ouvre un livre, souligné du jaune « vous êtes ici », et on écoute son
+comme une étagère. Le curseur ouvre un livre, souligné du jaune « vous êtes ici », et on écoute son
 premier chapitre. Les captures dans `public/presentation/` montrent l'application réelle : les refaire si un écran change.
 `frise-*.webp` se compose de 66 bandes prises au milieu des images : la refaire si l'image d'un livre change.
 

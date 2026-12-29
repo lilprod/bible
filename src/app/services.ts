@@ -6,6 +6,7 @@ import { createOffline } from "../offline";
 import { createFavorites, createPlayer, hasListened } from "../player";
 import type { ChapterRef } from "../types";
 import type { PlayerActions } from "../ui/Transport";
+import { createHistoryKeeper } from "./history";
 import { createNavigation } from "./navigation";
 import { notice, warnUnsaved } from "./notice";
 import { createPersisted } from "./persisted";
@@ -32,6 +33,12 @@ export const favorites = createFavorites({ onUnsaved: warnUnsaved });
 
 const track = createListenTracker((ref) => markHeard([ref]));
 player.subscribe(() => track(player.getSnapshot(), Date.now()));
+
+const history = createHistoryKeeper();
+player.subscribe(() => history.observe(player.getSnapshot(), Date.now()));
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") history.flush(Date.now());
+});
 
 /** Deux onglets ouverts : lancer l'un met l'autre en pause. */
 if (typeof BroadcastChannel !== "undefined") {
@@ -64,6 +71,9 @@ player.subscribe(() => {
 });
 
 export const navigation = createNavigation(window);
+
+/** Menu ouvert par-dessus l'écran. */
+export const menuOpen = createValue(false);
 
 /** « unavailable » : base refusée par le navigateur. L'écoute en ligne reste possible. */
 export const database = createValue<"ready" | "unavailable">("ready");

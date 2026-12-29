@@ -2,7 +2,7 @@ import { memo, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "
 import { useDownloads, useOnline, useReadyCount } from "../app/hooks";
 import { DOWNLOADS, LIBRARY, LISTEN, routeTitle, SEARCH, type Route } from "../app/routes";
 import { hasActiveDownload } from "../app/selectors";
-import { navigation, notice } from "../app/services";
+import { menuOpen, navigation, notice } from "../app/services";
 import { AppShell, OfflineBanner, type Tab } from "../ui";
 import { Announcer } from "./Announcer";
 import { BookScreen } from "./BookScreen";
@@ -10,6 +10,8 @@ import { DownloadsScreen } from "./DownloadsScreen";
 import { forgetFilters } from "./filters";
 import { LibraryScreen } from "./LibraryScreen";
 import { ListenScreen } from "./ListenScreen";
+import { MainMenu } from "./MainMenu";
+import { MenuPage } from "./MenuPages";
 import { FullPlayerPanel, PlayerDock, useBarShown, useShownError } from "./PlayerViews";
 import { SearchScreen, SectionScreen } from "./SearchScreen";
 import styles from "./screens.module.css";
@@ -20,6 +22,13 @@ const goToTab = (tab: Tab) => {
   forgetFilters();
   navigation.go(TAB_ROUTE[tab]);
 };
+
+/** Onglet allumé. Les écrans du menu dépendent de l'accueil. */
+function tabOf({ screen }: Route): Tab {
+  if (screen === "book") return "library";
+  if (screen === "section") return "search";
+  return screen === "search" || screen === "library" || screen === "downloads" ? screen : "listen";
+}
 
 /** Fondu court au changement d'écran, sans toucher au premier affichage. */
 function fadeIn(element: HTMLElement | null): void {
@@ -41,6 +50,8 @@ const Screen = memo(function Screen({ route }: { route: Route }) {
       return <DownloadsScreen />;
     case "book":
       return <BookScreen key={route.book} id={route.book} />;
+    default:
+      return <MenuPage id={route.screen} />;
   }
 });
 
@@ -56,6 +67,9 @@ export function App() {
   const error = useShownError() !== null;
   const message = useSyncExternalStore(notice.subscribe, notice.get);
   const shown = useRef(hash);
+
+  // Retour du navigateur avec le menu ouvert : il ne reste pas posé sur un autre écran.
+  useEffect(() => () => menuOpen.set(false), [hash, full]);
 
   useLayoutEffect(() => {
     document.title = routeTitle(route);
@@ -82,7 +96,7 @@ export function App() {
   return (
     <>
       <AppShell
-        current={route.screen === "book" ? "library" : route.screen === "section" ? "search" : route.screen}
+        current={tabOf(route)}
         downloading={downloading}
         onNavigate={goToTab}
         banner={online ? undefined : <Banner />}
@@ -92,6 +106,7 @@ export function App() {
         <Screen route={route} />
         {(error || message !== null) && <div className={styles.clearance} />}
       </AppShell>
+      <MainMenu route={route} />
       <FullPlayerPanel open={full} />
       <Announcer />
     </>

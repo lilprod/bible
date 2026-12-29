@@ -163,6 +163,18 @@
   letter-spacing: var(--track-title);
 }
 
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s5);
+}
+
+.titleRow > .pageTitle {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
 .section {
   margin-top: var(--s6);
 }
@@ -181,6 +193,10 @@
 }
 
 .sectionHead h2 {
+  /* Texte agrandi : « Confidentialité » se coupe. */
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   font-size: var(--text-xl);
 }
 

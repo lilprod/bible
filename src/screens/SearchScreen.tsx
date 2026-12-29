@@ -10,6 +10,7 @@ import { Backdrop, BookList, Button, CardGrid, Categories, ChapterList, ChevronL
 import { openBook, storyCard } from "./cards";
 import { kept } from "./filters";
 import { useProgress } from "./Progression";
+import { MenuButton } from "./MainMenu";
 import styles from "./screens.module.css";
 
 /** Une ligne par livre, avec son état et l'écoute en cours. */
@@ -63,7 +64,7 @@ export function SearchScreen() {
   const [query, setQuery] = useState(kept.query);
   return (
     <>
-      <PageTitle>Recherche</PageTitle>
+      <PageTitle before={<MenuButton />}>Recherche</PageTitle>
       <SearchField
         label="Un livre, un chapitre, un récit"
         value={query}

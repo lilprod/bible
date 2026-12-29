@@ -31,6 +31,7 @@ import {
 } from "../ui";
 import { InstallOffer } from "./InstallOffer";
 import { useRemoval } from "./RemoveDialog";
+import { MenuButton } from "./MainMenu";
 import styles from "./screens.module.css";
 
 /** Chaque ligne suit son seul livre : la progression de l'une ne redessine pas les autres. */
@@ -193,7 +194,7 @@ export function DownloadsScreen() {
   const database = useDatabase();
   return (
     <>
-      <PageTitle>Téléchargements</PageTitle>
+      <PageTitle before={<MenuButton />}>Téléchargements</PageTitle>
       {database === "unavailable" ? (
         <ErrorMessage title={NO_DATABASE.title} text={NO_DATABASE.text} actionLabel="Réessayer" onAction={startDownloads} />
       ) : (

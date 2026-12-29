@@ -1,7 +1,20 @@
 import { catalog, SECTIONS } from "../data";
 import type { BookId } from "../types";
 
+/** Écrans ouverts depuis le menu. */
+export const PAGES = {
+  recents: { hash: "#recents", name: "Récents" },
+  stats: { hash: "#statistiques", name: "Stats d’écoute" },
+  news: { hash: "#actualites", name: "Fil d’actualités" },
+  favorites: { hash: "#favoris", name: "Favoris et marque-pages" },
+  settings: { hash: "#preferences", name: "Préférences et confidentialité" },
+  help: { hash: "#aide", name: "Aide et à propos" },
+} as const;
+export type PageId = keyof typeof PAGES;
+const PAGE_IDS = Object.keys(PAGES) as PageId[];
+
 export type Route =
+  | { readonly screen: PageId }
   | { readonly screen: "listen" }
   | { readonly screen: "search" }
   | { readonly screen: "library" }
@@ -22,6 +35,8 @@ export function parseRoute(hash: string): Route {
   if (hash === "#recherche") return SEARCH;
   if (hash === "#bibliotheque") return LIBRARY;
   if (hash === "#telechargements") return DOWNLOADS;
+  const page = PAGE_IDS.find((id) => PAGES[id].hash === hash);
+  if (page) return { screen: page };
   const section = /^#groupe\/([1-9])$/.exec(hash);
   if (section && SECTIONS[Number(section[1]) - 1]) return { screen: "section", section: Number(section[1]) };
   const book = /^#livre\/([1-9]\d?)$/.exec(hash);
@@ -43,6 +58,8 @@ export function routeHash(route: Route): string {
       return `#groupe/${route.section}`;
     case "book":
       return `#livre/${route.book}`;
+    default:
+      return PAGES[route.screen].hash;
   }
 }
 
@@ -60,6 +77,8 @@ function routeName(route: Route): string {
       return SECTIONS[route.section - 1]?.name ?? "Livres";
     case "book":
       return catalog.book(route.book)?.name ?? "Livre";
+    default:
+      return PAGES[route.screen].name;
   }
 }
 

@@ -32,7 +32,7 @@ npm run build      # compile dans le dossier dist/
 
 ## Structure de `src/`
 
-- `app/` : état partagé, navigation, progression, plans d’écoute, favoris et marque-pages, apparence.
+- `app/` : état partagé, navigation, progression, plans d’écoute, favoris et marque-pages, historique et statistiques d’écoute, nouveautés, apparence.
 - `data/` : livres, chapitres, tailles, durées et adresses des MP3.
 - `install/` : installation sur l’écran d’accueil, mises à jour de l’interface.
 - `landing/` : page de présentation, servie à l’adresse `/presentation/` (texte dans `presentation/index.html`).

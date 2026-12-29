@@ -5,6 +5,7 @@ import { catalog } from "../data";
 import { EmptyState, PageTitle, Pills, Section, summarizeBook } from "../ui";
 import { kept, type LibraryFilter } from "./filters";
 import { BibleProgress } from "./Progression";
+import { MenuButton } from "./MainMenu";
 import styles from "./screens.module.css";
 import { Books } from "./SearchScreen";
 
@@ -26,7 +27,7 @@ export function LibraryScreen() {
   const recent = catalog.books.filter((book) => book.testament === "nouveau");
   return (
     <>
-      <PageTitle>Bibliothèque</PageTitle>
+      <PageTitle before={<MenuButton />}>Bibliothèque</PageTitle>
       <Pills
         label="Filtrer les livres"
         options={FILTERS}

@@ -101,9 +101,16 @@ export function Columns({ children }: { children: ReactNode }) {
   return <div className={styles.columns}>{children}</div>;
 }
 
-/** Titre d'onglet. */
-export function PageTitle({ children }: { children: string }) {
-  return <h1 className={styles.pageTitle}>{children}</h1>;
+/** Titre d'onglet, avec le bouton du menu devant. */
+export function PageTitle({ before, children }: { before?: ReactNode; children: string }) {
+  const title = <h1 className={styles.pageTitle}>{children}</h1>;
+  if (before === undefined) return title;
+  return (
+    <div className={styles.titleRow}>
+      {before}
+      {title}
+    </div>
+  );
 }
 
 /** Halo en haut de page, dans la couleur de l'image montrée. */

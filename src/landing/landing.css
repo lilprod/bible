@@ -53,6 +53,10 @@ h3 {
   padding-block: calc(var(--s4) + var(--safe-t)) var(--s4);
 }
 
+.brand img {
+  border-radius: 22%;
+}
+
 .brand {
   display: flex;
   align-items: center;

@@ -71,6 +71,20 @@
   gap: var(--s4);
 }
 
+/* Bouton du menu, puis les filtres, qui défilent jusqu'au bord droit. */
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.top > :last-child {
+  flex: 1;
+  min-width: 0;
+  margin-inline-start: 0;
+  padding-inline-start: 0.25rem;
+}
+
 .listed {
   margin-top: var(--s5);
 }

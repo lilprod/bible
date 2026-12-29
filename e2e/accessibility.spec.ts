@@ -13,6 +13,7 @@ import {
   test,
 } from "./support/app";
 import { audit, layout } from "./support/audit";
+import { fillHistory } from "./support/history";
 import type { Mp3Host } from "./support/mp3";
 import { copySite } from "./support/site";
 
@@ -131,9 +132,38 @@ const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<
     await press(page.getByRole("button", { name: "Arrêter le plan" }));
     await expect(page.getByRole("heading", { name: "Arrêter ce plan ?" })).toBeVisible();
     await check(page, "arrêt du plan");
-    await page.keyboard.press("Escape");
+  },
+
+  "menu et statistiques": async (page, _mp3, check) => {
+    await page.addInitScript(fillHistory);
+    await page.goto("/");
+    await press(page.getByRole("button", { name: "Menu, une nouveauté" }));
+    await expect(page.getByRole("dialog", { name: "Menu" })).toBeVisible();
+    await check(page, "menu");
+    for (const [address, title] of [
+      ["statistiques", "Stats d’écoute"],
+      ["recents", "Récents"],
+      ["favoris", "Favoris et marque-pages"],
+      ["actualites", "Fil d’actualités"],
+    ] as const) {
+      await page.goto(`/#${address}`);
+      await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+      await check(page, title);
+    }
+  },
+
+  "préférences et aide": async (page, _mp3, check) => {
+    await page.goto("/#preferences");
+    await check(page, "préférences");
     await press(page.getByRole("button", { name: /^Modifier.*apparence/i }));
     await check(page, "apparence");
+    await page.goto("/#aide");
+    await page.getByText("Écouter sans connexion").click();
+    await check(page, "aide");
+    await page.goto("/#recents");
+    await check(page, "récents vides");
+    await page.goto("/#favoris");
+    await check(page, "aucun favori");
   },
 
   téléchargements: async (page, mp3, check) => {
@@ -287,12 +317,17 @@ test("zoom 200 % et 400 % : lecteur utilisable", async ({ page }, info) => {
 });
 
 test("texte agrandi à 200 % : rien ne déborde", async ({ page }) => {
-  for (const address of ["/", "/#bibliotheque", "/#livre/46", "/#telechargements"]) {
+  for (const address of ["/", "/#bibliotheque", "/#livre/46", "/#telechargements", "/#statistiques", "/#preferences", "/#actualites", "/#aide"]) {
     await page.goto(address);
     await page.addStyleTag({ content: ":root { font-size: 200% }" });
     await layout(page, `texte à 200 %, ${address}`);
   }
+  await page.goto("/");
+  await page.addStyleTag({ content: ":root { font-size: 200% }" });
+  await press(page.getByRole("button", { name: "Menu", exact: true }));
+  await layout(page, "texte à 200 %, menu");
   await page.goto("/#livre/46");
+  await page.reload();
   await press(chapter(page, "1 Corinthiens 1"));
   await playing(page);
   await openPlayer(page);

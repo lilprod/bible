@@ -26,7 +26,7 @@ const plain = (text: string) => text.replace(/\u00a0/g, " ");
 
 describe("adresses", () => {
   it("lit les noms français et les livres", () => {
-    for (const hash of ["#ecouter", "#recherche", "#groupe/1", "#groupe/8", "#bibliotheque", "#telechargements", "#livre/43"]) {
+    for (const hash of ["#ecouter", "#recherche", "#groupe/1", "#groupe/8", "#bibliotheque", "#telechargements", "#livre/43", "#recents", "#statistiques", "#actualites", "#favoris", "#preferences", "#aide"]) {
       expect(routeHash(parseRoute(hash))).toBe(hash);
     }
   });

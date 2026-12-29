@@ -119,6 +119,45 @@ export const CloseIcon = (p: IconProps) => (
   </Stroke>
 );
 
+export const MenuIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M4 7h16M4 12h16M4 17h10" strokeWidth="2" />
+  </Stroke>
+);
+export const StatsIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M4 4v16h16M8 15l3.5-4.5 3 2.5L19.5 7" />
+  </Stroke>
+);
+export const RecentIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M4.6 8.5A8.5 8.5 0 1 1 3.5 12M4 4.5v4h4M12 7.5V12l3 2" />
+  </Stroke>
+);
+export const NewsIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M4 10v4h3.5l8.5 4.5v-13L7.5 10zM8 14.2l1.2 5h2.3l-1-3.8M19.5 9.5v5" />
+  </Stroke>
+);
+export const SettingsIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+    <circle cx="15" cy="7" r="2.25" />
+    <circle cx="9" cy="17" r="2.25" />
+  </Stroke>
+);
+export const HelpIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M9.5 9.7a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.2.9-1.2 1.8M12 16.6v.1" />
+  </Stroke>
+);
+export const ShareIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M12 15V4M8 7.5 12 4l4 3.5M7 11H5.5v9h13v-9H17" />
+  </Stroke>
+);
+
 /** Disponible hors ligne : disque plein, reconnaissable en très petit. */
 export const ReadyIcon = (p: IconProps) => (
   <Solid {...p}>

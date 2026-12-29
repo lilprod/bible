@@ -62,6 +62,7 @@ test("sombre par défaut, et le thème choisi est gardé", async ({ page }) => {
   await page.goto("/");
   const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   expect(await background()).toBe("rgb(18, 18, 18)");
+  await page.goto("/#preferences");
   await press(page.getByRole("button", { name: /^Modifier.*apparence/i }));
   await page.getByText("Clair", { exact: true }).click();
   await page.reload();

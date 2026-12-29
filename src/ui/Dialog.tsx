@@ -9,8 +9,8 @@ interface DialogProps {
   /** Identifiant du titre visible, ou nom direct. */
   labelledBy?: string | undefined;
   label?: string | undefined;
-  /** `sheet` : feuille basse sur mobile, fenêtre centrée sur ordinateur. `full` : plein écran. */
-  shape?: "sheet" | "full";
+  /** `sheet` : feuille basse sur mobile, fenêtre centrée sur ordinateur. `full` : plein écran. `side` : volet à gauche. */
+  shape?: "sheet" | "full" | "side";
   /** Toujours sombre, avec cette couleur en haut. */
   tint?: string | undefined;
   children: ReactNode;
@@ -30,7 +30,7 @@ export function Dialog({ open, onClose, labelledBy, label, shape = "sheet", tint
   }, [open]);
 
   // Au-delà de 40rem, la feuille devient une fenêtre centrée : le geste n'y a pas de sens.
-  useSwipeToClose(ref, () => shape === "full" || matchMedia("(max-width: 39.99rem)").matches, onClose);
+  useSwipeToClose(ref, () => shape === "full" || (shape === "sheet" && matchMedia("(max-width: 39.99rem)").matches), onClose);
 
   return (
     <dialog

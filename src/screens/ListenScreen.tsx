@@ -1,11 +1,11 @@
 import { useState, useSyncExternalStore } from "react";
-import { useDownloads, useFavorites, useOnline, usePlayer, useStatuses, useToday } from "../app/hooks";
+import { useDownloads, useFavorites, useOnline, usePlayer, useStatuses } from "../app/hooks";
 import { favoriteBooks } from "../app/kept";
 import { progress } from "../app/progress";
 import { LIBRARY } from "../app/routes";
-import { commandFor, homeBooks } from "../app/selectors";
+import { homeBooks } from "../app/selectors";
 import { dismissResume, hasStarted, navigation, playChapter, playerActions, resumeClosed } from "../app/services";
-import { bookCover, CALM, catalog, chapterCover, chapterOfDay, GREAT_STORIES, LIFE_OF_JESUS, SECTIONS, storyAt } from "../data";
+import { bookCover, CALM, catalog, chapterCover, GREAT_STORIES, LIFE_OF_JESUS, SECTIONS } from "../data";
 import type { BookId, ChapterRef, Testament } from "../types";
 import {
   Backdrop,
@@ -16,23 +16,21 @@ import {
   Columns,
   downloadOf,
   EmptyState,
-  Feature,
   formatDuration,
   PageTitle,
-  PauseIcon,
   Pills,
-  PlayIcon,
   ResumeHero,
   Section,
   summarizeBook,
   Tiles,
   WelcomeHero,
 } from "../ui";
-import { AppearancePanel } from "./AppearancePanel";
 import { BookmarkSection } from "./Bookmarks";
 import { bookCard, chapterCard, openBook, secondsOfBook, storyCard } from "./cards";
 import { kept, type HomeFilter } from "./filters";
+import { Daily } from "./Daily";
 import { InstallOffer } from "./InstallOffer";
+import { MenuButton } from "./MainMenu";
 import { PlanSection } from "./PlanSection";
 import styles from "./screens.module.css";
 
@@ -76,22 +74,6 @@ function QuickAccess({ first }: { first: BookId | null }) {
     <Tiles
       items={books.map((book) => ({ key: String(book.id), cover: bookCover(book.id), title: book.name, onSelect: () => openBook(book) }))}
     />
-  );
-}
-
-function Daily() {
-  const ref = chapterOfDay(new Date(useToday()));
-  const active = usePlayer((s) => commandFor(s, ref) === "pause");
-  const label = catalog.label(ref);
-  const story = storyAt(ref)?.title;
-  return (
-    <Section title="Le chapitre du jour">
-      <Feature cover={chapterCover(ref)} title={story ?? label} detail={`${story === undefined ? "" : `${label}, `}${formatDuration(catalog.durationOf(ref))}`}>
-        <Button variant="primary" icon={active ? <PauseIcon /> : <PlayIcon />} onClick={() => playChapter(ref)}>
-          {active ? "Pause" : `Écouter ${label}`}
-        </Button>
-      </Feature>
-    </Section>
   );
 }
 
@@ -143,7 +125,6 @@ function Everything({ started }: { started: boolean }) {
       <Section title="À écouter d’une traite">
         <Carousel items={SHORT_BOOKS.map((book) => bookCard(book, formatDuration(secondsOfBook(book))))} />
       </Section>
-      <AppearancePanel />
       <InstallOffer />
     </>
   );
@@ -192,7 +173,9 @@ export function ListenScreen() {
   const [filter, setFilter] = useState(kept.home);
   const title = FILTERS.find((item) => item.value === filter)?.label;
   const pills = (
-    <Pills
+    <div className={styles.top}>
+      <MenuButton />
+      <Pills
       label="Filtrer l’accueil"
       options={FILTERS}
       value={filter}
@@ -200,7 +183,8 @@ export function ListenScreen() {
         kept.home = value;
         setFilter(value);
       }}
-    />
+      />
+    </div>
   );
   if (filter !== "tout") {
     return (

@@ -15,6 +15,8 @@ Premiers essais confirmés le 28 décembre 2026. Modèle et version d’iOS non 
 - [x] Dans l’application installée : Ruth téléchargée s’écoute en mode avion après fermeture et réouverture.
 - [ ] Écran verrouillé et mode avion : Ruth 2 s’enchaîne après Ruth 1.
 - [ ] Les commandes de l’écran verrouillé marchent : pause, lecture, chapitre suivant.
+- [ ] Après « Arrêter l’écoute », la carte de l’écran verrouillé disparaît, ou montre le chapitre et son image, jamais « Accueil · Bible audio ».
+- [ ] Le menu : ouvrir, Récents, Stats d’écoute après quelques minutes d’écoute écran verrouillé, Partager l’application.
 - [ ] Minuterie de 15 minutes et « À la fin du chapitre », écran verrouillé.
 - [ ] Un appel entrant ou un casque débranché met en pause. La lecture ne repart pas toute seule.
 - [ ] Un chapitre écouté écran verrouillé est bien noté comme écouté.
