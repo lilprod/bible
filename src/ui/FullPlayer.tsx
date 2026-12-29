@@ -1,14 +1,14 @@
+import { aboutBook, chapterCover, coverCredit } from "../data";
 import type { Book, PlaybackRate, PlayerSnapshot, SleepTimer } from "../types";
 import { useState, type ReactNode } from "react";
-import { IconButton } from "./Button";
+import { Button, IconButton } from "./Button";
 import { RatePicker, SleepTimerPicker, type SleepLeft } from "./Choices";
+import { CoverArt } from "./CoverArt";
 import { Dialog } from "./Dialog";
 import { ErrorMessage } from "./Messages";
-import { FitTitle } from "./FitTitle";
-import { formatRate, PLAYER_ERROR_TEXT } from "./format";
+import { formatDuration, formatRate, PLAYER_ERROR_TEXT, plural } from "./format";
 import styles from "./FullPlayer.module.css";
 import { BookmarkIcon, ChainIcon, ChevronDownIcon, SpeedIcon, StarIcon, StopIcon, TimerIcon } from "./icons";
-import { BookRelief } from "./Relief";
 import { SeekSlider } from "./SeekSlider";
 import { StatusLabel, type ShownStatus } from "./Status";
 import { Transport, type PlayerActions } from "./Transport";
@@ -35,6 +35,8 @@ interface FullPlayerProps {
   onSleepTimer: (timer: SleepTimer | null) => void;
   /** Coupe le son et ferme le lecteur. */
   onStop: () => void;
+  /** Ouvre la page du livre. */
+  onOpenBook: () => void;
   /** Dialogue posé sur le lecteur. */
   children?: ReactNode;
 }
@@ -47,41 +49,40 @@ export function FullPlayer(props: FullPlayerProps) {
   const { current, status, error, positionSeconds, durationSeconds, rate, autoAdvance } = snapshot;
   const timerText = sleepLeft === null ? "Non" : sleepLeft === "end-of-chapter" ? "Fin du chapitre" : `Dans ${sleepLeft}\u00a0min`;
 
+  const cover = chapterCover(current);
+
   return (
-    <Dialog open={open} onClose={onClose} shape="full" label="Lecteur">
+    <Dialog open={open} onClose={onClose} shape="full" label="Lecteur" tint={cover.tint}>
       <div className={styles.player}>
         <header className={styles.top}>
           <IconButton label="Réduire le lecteur" onClick={onClose}>
             <ChevronDownIcon size={28} />
           </IconButton>
-          <div className={styles.keep}>
-            <button type="button" className={styles.favorite} aria-haspopup="dialog" onClick={props.onBookmark}>
-              <BookmarkIcon />
-              <span>Marquer</span>
-            </button>
-            <button type="button" className={styles.favorite} aria-pressed={favorite} onClick={props.onToggleFavorite}>
-              <StarIcon filled={favorite} />
-              <span>Favori</span>
-            </button>
-          </div>
+          <p className={styles.context}>{book.section}</p>
+          <IconButton label="Marquer cet instant" aria-haspopup="dialog" onClick={props.onBookmark}>
+            <BookmarkIcon size={26} />
+          </IconButton>
         </header>
 
         <div className={styles.main}>
-          <div className={styles.relief}>
-            <BookRelief book={book} chapter={current.chapter} size={error === null ? "l" : "s"} />
+          <div className={styles.frame}>
+            <CoverArt cover={cover} size="l" eager className={styles.art} />
           </div>
+          {error !== null && <ErrorMessage {...PLAYER_ERROR_TEXT[error]} {...props.errorAction} />}
           <div className={styles.title}>
-            <FitTitle as="h2">{`${book.name} ${current.chapter}`}</FitTitle>
-            <div className={styles.meta}>
-              <p>
-                Chapitre {current.chapter} sur {book.sizes.length}
-              </p>
-              <StatusLabel status={offline} />
+            <div className={styles.names}>
+              <h2>{`${book.name} ${current.chapter}`}</h2>
+              <div className={styles.meta}>
+                <p>
+                  Chapitre {current.chapter} sur {book.sizes.length}
+                </p>
+                <StatusLabel status={offline} size={18} />
+              </div>
             </div>
+            <IconButton label="Favori" aria-pressed={favorite} onClick={props.onToggleFavorite}>
+              <StarIcon size={28} filled={favorite} />
+            </IconButton>
           </div>
-          {error !== null && (
-            <ErrorMessage {...PLAYER_ERROR_TEXT[error]} {...props.errorAction} />
-          )}
         </div>
 
         <div className={styles.controls}>
@@ -121,6 +122,15 @@ export function FullPlayer(props: FullPlayerProps) {
           </div>
         </div>
       </div>
+      <section className={styles.about}>
+        <h3>À propos de ce livre</h3>
+        <p>{aboutBook(book.id)}</p>
+        <p className={styles.facts}>
+          {book.name}, {plural(book.sizes.length, "chapitre")}, {formatDuration(book.durations.reduce((a, b) => a + b, 0))}
+        </p>
+        <Button onClick={props.onOpenBook}>Voir les chapitres</Button>
+        <p className={styles.credit}>Image : {coverCredit(cover)}. The Met, New York, domaine public.</p>
+      </section>
       <RatePicker open={open && picker === "rate"} rate={rate} onChoose={props.onRate} onClose={() => setPicker(null)} />
       <SleepTimerPicker open={open && picker === "timer"} left={sleepLeft} chosen={snapshot.sleepTimer} onChoose={props.onSleepTimer} onClose={() => setPicker(null)} />
       {props.children}

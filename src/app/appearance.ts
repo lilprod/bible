@@ -4,9 +4,9 @@ import { createValue } from "./store";
 export const APPEARANCE_KEY = "bible-audio-apparence";
 
 export const THEMES = [
-  { id: "auto", name: "Automatique" },
-  { id: "light", name: "Clair" },
   { id: "dark", name: "Sombre" },
+  { id: "light", name: "Clair" },
+  { id: "auto", name: "Automatique" },
 ] as const;
 
 /** Teintes de surligneur : le texte noir y reste lisible (7:1 au moins, vérifié par les tests). */
@@ -37,7 +37,7 @@ export function parseAppearance(text: string | null): Appearance {
   }
   const { theme, mark } = (typeof data === "object" && data !== null ? data : {}) as Record<string, unknown>;
   return {
-    theme: THEMES.find(({ id }) => id === theme)?.id ?? "auto",
+    theme: THEMES.find(({ id }) => id === theme)?.id ?? "dark",
     mark: MARKS.find(({ id }) => id === mark)?.id ?? "jaune",
   };
 }
@@ -62,7 +62,7 @@ function show(next: Appearance): void {
   // Couleur des barres du système : une par thème, ou la même deux fois si le thème est forcé.
   document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
     const dark = next.theme === "auto" ? meta.media.includes("dark") : next.theme === "dark";
-    meta.content = dark ? "#000000" : "#ffffff";
+    meta.content = dark ? "#121212" : "#ffffff";
   });
   appearance.set(next);
 }

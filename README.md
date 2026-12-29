@@ -55,6 +55,7 @@ Variable facultative `VITE_AUDIO_BASE_URL` : adresse de la racine des MP3. Les f
 - [docs/guide-utilisateur.md](docs/guide-utilisateur.md) : utiliser l’application, l’installer.
 - [docs/essais-appareils.md](docs/essais-appareils.md) : essais à faire sur de vrais appareils.
 - [docs/design.md](docs/design.md) : principes graphiques.
+- [docs/images.md](docs/images.md) : provenance et crédits des images.
 
 ## Audio
 

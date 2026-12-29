@@ -1,65 +1,86 @@
 .player {
   display: flex;
   flex-direction: column;
-  gap: var(--s5);
-  min-height: 100dvh;
+  gap: var(--s4);
+  /* Laisse dépasser le haut de « À propos » : on voit que la page continue. */
+  min-height: calc(100dvh - 2.5rem);
   max-width: 80rem;
   margin-inline: auto;
-  padding: calc(var(--s3) + var(--safe-t)) max(var(--gutter), var(--safe-r)) calc(var(--s4) + var(--safe-b))
-    max(var(--gutter), var(--safe-l));
+  padding: calc(var(--s2) + var(--safe-t)) max(var(--gutter), var(--safe-r)) var(--s4) max(var(--gutter), var(--safe-l));
 }
 
 .top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  /* Aligne le dessin des icônes, pas leur zone de touche, sur la marge. */
-  margin-inline: -0.625rem -0.75rem;
-}
-
-.keep {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.favorite {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--s2);
-  min-height: var(--target);
-  padding-inline: var(--s3);
-  border-radius: var(--r-full);
-  font-weight: 500;
-  transition: background-color var(--fast) var(--ease);
+  /* Aligne le dessin des icônes, pas leur zone de touche, sur la marge. */
+  margin-inline: -0.625rem;
+}
+
+.context {
+  font-size: var(--text-s);
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .main {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: var(--s6);
+  gap: var(--s4);
   flex: 1;
+  min-height: 0;
+}
+
+/* L'image prend la place que laissent les commandes, sans jamais les pousser hors de l'écran. */
+.frame {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  flex: 1 1 0;
+  min-height: 5.5rem;
+}
+
+.art {
+  width: min(100cqw, 100cqh);
 }
 
 .title {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: var(--s3);
+  margin-inline-end: -0.625rem;
+}
+
+.names {
+  display: grid;
+  gap: var(--s1);
+}
+
+.names h2 {
+  font-size: var(--text-xl);
+  overflow-wrap: anywhere;
 }
 
 .meta {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--s1) var(--s5);
+  gap: 0 var(--s4);
   color: var(--ink-2);
+  font-size: var(--text-s);
 }
 
 .controls,
 .deck {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--s5);
+  gap: var(--s4);
+}
+
+.controls {
+  gap: var(--s3);
 }
 
 .deck {
@@ -70,8 +91,27 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.25rem), 1fr));
   width: 100%;
-  border-top: 1px solid var(--line);
-  padding-top: var(--s3);
+}
+
+.about {
+  display: grid;
+  justify-items: start;
+  gap: var(--s3);
+  max-width: 48rem;
+  margin: 0 max(var(--s3), var(--safe-r)) calc(var(--s5) + var(--safe-b)) max(var(--s3), var(--safe-l));
+  padding: var(--s4);
+  border-radius: 0.75rem;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.about h3 {
+  font-size: var(--text-m);
+}
+
+.facts,
+.credit {
+  color: var(--ink-2);
+  font-size: var(--text-s);
 }
 
 .option {
@@ -105,21 +145,17 @@
   .deck {
     gap: var(--s3);
   }
-  .title {
-    gap: var(--s1);
-  }
 }
 
-.option:active,
-.favorite:active {
+.option:active {
   background: var(--surface-press);
   transition-duration: 0s;
 }
 
 /* Très petits téléphones : toutes les commandes tiennent sans défiler. */
 @media (max-width: 55.99rem) and (max-height: 37rem) {
-  .relief > svg {
-    height: 3.5rem;
+  .player {
+    gap: var(--s2);
   }
   .option {
     min-height: 4.5rem;
@@ -128,30 +164,48 @@
 }
 
 @media (hover: hover) {
-  .option:hover,
-  .favorite:hover {
-    background: var(--surface);
+  .option:hover {
+    background: var(--surface-press);
   }
 }
 
-@media (min-width: 56rem) {
+/* Ordinateur : l'image à gauche, le titre et les commandes à droite. */
+@media (min-width: 56rem) and (min-height: 30.01rem) {
   .player {
-    padding-block: calc(var(--s5) + var(--safe-t)) calc(var(--s6) + var(--safe-b));
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--s7);
+    padding-block: calc(var(--s4) + var(--safe-t)) var(--s6);
+  }
+  .top {
+    grid-column: 1 / -1;
   }
   .main {
-    gap: var(--s7);
+    display: contents;
   }
-  .deck {
-    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
-    align-items: center;
-    justify-items: start;
-    gap: var(--s7);
+  .frame {
+    grid-area: 2 / 1 / span 2;
   }
-  .options {
-    justify-self: end;
-    max-width: 34rem;
-    border: 0;
-    padding: 0;
+  .title {
+    grid-area: 2 / 2;
+    align-self: end;
+  }
+  .names h2 {
+    font-size: 3rem;
+  }
+  /* Message d'erreur : sous l'image, sur toute la largeur. */
+  .main > :nth-child(2):not(:last-child) {
+    grid-column: 1 / -1;
+  }
+  .controls {
+    grid-area: 3 / 2;
+    align-self: start;
+    padding-bottom: 12vh;
+  }
+  .about {
+    margin-inline: auto;
+    max-width: calc(min(80rem, 100%) - 2 * var(--gutter));
+    width: 100%;
   }
 }
 
@@ -160,32 +214,22 @@
   .player {
     display: grid;
     grid-template: auto minmax(0, 1fr) / minmax(0, 2fr) minmax(0, 3fr);
-    gap: var(--s2) var(--s6);
-    padding-block: calc(var(--s2) + var(--safe-t)) calc(var(--s2) + var(--safe-b));
+    gap: var(--s1) var(--s6);
+    min-height: 100dvh;
+    padding-block: var(--safe-t) calc(var(--s2) + var(--safe-b));
   }
   .top {
     grid-column: 1 / -1;
   }
   .main {
-    gap: var(--s3);
-  }
-  .relief > svg {
-    height: 4.5rem;
+    gap: var(--s2);
   }
   .controls {
     align-content: center;
-    gap: var(--s3);
+    gap: var(--s2);
   }
   .deck {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: var(--s3);
-  }
-  .options {
-    justify-self: stretch;
-    max-width: none;
-    padding-top: var(--s2);
-    border-top: 1px solid var(--line);
+    gap: var(--s2);
   }
   .option {
     min-height: 4.5rem;
@@ -197,14 +241,11 @@
 @media (orientation: landscape) and (min-width: 35rem) and (max-height: 22rem) {
   .player {
     grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    padding-block: var(--safe-t) var(--safe-b);
     gap: 0 var(--s4);
+    padding-bottom: var(--safe-b);
   }
   .controls,
   .deck {
-    gap: var(--s1);
-  }
-  .options {
-    padding-top: 0;
+    gap: 0;
   }
 }

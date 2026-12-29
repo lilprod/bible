@@ -1,9 +1,12 @@
+import type { CSSProperties } from "react";
+import { chapterCover } from "../data";
 import type { Book, PlayerSnapshot } from "../types";
 import styles from "./MiniPlayer.module.css";
 import { formatRemaining, formatTime, PLAYER_ERROR_TEXT } from "./format";
 import { IconButton } from "./Button";
+import { CoverArt } from "./CoverArt";
 import { cx } from "./cx";
-import { ChevronDownIcon, CloseIcon } from "./icons";
+import { CloseIcon } from "./icons";
 import { PlayButton, Transport, type PlayerActions } from "./Transport";
 import { SeekSlider } from "./SeekSlider";
 
@@ -30,15 +33,14 @@ export function MiniPlayer({ book, snapshot, hasPrevious, hasNext, actions, onEx
         : (formatRemaining(positionSeconds, durationSeconds, rate) ?? (positionSeconds > 0 ? `Arrêté à ${formatTime(positionSeconds)}` : "Prêt à écouter"));
   const busy = status === "playing" || status === "loading";
   const done = durationSeconds ? Math.min(100, (positionSeconds / durationSeconds) * 100) : 0;
+  const cover = chapterCover(current);
   return (
-    <section className={styles.mini} aria-label="Lecteur">
+    <section className={styles.mini} aria-label="Lecteur" data-theme="dark" style={{ "--tint": cover.tint } as CSSProperties}>
       <div className={styles.progress} aria-hidden="true">
         <span style={{ width: `${done}%` }} />
       </div>
       <button type="button" className={styles.open} onClick={onExpand}>
-        <span className={styles.chevron}>
-          <ChevronDownIcon />
-        </span>
+        <CoverArt cover={cover} size="s" eager className={styles.art} />
         <span className={styles.text}>
           <strong>{title}</strong>
           <span>{detail}</span>

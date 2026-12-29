@@ -1,10 +1,10 @@
 import { useId, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { appearance, changeAppearance, MARKS, THEMES } from "../app/appearance";
-import { catalog } from "../data";
-import { Button, Dialog, Relief, Section } from "../ui";
+import { Button, Dialog, Section } from "../ui";
 import styles from "./AppearancePanel.module.css";
 
-const SAMPLE = catalog.book(43)?.durations.slice(0, 12) ?? [];
+/** Aperçu : le filtre choisi et le chapitre en cours portent la couleur du repère. */
+const SAMPLE = [2, 3, 4];
 
 /** Réglage des couleurs, appliqué tout de suite : la page et l'aperçu changent sous les yeux. */
 export function AppearancePanel() {
@@ -31,8 +31,13 @@ export function AppearancePanel() {
         <h2 id={id} className={styles.title}>
           Apparence
         </h2>
-        <div className={styles.preview}>
-          <Relief values={SAMPLE} current={4} size="s" />
+        <div className={styles.preview} aria-hidden="true">
+          <span className={styles.sampleOn}>Tout</span>
+          {SAMPLE.map((chapter) => (
+            <span key={chapter} className={chapter === 3 ? styles.sampleOn : styles.sample}>
+              {chapter}
+            </span>
+          ))}
         </div>
         <fieldset className={styles.group}>
           <legend>Couleur du repère</legend>

@@ -1,4 +1,4 @@
-import { audio, chapter, expect, finishChapter, openPlayer, playing, press, test } from "./support/app";
+import { audio, chapter, expect, finishChapter, openPlayer, playing, press, tab, test } from "./support/app";
 
 test("un marque-page relance à l'instant gardé, même après rechargement", async ({ page }) => {
   await page.goto("/#livre/8");
@@ -84,7 +84,7 @@ for (const button of [/^Vitesse/, /^Minuterie/, "Marquer"]) {
     await page.goBack();
     await expect(player).toBeHidden();
     await expect(page.locator("dialog[open]")).toHaveCount(0);
-    await press(page.getByRole("navigation").getByRole("button", { name: /^Écouter/ }));
+    await press(tab(page, "Accueil"));
     if (button === "Marquer") await expect(page.getByRole("button", { name: /^Gardée/ })).toBeVisible();
     await openPlayer(page);
     await expect(page.locator("dialog[open]")).toHaveCount(1);

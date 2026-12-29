@@ -69,7 +69,7 @@ export async function press(target: Locator): Promise<void> {
   else await target.click();
 }
 
-export const tab = (page: Page, name: "Écouter" | "Bibliothèque" | "Téléchargements") =>
+export const tab = (page: Page, name: "Accueil" | "Recherche" | "Bibliothèque" | "Téléchargements") =>
   page.getByRole("navigation").getByRole("button", { name: new RegExp(`^${name}`) });
 
 export const fullPlayer = (page: Page) => page.getByRole("dialog", { name: "Lecteur" });

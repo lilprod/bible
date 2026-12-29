@@ -1,22 +1,29 @@
-import { catalog } from "../data";
+import { catalog, SECTIONS } from "../data";
 import type { BookId } from "../types";
 
 export type Route =
   | { readonly screen: "listen" }
+  | { readonly screen: "search" }
   | { readonly screen: "library" }
   | { readonly screen: "downloads" }
+  /** Groupe de livres, numéroté dans l'ordre de `SECTIONS`. */
+  | { readonly screen: "section"; readonly section: number }
   | { readonly screen: "book"; readonly book: BookId };
 
 export const LISTEN: Route = { screen: "listen" };
+export const SEARCH: Route = { screen: "search" };
 export const LIBRARY: Route = { screen: "library" };
 export const DOWNLOADS: Route = { screen: "downloads" };
 
 const APP_NAME = "Bible audio";
 
-/** Toute adresse inconnue mène à l'écran Écouter. */
+/** Toute adresse inconnue mène à l'accueil. */
 export function parseRoute(hash: string): Route {
+  if (hash === "#recherche") return SEARCH;
   if (hash === "#bibliotheque") return LIBRARY;
   if (hash === "#telechargements") return DOWNLOADS;
+  const section = /^#groupe\/([1-9])$/.exec(hash);
+  if (section && SECTIONS[Number(section[1]) - 1]) return { screen: "section", section: Number(section[1]) };
   const book = /^#livre\/([1-9]\d?)$/.exec(hash);
   if (book && catalog.book(Number(book[1]))) return { screen: "book", book: Number(book[1]) };
   return LISTEN;
@@ -26,23 +33,34 @@ export function routeHash(route: Route): string {
   switch (route.screen) {
     case "listen":
       return "#ecouter";
+    case "search":
+      return "#recherche";
     case "library":
       return "#bibliotheque";
     case "downloads":
       return "#telechargements";
+    case "section":
+      return `#groupe/${route.section}`;
     case "book":
       return `#livre/${route.book}`;
   }
 }
 
-export function routeTitle(route: Route): string {
-  const name =
-    route.screen === "listen"
-      ? "Écouter"
-      : route.screen === "library"
-        ? "Bibliothèque"
-        : route.screen === "downloads"
-          ? "Téléchargements"
-          : (catalog.book(route.book)?.name ?? "Livre");
-  return `${name} · ${APP_NAME}`;
+function routeName(route: Route): string {
+  switch (route.screen) {
+    case "listen":
+      return "Accueil";
+    case "search":
+      return "Recherche";
+    case "library":
+      return "Bibliothèque";
+    case "downloads":
+      return "Téléchargements";
+    case "section":
+      return SECTIONS[route.section - 1]?.name ?? "Livres";
+    case "book":
+      return catalog.book(route.book)?.name ?? "Livre";
+  }
 }
+
+export const routeTitle = (route: Route): string => `${routeName(route)} · ${APP_NAME}`;

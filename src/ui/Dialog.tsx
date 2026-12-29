@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx";
 import styles from "./Dialog.module.css";
 import { useSwipeToClose } from "./swipe";
@@ -11,11 +11,13 @@ interface DialogProps {
   label?: string | undefined;
   /** `sheet` : feuille basse sur mobile, fenêtre centrée sur ordinateur. `full` : plein écran. */
   shape?: "sheet" | "full";
+  /** Toujours sombre, avec cette couleur en haut. */
+  tint?: string | undefined;
   children: ReactNode;
 }
 
 /** Élément dialog natif : focus retenu, touche Échap et retour du focus gérés par le navigateur. */
-export function Dialog({ open, onClose, labelledBy, label, shape = "sheet", children }: DialogProps) {
+export function Dialog({ open, onClose, labelledBy, label, shape = "sheet", tint, children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -34,6 +36,8 @@ export function Dialog({ open, onClose, labelledBy, label, shape = "sheet", chil
     <dialog
       ref={ref}
       className={cx(styles.dialog, styles[shape])}
+      data-theme={tint && "dark"}
+      style={tint ? ({ "--tint": tint } as CSSProperties) : undefined}
       aria-labelledby={labelledBy}
       aria-label={label}
       onCancel={(event) => {

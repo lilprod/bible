@@ -28,6 +28,8 @@ export interface PlayerOptions {
   readonly audio?: AudioElement;
   readonly catalog?: Catalog;
   readonly audioUrl?: (ref: ChapterRef) => string;
+  /** Images montrées sur l'écran verrouillé. */
+  readonly artworkOf?: (ref: ChapterRef) => MediaImage[];
   readonly storage?: KeyValueStorage | null;
   readonly mediaSession?: MediaSession | null;
   readonly createMetadata?: (init: MediaMetadataInit) => MediaMetadata | null;
@@ -202,7 +204,7 @@ export function createPlayer(options: PlayerOptions): Player {
   function showMetadata(ref: ChapterRef): void {
     media((s) => {
       const album = catalog.book(ref.book)?.name ?? "";
-      const metadata = createMetadata({ title: catalog.label(ref), artist: ARTIST, album });
+      const metadata = createMetadata({ title: catalog.label(ref), artist: ARTIST, album, artwork: options.artworkOf?.(ref) ?? [] });
       if (metadata !== null) s.metadata = metadata;
     });
   }

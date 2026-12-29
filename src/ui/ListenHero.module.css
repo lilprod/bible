@@ -1,20 +1,37 @@
-.hero {
+.welcome {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--s5);
 }
 
-.welcome {
-  font-size: clamp(3rem, 1.2rem + 9vw, 9rem);
+/* L'image va jusqu'aux bords et se fond dans la page. */
+.scene {
+  width: auto;
+  aspect-ratio: 1;
+  max-height: 46dvh;
+  margin-top: calc(-1 * (var(--s5) + var(--safe-t)));
+  margin-inline: calc(-1 * max(var(--gutter), var(--safe-r)));
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, var(--bg));
+}
+
+.words {
+  position: relative;
+  display: grid;
+  gap: var(--s4);
+  margin-top: -1.5rem;
+}
+
+.words h1 {
+  font-size: clamp(2.5rem, 1.4rem + 5.5vw, 5rem);
   line-height: 1;
   letter-spacing: var(--track-title);
-}
-
-/* Le mini-lecteur montre déjà la lecture : place aux favoris et au plan. */
-@media (max-width: 55.99rem) {
-  .relief > svg {
-    height: 6rem;
-  }
 }
 
 .meta {
@@ -26,18 +43,80 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--s3);
-  margin-top: var(--s2);
 }
 
 .second {
   min-height: 3.75rem;
 }
 
-@media (min-width: 56rem) {
-  .hero {
-    gap: var(--s6);
+.resume {
+  display: grid;
+  grid-template-columns: min(6.5rem, 32%) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s3);
+  border-radius: 0.75rem;
+  background: var(--tint);
+}
+
+.thumb {
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.35);
+}
+
+.now {
+  display: grid;
+  gap: var(--s1);
+}
+
+.now h1 {
+  font-size: clamp(1.25rem, 6.6vw, var(--text-xl));
+  overflow-wrap: anywhere;
+}
+
+.now p {
+  color: rgb(255 255 255 / 0.85);
+  font-size: var(--text-s);
+}
+
+.go {
+  grid-column: 1 / -1;
+  min-height: 3.25rem;
+}
+
+@media (min-width: 40rem) {
+  .resume {
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
+    padding: var(--s4);
   }
-  .meta {
-    font-size: var(--text-l);
+  .go {
+    grid-column: auto;
+    margin-inline-end: var(--s3);
+  }
+}
+
+@media (min-width: 56rem) {
+  .welcome {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    align-items: center;
+    gap: var(--s7);
+  }
+  .scene {
+    order: 1;
+    max-height: none;
+    margin: 0;
+    border-radius: 0.75rem;
+  }
+  .scene::after {
+    display: none;
+  }
+  .words {
+    margin: 0;
+    gap: var(--s5);
+  }
+}
+
+@media (forced-colors: active) {
+  .resume {
+    border: 1px solid;
   }
 }

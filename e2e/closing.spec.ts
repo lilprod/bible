@@ -21,7 +21,7 @@ test("Arrêter l'écoute : son coupé, barre retirée, reprise au même endroit"
   await page.reload();
   await expect(chapter(page, "Ruth 2")).toBeVisible();
   await expect(miniPlayer(page)).toHaveCount(0);
-  await press(tab(page, "Écouter"));
+  await press(tab(page, "Accueil"));
   await press(page.getByRole("button", { name: "Reprendre", exact: true }));
   await playing(page, "", 60);
   await expect(miniPlayer(page)).toContainText("Ruth 2");

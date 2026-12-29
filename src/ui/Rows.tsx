@@ -1,4 +1,6 @@
+import { bookCover, chapterCover } from "../data";
 import type { Book, ChapterRef } from "../types";
+import { CoverArt } from "./CoverArt";
 import { cx } from "./cx";
 import { formatBytes, plural } from "./format";
 import { ChevronRightIcon, PlayIcon } from "./icons";
@@ -14,6 +16,8 @@ export interface BookListItem {
 }
 
 interface BookListProps {
+  /** Sans les titres de section, quand la page en montre une seule. */
+  flat?: boolean;
   items: readonly BookListItem[];
   /** Livre en cours d'écoute, repéré en jaune. */
   current?: number | null | undefined;
@@ -23,22 +27,23 @@ interface BookListProps {
 }
 
 /** Livres regroupés par section, dans l'ordre. À appeler une fois par Testament. */
-export function BookList({ items, current = null, online, onOpen }: BookListProps) {
+export function BookList({ items, current = null, online, onOpen, flat = false }: BookListProps) {
   const groups: { section: string; items: BookListItem[] }[] = [];
   for (const item of items) {
     const last = groups.at(-1);
-    if (last?.section === item.book.section) last.items.push(item);
+    if (last && (flat || last.section === item.book.section)) last.items.push(item);
     else groups.push({ section: item.book.section, items: [item] });
   }
   return (
     <div className={styles.groups}>
       {groups.map((group) => (
-        <section key={group.section} className={styles.group}>
-          <h3>{group.section}</h3>
+        <section key={group.section} className={cx(styles.group, flat && styles.flat)}>
+          {!flat && <h3>{group.section}</h3>}
           <ul>
             {group.items.map(({ book, offline, listened = 0 }) => (
               <li key={book.id}>
                 <button type="button" className={cx(styles.row, !online && offline.readyChapters === 0 && styles.away)} onClick={() => onOpen(book)}>
+                  <CoverArt cover={bookCover(book.id)} size="s" />
                   <span className={styles.main}>
                     <span className={cx(styles.name, book.id === current && styles.here)}>
                       {book.name}
@@ -92,6 +97,7 @@ export function ChapterList({ items, onPlay }: ChapterListProps) {
       {items.map(({ ref, label, bytes, available }) => (
         <li key={`${ref.book}/${ref.chapter}`}>
           <button type="button" className={styles.row} onClick={() => onPlay(ref)}>
+            <CoverArt cover={chapterCover(ref)} size="s" />
             <span className={styles.main}>
               <span className={styles.name}>{label}</span>
               <span className={styles.sub}>

@@ -1,0 +1,51 @@
+.pills {
+  display: flex;
+  gap: var(--s2);
+  /* La ligne défile jusqu'au bord de l'écran. */
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 0.25rem var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pills::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  flex: none;
+  min-height: 2.75rem;
+  padding-inline: var(--s4);
+  border-radius: var(--r-full);
+  background: var(--chip);
+  font-size: var(--text-s);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.pill[aria-pressed="true"] {
+  background: var(--mark);
+  color: var(--on-mark);
+  font-weight: 600;
+}
+
+.pill:active:not([aria-pressed="true"]) {
+  background: var(--surface-press);
+  transition-duration: 0s;
+}
+
+@media (hover: hover) {
+  .pill:hover:not([aria-pressed="true"]) {
+    background: var(--surface-press);
+  }
+}
+
+@media (forced-colors: active) {
+  .pill {
+    border: 1px solid;
+  }
+  .pill[aria-pressed="true"] {
+    border-width: 3px;
+  }
+}

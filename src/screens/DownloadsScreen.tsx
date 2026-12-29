@@ -15,7 +15,6 @@ import { NO_DATABASE, spaceWarning, STORAGE_FULL } from "../app/texts";
 import { catalog } from "../data";
 import type { Book } from "../types";
 import {
-  BibleRelief,
   Button,
   Columns,
   DownloadList,
@@ -96,7 +95,6 @@ function WholeBible({ availableBytes }: { availableBytes: number | null }) {
 }
 
 function Lists() {
-  const chapters = useStatuses();
   const signature = useDownloads(listedBooks);
   const paused = usePaused();
   const online = useOnline();
@@ -105,7 +103,6 @@ function Lists() {
   const keepFocus = useKeepFocus<HTMLDivElement>();
   const { active, kept } = splitListed(signature);
 
-  const isReady = (book: Book) => summarizeBook(book, chapters).status === "ready";
   const readyBooks = kept.filter(({ status }) => status === "ready").length;
   const books = (list: readonly ListedBook[]) => list.map(({ book }) => <Row key={book.id} book={book} onRemove={removal.ask} />);
   const failed = active.filter(({ status }) => status === "failed");
@@ -116,20 +113,15 @@ function Lists() {
   return (
     <div ref={keepFocus}>
       {active.length === 0 && kept.length === 0 ? (
-        <>
-          <BibleRelief books={catalog.books} isReady={() => false} size="m" />
-          <div style={{ marginTop: "var(--s6)" }}>
-            <EmptyState
-              title="Écoutez sans connexion"
-              text="Téléchargez un livre en Wi-Fi. Il restera sur cet appareil, même en mode avion."
-              action={
-                <Button variant="primary" wide onClick={() => navigation.go(LIBRARY)}>
-                  Choisir un livre
-                </Button>
-              }
-            />
-          </div>
-        </>
+        <EmptyState
+          title="Écoutez sans connexion"
+          text="Téléchargez un livre en Wi-Fi. Il restera sur cet appareil, même en mode avion."
+          action={
+            <Button variant="primary" wide onClick={() => navigation.go(LIBRARY)}>
+              Choisir un livre
+            </Button>
+          }
+        />
       ) : (
         <>
           {paused === "storage-full" && (
@@ -142,10 +134,7 @@ function Lists() {
               />
             </div>
           )}
-          <BibleRelief books={catalog.books} isReady={isReady} size="m" />
-          <p style={{ color: "var(--ink-2)", margin: "var(--s3) 0 var(--s6)" }}>
-            {plural(readyBooks, "livre")} sur 66, en traits pleins.
-          </p>
+          <p className={styles.note}>{plural(readyBooks, "livre")} sur 66 à écouter sans connexion.</p>
           {storage && <StorageGauge audioBytes={storage.audioBytes} availableBytes={storage.availableBytes} />}
           <Columns>
             {failed.length > 0 && (

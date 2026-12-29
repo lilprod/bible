@@ -1,5 +1,5 @@
 import { catalog } from "../data";
-import type { Book, ChapterDownload, ChapterKey, ChapterRef, PlayerSnapshot } from "../types";
+import type { Book, BookId, ChapterDownload, ChapterKey, ChapterRef, PlayerSnapshot } from "../types";
 import { summarizeBook, type BookOffline } from "../ui/offline";
 
 type Downloads = ReadonlyMap<ChapterKey, ChapterDownload>;
@@ -156,4 +156,15 @@ export type PlayCommand = "open" | "play" | "pause";
 export function commandFor(snapshot: Pick<PlayerSnapshot, "current" | "status">, ref: ChapterRef): PlayCommand {
   if (snapshot.current.book !== ref.book || snapshot.current.chapter !== ref.chapter) return "open";
   return snapshot.status === "playing" || snapshot.status === "loading" ? "pause" : "play";
+}
+
+/** De quoi remplir l'accueil avant que la personne ait ses habitudes. */
+const CLASSICS: readonly BookId[] = [19, 43, 1, 20, 40, 45];
+
+/** Accès rapides : les derniers livres écoutés, un favori ou plus, puis les classiques. Toujours six. */
+export function homeBooks(heard: Readonly<Partial<Record<ChapterKey, number>>>, favorites: readonly BookId[]): readonly BookId[] {
+  const recent = Object.entries(heard)
+    .sort(([, a], [, b]) => (b ?? 0) - (a ?? 0))
+    .flatMap(([key]) => catalog.parseKey(key)?.book ?? []);
+  return [...new Set([...[...new Set(recent)].slice(0, 4), ...favorites, ...CLASSICS])].slice(0, 6);
 }

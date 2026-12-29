@@ -49,13 +49,16 @@
   transition: width var(--slow) var(--ease);
 }
 
+.art {
+  grid-area: art;
+}
+
 .row {
   display: grid;
-  grid-template: "name action" auto "state action" auto "bar bar" auto / 1fr auto;
+  grid-template: "art name action" auto "art state action" auto "bar bar bar" auto / auto 1fr auto;
   align-items: center;
   column-gap: var(--s3);
   padding-block: var(--s2);
-  border-top: 1px solid var(--line);
 }
 
 .name {

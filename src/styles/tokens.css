@@ -13,8 +13,10 @@
   --line: #e2e2e2;
   /* Contours de commandes et pistes : 3:1 au moins sur --bg et --surface. */
   --line-strong: #7f7f7f;
-  /* Traits du relief qui ne sont pas sur l'appareil. */
-  --quiet: #8a8a8a;
+  /* Filtres et accès rapides, lisibles sur le halo. */
+  --chip: rgb(0 0 0 / 0.08);
+  /* Part de la couleur de l'image dans le halo. */
+  --halo: 24%;
   --veil: rgb(0 0 0 / 0.45);
   /* Feuilles et fenêtres posées sur la page. */
   --raised: #ffffff;
@@ -65,40 +67,45 @@
   --safe-l: env(safe-area-inset-left, 0px);
 }
 
-/* Le thème sombre est écrit deux fois : selon le système, puis forcé par data-theme.
+/* Le thème sombre est écrit deux fois : selon le système (Automatique), puis par data-theme, posé sur
+   la page ou sur un élément toujours sombre, comme le lecteur.
    light-dark() l'éviterait, mais exclurait les iPhone d'avant iOS 17.5. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme]) {
     color-scheme: dark;
-    --bg: #000000;
-    --surface: #171717;
-    --surface-press: #2a2a2a;
+    color: var(--ink);
+    --bg: #121212;
+    --surface: #1f1f1f;
+    --surface-press: #333333;
     --ink: #ffffff;
-    --ink-2: #ababab;
+    --ink-2: #b8b8b8;
     --on-ink: #000000;
-    --ink-press: #d0d0d0;
-    --line: #2c2c2c;
-    --line-strong: #7a7a7a;
-    --quiet: #6e6e6e;
+    --ink-press: #d6d6d6;
+    --line: #2f2f2f;
+    --line-strong: #858585;
+    --chip: rgb(255 255 255 / 0.13);
+    --halo: 85%;
     --veil: rgb(0 0 0 / 0.7);
-    --raised: #171717;
+    --raised: #242424;
   }
 }
 
-:root[data-theme="dark"] {
+[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #000000;
-  --surface: #171717;
-  --surface-press: #2a2a2a;
+  color: var(--ink);
+  --bg: #121212;
+  --surface: #1f1f1f;
+  --surface-press: #333333;
   --ink: #ffffff;
-  --ink-2: #ababab;
+  --ink-2: #b8b8b8;
   --on-ink: #000000;
-  --ink-press: #d0d0d0;
-  --line: #2c2c2c;
-  --line-strong: #7a7a7a;
-  --quiet: #6e6e6e;
+  --ink-press: #d6d6d6;
+  --line: #2f2f2f;
+  --line-strong: #858585;
+  --chip: rgb(255 255 255 / 0.13);
+  --halo: 85%;
   --veil: rgb(0 0 0 / 0.7);
-  --raised: #171717;
+  --raised: #242424;
 }
 
 @media (prefers-reduced-motion: reduce) {

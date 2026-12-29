@@ -43,8 +43,10 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   padding: var(--s1) var(--s1) var(--s1) var(--s4);
-  border: 1px solid var(--ink);
-  border-radius: var(--r-m);
+  border: 1px solid var(--line-strong);
+  border-radius: 0.625rem;
+  background: var(--raised);
+  box-shadow: 0 0.25rem 1.5rem rgb(0 0 0 / 0.35);
   font-size: var(--text-s);
   line-height: 1.35;
 }

@@ -65,8 +65,19 @@
   overflow-wrap: anywhere;
 }
 
-.shelf {
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+}
+
+.listed {
   margin-top: var(--s5);
+}
+
+.back {
+  margin: -0.75rem 0 var(--s2) calc(-1 * var(--s3));
+  text-decoration: none;
 }
 
 .jump {

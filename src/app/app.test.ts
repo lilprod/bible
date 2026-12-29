@@ -8,6 +8,7 @@ import {
   coarseDownloads,
   commandFor,
   countReady,
+  homeBooks,
   listedBooks,
   missingFromBible,
   nextSleepTick,
@@ -25,13 +26,13 @@ const plain = (text: string) => text.replace(/\u00a0/g, " ");
 
 describe("adresses", () => {
   it("lit les noms français et les livres", () => {
-    for (const hash of ["#ecouter", "#bibliotheque", "#telechargements", "#livre/43"]) {
+    for (const hash of ["#ecouter", "#recherche", "#groupe/1", "#groupe/8", "#bibliotheque", "#telechargements", "#livre/43"]) {
       expect(routeHash(parseRoute(hash))).toBe(hash);
     }
   });
 
   it("mène à Écouter pour toute adresse inconnue", () => {
-    for (const hash of ["", "#", "#contenu", "#livre/0", "#livre/67", "#livre/08", "#livre/8/1", "#43/3"]) {
+    for (const hash of ["", "#", "#contenu", "#groupe/0", "#groupe/9", "#livre/0", "#livre/67", "#livre/08", "#livre/8/1", "#43/3"]) {
       expect(parseRoute(hash)).toEqual({ screen: "listen" });
     }
   });
@@ -182,5 +183,12 @@ describe("messages", () => {
     expect(spaceWarning(100, null)).toBeNull();
     expect(spaceWarning(100, 100)).toBeNull();
     expect(plain(spaceWarning(1_520_000_000, 200_000_000) ?? "")).toContain("il faut 1,52 Go et il reste 200 Mo");
+  });
+});
+
+describe("accès rapides de l'accueil", () => {
+  it("montre six livres : les plus récents, les favoris, puis des classiques", () => {
+    expect(homeBooks({}, [])).toEqual([19, 43, 1, 20, 40, 45]);
+    expect(homeBooks({ "8/1": 10, "8/2": 40, "43/1": 30, "2/1": 20 }, [66, 8])).toEqual([8, 43, 2, 66, 19, 1]);
   });
 });

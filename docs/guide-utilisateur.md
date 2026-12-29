@@ -42,13 +42,16 @@ Si vous ne voulez pas installer l’application, touchez « Non merci ». Le cho
 
 ## Écouter
 
-L’application a trois onglets, en bas de l’écran :
+L’application a quatre onglets, en bas de l’écran :
 
-- **Écouter** : le chapitre en cours, le plan d’écoute, les favoris, les marque-pages et l’apparence.
-- **Bibliothèque** : les 66 livres, sous forme de traits. Chaque trait est un livre. Touchez un livre pour voir ses chapitres. Pour aller plus vite, écrivez son nom dans « Chercher un livre » : « jean 3 » propose directement ce chapitre.
+- **Accueil** : le chapitre en cours, vos livres récents, le plan d’écoute, le chapitre du jour et des récits à écouter. En haut, des filtres montrent l’Ancien Testament, le Nouveau Testament ou les livres sur l’appareil. Plus bas : favoris, marque-pages et apparence.
+- **Recherche** : écrivez un livre, un chapitre ou un récit. « jean 3 » propose ce chapitre, « noé » propose le déluge. Sans rien écrire, touchez une carte pour voir un groupe de livres.
+- **Bibliothèque** : les 66 livres en liste, avec les mêmes filtres et vos livres favoris. Touchez un livre pour voir ses chapitres.
 - **Téléchargements** : les livres enregistrés sur cet appareil.
 
 À la première ouverture, touchez « Écouter Genèse 1 » pour commencer.
+
+Une image avec un rond blanc lance un chapitre. Une image sans rond ouvre un livre.
 
 Pendant la lecture :
 
@@ -62,11 +65,11 @@ Pour arrêter complètement :
 - dans le grand lecteur, touchez **Arrêter l’écoute** ;
 - ou, quand la lecture est en pause, touchez la croix **Fermer la lecture** dans la barre du bas.
 
-Le son s’arrête et la barre disparaît. Votre position est gardée : **Reprendre**, sur l’écran Écouter, repart du même endroit.
+Le son s’arrête et la barre disparaît. Votre position est gardée : **Reprendre**, sur l’écran Accueil, repart du même endroit.
 
 Pour quitter l’application elle-même, fermez-la comme les autres applications de votre téléphone.
 
-Pour ouvrir le lecteur en grand, touchez la barre du lecteur réduit, en bas de l’écran. L’application garde votre position. Quand vous revenez, vous reprenez là où vous étiez.
+Pour ouvrir le lecteur en grand, touchez la barre du lecteur réduit, en bas de l’écran. En bas du grand lecteur, « À propos de ce livre » présente le livre et l’œuvre affichée. L’application garde votre position. Quand vous revenez, vous reprenez là où vous étiez.
 
 ## Télécharger un livre et l’écouter sans connexion
 
@@ -92,18 +95,18 @@ Dans un livre très long, comme les Psaumes, des boutons au-dessus de la grille 
 
 ## Favoris
 
-- **Chapitre favori** : ouvrez le lecteur, puis touchez **Favori**. Une fois l’écoute commencée, les chapitres favoris apparaissent dans la section « Favoris », sur l’écran **Écouter**.
+- **Chapitre favori** : ouvrez le lecteur, puis touchez l’étoile, à droite du titre. Une fois l’écoute commencée, les chapitres favoris apparaissent dans la section « Favoris », sur l’écran **Accueil**.
 - **Livre favori** : ouvrez le livre, puis touchez **Favori**, en haut de la page. Les livres favoris apparaissent dans la section « Livres favoris », sur l’écran **Bibliothèque**.
 
 ## Marque-pages et notes
 
 Un marque-page garde un instant précis, par exemple là où vous vous êtes arrêté pour une pause.
 
-1. Pendant l’écoute, ouvrez le lecteur, puis touchez **Marquer**.
+1. Pendant l’écoute, ouvrez le lecteur, puis touchez le marque-page, en haut à droite.
 2. Le marque-page est ajouté. Vous pouvez écrire une note dans le champ « Note, si vous voulez ».
 3. Touchez **Terminé**. La note est gardée même si vous fermez la fenêtre autrement.
 
-Les marque-pages sont listés dans la section « Marque-pages », sur l’écran **Écouter**. Touchez un marque-page pour écouter à partir de cet instant. Touchez **Modifier** pour changer la note ou pour **Supprimer** le marque-page.
+Les marque-pages sont listés dans la section « Marque-pages », sur l’écran **Accueil**. Touchez un marque-page pour écouter à partir de cet instant. Touchez **Modifier** pour changer la note ou pour **Supprimer** le marque-page.
 
 ## Plan d’écoute
 
@@ -116,7 +119,7 @@ Les plans proposés sont :
 - Les Évangiles en 30 jours
 - Les Psaumes en 30 jours
 
-Pour choisir un plan, touchez **Choisir** dans la section « Plan d’écoute », sur l’écran **Écouter**. Si un plan est déjà choisi, le bouton s’appelle **Changer**.
+Pour choisir un plan, touchez **Choisir** dans la section « Plan d’écoute », sur l’écran **Accueil**. Si un plan est déjà choisi, le bouton s’appelle **Changer**.
 
 Chaque jour, la section affiche la portion du jour et le bouton **Écouter la portion du jour**. Le bouton change selon votre avancée : **Reprendre la portion**, **Continuer avec le jour** suivi du numéro, ou **Pause**.
 
@@ -161,10 +164,10 @@ Le bouton **Enchaîner** affiche Oui ou Non. Avec Oui, la lecture passe au chapi
 
 ## Apparence
 
-Sur l’écran **Écouter**, dans la section « Apparence », touchez **Modifier**.
+Sur l’écran **Accueil**, dans la section « Apparence », touchez **Modifier**.
 
-- **Couleur du repère** : Jaune, Orange, Rose, Violet, Bleu ou Vert. Elle colore la bande qui marque le chapitre en cours sur les traits des livres.
-- **Thème** : Automatique, Clair ou Sombre. Automatique suit le réglage de votre appareil.
+- **Couleur du repère** : Jaune, Orange, Rose, Violet, Bleu ou Vert. Elle colore le filtre choisi, le livre et le chapitre en cours.
+- **Thème** : Sombre, Clair ou Automatique. Sombre est le réglage de départ. Automatique suit le réglage de votre appareil.
 
 Le changement est visible tout de suite. Touchez **Fermer** pour finir.
 

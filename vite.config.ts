@@ -13,7 +13,15 @@ export default defineConfig({
       manifest,
       workbox: {
         // Interface seulement : les MP3 sont gérés par src/offline.
-        globPatterns: ["**/*.{html,js,css,woff2,svg,png,webmanifest}"],
+        // Petites et moyennes images comprises ; les grandes se gardent à mesure qu'on les voit.
+        globPatterns: ["**/*.{html,js,css,woff2,svg,png,webmanifest}", "images/*-[sm].webp"],
+        runtimeCaching: [
+          {
+            urlPattern: /\/images\/[\d-]+-l\.webp$/,
+            handler: "CacheFirst",
+            options: { cacheName: "grandes-images", expiration: { maxEntries: 40 }, cacheableResponse: { statuses: [200] } },
+          },
+        ],
         navigateFallback: "index.html",
       },
     }),

@@ -1,6 +1,7 @@
 /**
  * Instances uniques de l'application, créées hors de React : StrictMode ne les double pas.
  */
+import { chapterCover, coverUrl } from "../data";
 import { createOffline } from "../offline";
 import { createFavorites, createPlayer, hasListened } from "../player";
 import type { ChapterRef } from "../types";
@@ -16,7 +17,17 @@ import { COMMAND_FAILED } from "./texts";
 
 export const offline = createOffline();
 export const downloads = offline.downloads;
-export const player = createPlayer({ store: offline.audio });
+export const player = createPlayer({
+  store: offline.audio,
+  artworkOf(ref) {
+    const { key } = chapterCover(ref);
+    return ([["m", "480x480"], ["l", "960x960"]] as const).map(([size, sizes]) => ({
+      src: new URL(coverUrl(key, size), location.origin).href,
+      sizes,
+      type: "image/webp",
+    }));
+  },
+});
 export const favorites = createFavorites({ onUnsaved: warnUnsaved });
 
 const track = createListenTracker((ref) => markHeard([ref]));

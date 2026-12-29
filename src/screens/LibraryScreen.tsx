@@ -1,132 +1,65 @@
 import { useState, useSyncExternalStore } from "react";
-import { useOnline, usePlayer, useStatuses } from "../app/hooks";
+import { useStatuses } from "../app/hooks";
 import { favoriteBooks } from "../app/kept";
-import { listenedIn } from "../app/progress";
-import { searchBooks } from "../app/search";
-import { hasStarted, navigation, playChapter } from "../app/services";
 import { catalog } from "../data";
-import type { Book, BookId } from "../types";
-import { BookList, Button, ChapterList, downloadOf, PageTitle, plural, SearchField, Section, Shelf, summarizeBook, type BookListItem } from "../ui";
-import { BibleProgress, useProgress } from "./Progression";
+import { EmptyState, PageTitle, Pills, Section, summarizeBook } from "../ui";
+import { kept, type LibraryFilter } from "./filters";
+import { BibleProgress } from "./Progression";
 import styles from "./screens.module.css";
+import { Books } from "./SearchScreen";
 
-/** Livre pointé sur l'étagère, retrouvé quand on revient. */
-let shelfSelection: BookId | null = null;
-/** Recherche gardée quand on revient d'un livre ; l'onglet, lui, rouvre la Bibliothèque entière. */
-let lastQuery = "";
-export const forgetSearch = () => {
-  lastQuery = "";
-};
-
-const openBook = (id: BookId) => navigation.go({ screen: "book", book: id });
-const open = (book: Book) => openBook(book.id);
-
-interface ResultsProps {
-  query: string;
-  items: readonly BookListItem[];
-  current: BookId | null;
-  online: boolean;
-}
-
-function Results({ query, items, current, online }: ResultsProps) {
-  const downloads = useStatuses();
-  const result = searchBooks(catalog.books, query);
-  if (result === null) return null;
-  const { books, chapters } = result;
-  return (
-    <>
-      <p className={styles.found} role="status">
-        {books.length === 0 ? `Aucun livre ne correspond à « ${query.trim()} ».` : `${plural(books.length, "livre")} pour « ${query.trim()} »`}
-      </p>
-      {chapters.length > 0 && (
-        <Section title="Écouter">
-          <ChapterList
-            items={chapters.map((ref) => ({
-              ref,
-              label: catalog.label(ref),
-              bytes: catalog.sizeOf(ref),
-              available: downloadOf(downloads, ref)?.status === "ready",
-            }))}
-            onPlay={playChapter}
-          />
-        </Section>
-      )}
-      {books.length > 0 && (
-        <Section title="Livres">
-          <BookList items={items.filter((item) => books.includes(item.book))} current={current} online={online} onOpen={open} />
-        </Section>
-      )}
-    </>
-  );
-}
+const FILTERS = [
+  { value: "tous", label: "Tous" },
+  { value: "ancien", label: "Ancien Testament" },
+  { value: "nouveau", label: "Nouveau Testament" },
+  { value: "favoris", label: "Favoris" },
+  { value: "appareil", label: "Sur l’appareil" },
+] as const satisfies readonly { value: LibraryFilter; label: string }[];
 
 export function LibraryScreen() {
   const downloads = useStatuses();
-  const online = useOnline();
-  const current = usePlayer((s) => (hasStarted() ? s.current.book : null));
-  const [selected, setSelected] = useState(() => shelfSelection ?? current ?? 1);
-  const [query, setQuery] = useState(lastQuery);
-  const heard = useProgress();
-  const items = catalog.books.map((book) => ({ book, offline: summarizeBook(book, downloads), listened: listenedIn(book.id, heard) }));
-  const favorites = useSyncExternalStore(favoriteBooks.subscribe, favoriteBooks.get);
-  const kept = items.filter((item) => favorites.includes(item.book.id));
+  const [filter, setFilter] = useState(kept.library);
+  const ids = useSyncExternalStore(favoriteBooks.subscribe, favoriteBooks.get);
+  const favorites = catalog.books.filter((book) => ids.includes(book.id));
+  const ready = catalog.books.filter((book) => summarizeBook(book, downloads).readyChapters > 0);
+  const old = catalog.books.filter((book) => book.testament === "ancien");
+  const recent = catalog.books.filter((book) => book.testament === "nouveau");
   return (
     <>
       <PageTitle>Bibliothèque</PageTitle>
-      <SearchField
-        label="Chercher un livre"
-        value={query}
+      <Pills
+        label="Filtrer les livres"
+        options={FILTERS}
+        value={filter}
         onChange={(value) => {
-          lastQuery = value;
-          setQuery(value);
+          kept.library = value;
+          setFilter(value);
         }}
       />
-      {query.trim() !== "" ? (
-        <Results query={query} items={items} current={current} online={online} />
-      ) : (
-        <>
-          <div className={styles.shelf}>
-            <Shelf
-              books={catalog.books}
-              selected={selected}
-              onSelect={(id) => {
-                shelfSelection = id;
-                setSelected(id);
-              }}
-              onOpen={openBook}
-              isReady={(book) => items[book.id - 1]?.offline.status === "ready"}
-            />
-          </div>
-          <BibleProgress />
-          {kept.length > 0 && (
-            <Section title="Livres favoris">
-              <BookList items={kept} current={current} online={online} onOpen={open} />
+      <div className={styles.listed}>
+        {filter === "tous" && (
+          <>
+            <BibleProgress />
+            {favorites.length > 0 && (
+              <Section title="Livres favoris">
+                <Books books={favorites} flat />
+              </Section>
+            )}
+            <Section title="Ancien Testament">
+              <Books books={old} />
             </Section>
-          )}
-          <Section
-            title="Ancien Testament"
-            aside={
-              <Button
-                variant="quiet"
-                onClick={() => {
-                  const target = document.getElementById("nouveau");
-                  target?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-                  target?.focus({ preventScroll: true });
-                }}
-              >
-                Aller au Nouveau
-              </Button>
-            }
-          >
-            <BookList items={items.filter((i) => i.book.testament === "ancien")} current={current} online={online} onOpen={open} />
-          </Section>
-          <div id="nouveau" tabIndex={-1}>
             <Section title="Nouveau Testament">
-              <BookList items={items.filter((i) => i.book.testament === "nouveau")} current={current} online={online} onOpen={open} />
+              <Books books={recent} />
             </Section>
-          </div>
-        </>
-      )}
+          </>
+        )}
+        {filter === "ancien" && <Books books={old} />}
+        {filter === "nouveau" && <Books books={recent} />}
+        {filter === "favoris" &&
+          (favorites.length > 0 ? <Books books={favorites} flat /> : <EmptyState title="Aucun livre favori" text="Ouvrez un livre et touchez l’étoile pour le retrouver ici." />)}
+        {filter === "appareil" &&
+          (ready.length > 0 ? <Books books={ready} flat /> : <EmptyState title="Aucun livre sur cet appareil" text="Ouvrez un livre et touchez Télécharger pour l’écouter sans connexion." />)}
+      </div>
     </>
   );
 }

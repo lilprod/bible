@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { catalog } from "../data";
-import { searchBooks } from "./search";
+import { catalog, STORIES } from "../data";
+import { searchBooks, searchStories } from "./search";
 
 const books = (query: string) => searchBooks(catalog.books, query)?.books.map((book) => book.name);
 const chapters = (query: string) => searchBooks(catalog.books, query)?.chapters.map((ref) => catalog.label(ref));
@@ -35,5 +35,17 @@ describe("recherche d'un livre", () => {
   });
   it("ne renvoie rien pour un mot inconnu", () => {
     expect(books("xyz")).toEqual([]);
+  });
+});
+
+describe("recherche d'un récit", () => {
+  const stories = (query: string) => searchStories(STORIES, query).map((story) => story.title);
+  it("trouve un personnage ou un mot du titre, sans accent", () => {
+    expect(stories("noe")).toEqual(["Noé et le déluge"]);
+    expect(stories("samaritain")).toEqual(["La Samaritaine au puits", "Le bon Samaritain"]);
+  });
+  it("attend deux lettres et ne cherche pas au milieu des mots", () => {
+    expect(stories("n")).toEqual([]);
+    expect(stories("maritain")).toEqual([]);
   });
 });

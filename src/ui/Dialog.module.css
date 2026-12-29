@@ -77,6 +77,22 @@
   margin: 0;
 }
 
+.full {
+  background: linear-gradient(var(--tint, var(--bg)), color-mix(in srgb, var(--tint, var(--bg)) 25%, var(--bg)) 75%) var(--bg);
+  overscroll-behavior: contain;
+  /* Texte secondaire et appui, lisibles sur la couleur de l'image. */
+  --ink-2: rgb(255 255 255 / 0.85);
+  --surface-press: rgb(255 255 255 / 0.18);
+  --line-strong: rgb(255 255 255 / 0.4);
+}
+
+/* Une feuille posée sur le lecteur garde les couleurs ordinaires. */
+.full .sheet {
+  --ink-2: #b8b8b8;
+  --surface-press: #333333;
+  --line-strong: #858585;
+}
+
 .full .body {
   min-height: 100%;
 }

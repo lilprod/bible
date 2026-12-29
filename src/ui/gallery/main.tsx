@@ -5,7 +5,6 @@ import { catalog } from "../../data";
 import type { Book, ChapterDownload, ChapterKey, ChapterRef, PauseReason, PlayerSnapshot } from "../../types";
 import {
   AppShell,
-  BibleRelief,
   BookHeader,
   BookList,
   Button,
@@ -29,7 +28,6 @@ import {
   plural,
   ResumeHero,
   Section,
-  Shelf,
   StorageGauge,
   summarizeBook,
   WelcomeHero,
@@ -65,7 +63,7 @@ function go(nextScreen: string, nextState?: string) {
   location.search = next.toString();
 }
 
-const TAB_SCREEN: Readonly<Record<Tab, string>> = { listen: "ecouter", library: "bibliotheque", downloads: "telechargements" };
+const TAB_SCREEN: Readonly<Record<Tab, string>> = { listen: "ecouter", search: "bibliotheque", library: "bibliotheque", downloads: "telechargements" };
 const online = !state.includes("hors-ligne");
 
 /** Lecteur factice : les commandes répondent, sans son. */
@@ -114,7 +112,6 @@ function Listen({ player }: { player: Fake }) {
   if (state === "premiere-visite") {
     return (
       <WelcomeHero
-        books={catalog.books}
         totalChapters={catalog.totalChapters}
         canStart
         onStart={() => go("lecteur", "lecture")}
@@ -150,20 +147,12 @@ function Listen({ player }: { player: Fake }) {
 }
 
 function Library({ player }: { player: Fake }) {
-  const [selected, setSelected] = useState(JEAN);
   const items = catalog.books.map((book) => ({ book, offline: summarizeBook(book, SOME_READY) }));
   const openBook = () => go("bibliotheque", online ? "livre" : "livre-hors-ligne");
   const current = player.snapshot.current.book;
   return (
     <>
       <PageTitle>Bibliothèque</PageTitle>
-      <Shelf
-        books={catalog.books}
-        selected={selected}
-        onSelect={setSelected}
-        onOpen={openBook}
-        isReady={(book) => summarizeBook(book, SOME_READY).status === "ready"}
-      />
       <Section
         title="Ancien Testament"
         aside={
@@ -202,8 +191,6 @@ function BookPage({ player }: { player: Fake }) {
         resume={chapter !== null}
         playing={chapter !== null && player.snapshot.status === "playing"}
         onPause={player.actions.onPause}
-        current={chapter}
-        isReady={(n) => status(n)?.status === "ready"}
         canListen={online || status(chapter ?? 1)?.status === "ready"}
         onBack={() => go("bibliotheque")}
         onListen={player.actions.onPlay}
@@ -250,7 +237,6 @@ function Downloads() {
     return (
       <>
         <PageTitle>Téléchargements</PageTitle>
-        <BibleRelief books={catalog.books} isReady={() => false} size="m" />
         <div style={{ marginTop: "var(--s6)" }}>
           <EmptyState
             title="Écoutez sans connexion"
@@ -295,9 +281,8 @@ function Downloads() {
           />
         </div>
       )}
-      <BibleRelief books={catalog.books} isReady={(book) => all[book.id - 1]?.offline.status === "ready"} size="m" />
-      <p style={{ color: "var(--ink-2)", margin: "var(--s3) 0 var(--s6)" }}>
-        {plural(all.filter(({ offline }) => offline.status === "ready").length, "livre")} sur 66, en traits pleins.
+      <p style={{ color: "var(--ink-2)", marginBottom: "var(--s4)" }}>
+        {plural(all.filter(({ offline }) => offline.status === "ready").length, "livre")} sur 66 à écouter sans connexion.
       </p>
       <StorageGauge audioBytes={used} availableBytes={state === "plein" ? 2_400_000 : 1_840_000_000} />
       <Columns>
@@ -365,6 +350,7 @@ function App() {
       </AppShell>
       <FullPlayer
         onStop={() => setFull(false)}
+        onOpenBook={() => go("bibliotheque", "livre")}
         open={full}
         onClose={() => setFull(false)}
         book={book}

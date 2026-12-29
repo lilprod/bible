@@ -1,11 +1,12 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import styles from "./AppShell.module.css";
-import { DownloadIcon, LibraryIcon, ListenIcon } from "./icons";
+import { DownloadIcon, HomeIcon, LibraryIcon, SearchIcon } from "./icons";
 
-export type Tab = "listen" | "library" | "downloads";
+export type Tab = "listen" | "search" | "library" | "downloads";
 
 const TABS = [
-  { id: "listen", label: "Écouter", Icon: ListenIcon },
+  { id: "listen", label: "Accueil", Icon: HomeIcon },
+  { id: "search", label: "Recherche", Icon: SearchIcon },
   { id: "library", label: "Bibliothèque", Icon: LibraryIcon },
   { id: "downloads", label: "Téléchargements", Icon: DownloadIcon },
 ] as const;
@@ -103,4 +104,9 @@ export function Columns({ children }: { children: ReactNode }) {
 /** Titre d'onglet. */
 export function PageTitle({ children }: { children: string }) {
   return <h1 className={styles.pageTitle}>{children}</h1>;
+}
+
+/** Halo en haut de page, dans la couleur de l'image montrée. */
+export function Backdrop({ color }: { color: string }) {
+  return <div className={styles.backdrop} style={{ "--tint": color } as CSSProperties} />;
 }

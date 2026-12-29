@@ -111,6 +111,7 @@ export function FullPlayerPanel({ open }: { open: boolean }) {
         stopListening();
         navigation.closePlayer();
       }}
+      onOpenBook={() => navigation.go({ screen: "book", book: book.id })}
       onBookmark={() => {
         const now = player.getSnapshot();
         setAdded(addBookmark(now.current, now.positionSeconds));

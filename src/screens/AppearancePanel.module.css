@@ -18,7 +18,30 @@
 }
 
 .preview {
-  margin-top: var(--s5);
+  display: flex;
+  gap: var(--s2);
+  margin-top: var(--s4);
+}
+
+.sample,
+.sampleOn {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding-inline: var(--s3);
+  border-radius: var(--r-s);
+  background: var(--chip);
+  font-weight: 600;
+}
+
+.sampleOn {
+  background: var(--mark);
+  color: var(--on-mark);
+}
+
+.sampleOn:first-child {
+  border-radius: var(--r-full);
 }
 
 .group {

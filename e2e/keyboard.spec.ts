@@ -25,9 +25,8 @@ test("parcours clé au clavier seul", async ({ page }) => {
 
   await tabTo(page, page.getByRole("button", { name: "Choisir un livre" }));
   await page.keyboard.press("Enter");
-  await tabTo(page, page.getByRole("slider", { name: "Parcourir les livres" }));
-  for (let i = 0; i < 7; i++) await page.keyboard.press("ArrowRight");
-  await tabTo(page, page.getByRole("button", { name: "Ouvrir Ruth" }), "Shift+Tab");
+  await expect(page.getByRole("heading", { name: "Bibliothèque" })).toBeVisible();
+  await tabTo(page, page.getByRole("button", { name: /^Ruth/ }));
   await page.keyboard.press("Enter");
 
   await tabTo(page, page.getByRole("button", { name: /^Télécharger,/ }));

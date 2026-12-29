@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
+import { bookCover } from "../data";
 import type { Book, PauseReason } from "../types";
 import { Button } from "./Button";
+import { CoverArt } from "./CoverArt";
 import styles from "./Downloads.module.css";
 import { FAILURE_TEXT, formatBytes, PAUSE_TEXT, plural } from "./format";
 import { DownloadIcon } from "./icons";
@@ -131,6 +133,7 @@ export function DownloadRow({ book, offline, paused, onOpen, onCancel, onRetry, 
               : formatBytes(totalBytes);
   return (
     <li className={styles.row}>
+      <CoverArt cover={bookCover(book.id)} size="s" className={styles.art} />
       <button type="button" className={styles.name} onClick={onOpen}>
         {book.name}
       </button>

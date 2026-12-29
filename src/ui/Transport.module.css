@@ -52,8 +52,8 @@
 }
 
 .play.l {
-  width: 5.25rem;
-  height: 5.25rem;
+  width: 4.5rem;
+  height: 4.5rem;
   background: var(--ink);
   color: var(--on-ink);
 }
@@ -89,7 +89,7 @@
     min-width: var(--target);
   }
   .play.l {
-    width: 4.5rem;
-    height: 4.5rem;
+    width: 4rem;
+    height: 4rem;
   }
 }

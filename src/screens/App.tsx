@@ -1,21 +1,23 @@
 import { memo, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { useDownloads, useOnline, useReadyCount } from "../app/hooks";
-import { DOWNLOADS, LIBRARY, LISTEN, routeTitle, type Route } from "../app/routes";
+import { DOWNLOADS, LIBRARY, LISTEN, routeTitle, SEARCH, type Route } from "../app/routes";
 import { hasActiveDownload } from "../app/selectors";
 import { navigation, notice } from "../app/services";
 import { AppShell, OfflineBanner, type Tab } from "../ui";
 import { Announcer } from "./Announcer";
 import { BookScreen } from "./BookScreen";
 import { DownloadsScreen } from "./DownloadsScreen";
-import { forgetSearch, LibraryScreen } from "./LibraryScreen";
+import { forgetFilters } from "./filters";
+import { LibraryScreen } from "./LibraryScreen";
 import { ListenScreen } from "./ListenScreen";
 import { FullPlayerPanel, PlayerDock, useBarShown, useShownError } from "./PlayerViews";
+import { SearchScreen, SectionScreen } from "./SearchScreen";
 import styles from "./screens.module.css";
 import { UpdateNotice } from "./UpdateNotice";
 
-const TAB_ROUTE: Readonly<Record<Tab, Route>> = { listen: LISTEN, library: LIBRARY, downloads: DOWNLOADS };
+const TAB_ROUTE: Readonly<Record<Tab, Route>> = { listen: LISTEN, search: SEARCH, library: LIBRARY, downloads: DOWNLOADS };
 const goToTab = (tab: Tab) => {
-  forgetSearch();
+  forgetFilters();
   navigation.go(TAB_ROUTE[tab]);
 };
 
@@ -29,6 +31,10 @@ const Screen = memo(function Screen({ route }: { route: Route }) {
   switch (route.screen) {
     case "listen":
       return <ListenScreen />;
+    case "search":
+      return <SearchScreen />;
+    case "section":
+      return <SectionScreen id={route.section} />;
     case "library":
       return <LibraryScreen />;
     case "downloads":
@@ -76,7 +82,7 @@ export function App() {
   return (
     <>
       <AppShell
-        current={route.screen === "book" ? "library" : route.screen}
+        current={route.screen === "book" ? "library" : route.screen === "section" ? "search" : route.screen}
         downloading={downloading}
         onNavigate={goToTab}
         banner={online ? undefined : <Banner />}

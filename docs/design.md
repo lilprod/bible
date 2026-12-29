@@ -2,29 +2,39 @@
 
 ## Principes
 
-1. **Le texte et les données suffisent.** Noir, blanc, une police (Geist), beaucoup d'espace. Pas de carte, de dégradé ni d'image.
-2. **Une action principale par écran**, en bouton plein. Le reste est en contour ou en texte souligné. Les commandes du lecteur sont à part.
-3. **Dire ce qui va se passer** : « Télécharger, 19,8 Mo », « Supprimer Jean de cet appareil ? ».
-4. **Un état = une forme et un mot**, jamais une couleur seule.
+1. **L'image d'abord.** Chaque livre et chaque grand récit a son tableau. Il donne sa couleur à la page, à la barre de lecture et au lecteur.
+2. **Une seule direction : clair-obscur chaud.** Scènes bibliques peintes, vitraux et manuscrits ; fonds profonds, or, rouge, bleu nuit. Une image sans sujet biblique, ou trop pâle, n'entre pas. Détails dans `docs/images.md`.
+3. **Une action principale par écran**, en bouton plein. Le reste est en contour ou en texte souligné.
+4. **Dire ce qui va se passer** : « Télécharger, 19,8 Mo », « Supprimer Jean de cet appareil ? ».
+5. **Un état = une forme et un mot**, jamais une couleur seule.
+6. **Donner envie de revenir par l'utile** : reprise, plan, progression, chapitre du jour. Pas de série à ne pas casser, de relance ni de compte à rebours.
 
-## Élément mémorable : le relief
+## Écrans
 
-Un trait par chapitre (hauteur : durée du chapitre), ou par livre pour la Bible entière (hauteur : nombre
-de chapitres). Chaque livre a donc sa silhouette, qui remplace une couverture. Les hauteurs suivent
-la racine carrée des valeurs, pour que les petits livres restent visibles.
+Quatre onglets, inspirés des applications de musique.
 
-- Le **jaune** marque l'endroit où l'on est. Sur l'étagère, il suit le livre choisi avec le doigt.
-- Trait **plein** : sur l'appareil. Trait **atténué** : en ligne seulement. Sans `isReady`, tout est plein.
-- Le relief n'est pas la forme d'onde du son et ne sert pas à avancer dans un chapitre : `SeekSlider` le fait.
-- Il est muet pour les lecteurs d'écran. Écrire toujours l'information à côté.
+- **Accueil** : filtres, reprise, six accès rapides, plan, chapitre du jour, puis des rangées d'images qui défilent de côté.
+- **Recherche** : un champ (livre, chapitre ou récit) et huit cartes de couleur, une par groupe de livres.
+- **Bibliothèque** : les 66 livres en liste, avec les mêmes filtres.
+- **Téléchargements**.
+
+La barre de lecture flotte au-dessus des onglets. Le lecteur est toujours sombre, dans la couleur de l'image ;
+« À propos » dépasse en bas pour montrer que la page continue.
+
+## Images (`CoverArt`)
+
+- Décoratives pour les lecteurs d'écran : le nom du livre ou du récit est toujours écrit à côté.
+- `chapterCover(ref)` donne l'image du chapitre, sinon celle du livre. `tint` porte du texte blanc à 7:1.
+- Un rond blanc avec le signe de lecture sur une image : la toucher lance le son. Sans lui, elle ouvre un livre.
+- `data-theme="dark"` sur un élément le garde sombre dans le thème clair.
 
 ## Accent : jaune surligneur `#ffd02e`
 
 C'est le geste de qui marque sa Bible. Il évite le bleu des interfaces courantes et le rouge, qu'on
-lirait comme une erreur. Il a un seul sens, « vous êtes ici », et porte toujours de l'encre noire
-(14,3:1). Jamais en texte, en bouton ni en décor.
+lirait comme une erreur. Il a un seul sens, « vous êtes ici » (filtre choisi, chapitre ou livre en cours),
+et porte toujours de l'encre noire (14,3:1). Jamais en texte ni en décor.
 
-L'utilisateur peut choisir une autre teinte de surligneur et forcer le thème (Écouter, « Apparence »).
+L'utilisateur peut choisir une autre teinte de surligneur et forcer le thème (Accueil, « Apparence »).
 Les teintes sont dans `src/app/appearance.ts` ; un test impose 7:1 avec l'encre noire.
 
 ## Jetons (`src/styles/tokens.css`)
@@ -32,14 +42,15 @@ Les teintes sont dans `src/app/appearance.ts` ; un test impose 7:1 avec l'encre 
 | Rôle | Variables |
 |---|---|
 | Fonds | `--bg`, `--surface`, `--surface-press`, `--raised` (feuilles) |
+| Images | `--tint` (couleur de l'image), `--halo` (sa part en haut de page), `--chip` (filtres, accès rapides) |
 | Encre | `--ink`, `--ink-2` (secondaire), `--on-ink` |
-| Traits | `--line` (décor), `--line-strong` (contours de commandes), `--quiet` (relief atténué) |
-| Texte | `--text-s` 15 px, `-m` 17, `-l` 20, `-xl` 28, `-2xl` 32 à 48 ; `FitTitle` pour les grands titres |
+| Traits | `--line` (décor), `--line-strong` (contours de commandes) |
+| Texte | `--text-s` 15 px, `-m` 17, `-l` 20, `-xl` 28, `-2xl` 32 à 48 |
 | Espaces | `--s1` 4 px à `--s9` 112, marge `--gutter`, largeur `--page` |
 | Rayons | `--r-s`, `--r-m`, `--r-l`, `--r-full` |
 | Mouvement | `--fast` 200 ms, `--slow` 300 ms, à zéro si l'utilisateur réduit les animations |
 
-Le thème suit le système. `data-theme="light"` ou `"dark"` sur `<html>` le force.
+Sombre par défaut. L'utilisateur peut choisir clair, ou suivre l'appareil (`<html>` sans `data-theme`).
 Passage à la mise en page ordinateur : 56 rem.
 
 ## Règles d'assemblage
@@ -59,7 +70,7 @@ Passage à la mise en page ordinateur : 56 rem.
 - Une suppression de MP3 passe toujours par `ConfirmDialog`.
 - `sleepLeft` se calcule depuis `sleepAt`, en minutes arrondies vers le haut.
 - Au changement d'écran, placer le focus sur `#contenu` et remonter en haut de page.
-- Ajouter `<meta name="theme-color">` : `#ffffff` en clair, `#000000` en sombre.
+- Ajouter `<meta name="theme-color">` : `#ffffff` en clair, `#121212` en sombre.
 - Vocabulaire : « Télécharger », « Disponible hors ligne », « En ligne seulement », « Supprimer ». Pas de jargon ni de point d'exclamation.
 
 Voir les maquettes : `npm run dev`, puis `/design.html`. Elles n'entrent pas dans le build.

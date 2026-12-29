@@ -7,6 +7,7 @@ export async function audit(page: Page, state: string): Promise<void> {
   for (const colorScheme of ["light", "dark"] as const) {
     // Sans animation : les couleurs mesurées sont les couleurs finales.
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.evaluate((theme) => (document.documentElement.dataset.theme = theme), colorScheme);
     const { violations } = await new AxeBuilder({ page }).analyze();
     const severe = violations
       .filter((v) => v.impact === "serious" || v.impact === "critical")

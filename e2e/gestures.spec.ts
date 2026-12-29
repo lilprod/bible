@@ -92,8 +92,8 @@ test("téléphone couché : toutes les commandes du lecteur sont visibles", asyn
 });
 
 test("recherche : « jean 3 » se lance d'un geste, et un livre s'ouvre", async ({ page }) => {
-  await page.goto("/#bibliotheque");
-  const field = page.getByRole("searchbox", { name: "Chercher un livre" });
+  await page.goto("/#recherche");
+  const field = page.getByRole("searchbox", { name: "Un livre, un chapitre, un récit" });
   await field.fill("jean 3");
   await expect(page.getByRole("status").filter({ hasText: "4 livres" })).toBeVisible();
   await press(page.getByRole("button", { name: /^Jean 3 .*Écouter$/ }));
@@ -107,13 +107,13 @@ test("recherche : « jean 3 » se lance d'un geste, et un livre s'ouvre", async 
   await page.goBack();
   await expect(field).toHaveValue("ephe");
   await field.fill("zzz");
-  await expect(page.getByText("Aucun livre ne correspond à « zzz ».")).toBeVisible();
+  await expect(page.getByText("Rien ne correspond à « zzz ».")).toBeVisible();
   await press(page.getByRole("button", { name: "Effacer la recherche" }));
   await expect(field).toBeFocused();
-  await expect(page.getByRole("heading", { name: "Ancien Testament" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Parcourir la Bible" })).toBeVisible();
   await field.fill("ruth");
-  await press(tab(page, "Écouter"));
-  await press(tab(page, "Bibliothèque"));
+  await press(tab(page, "Accueil"));
+  await press(tab(page, "Recherche"));
   await expect(field).toHaveValue("");
 });
 

@@ -1,3 +1,4 @@
+import type { Story } from "../data";
 import type { Book, ChapterRef } from "../types";
 
 /** Sans accents ni majuscules, un espace entre nombre et lettres : « 1Jn » et « 1 jn » se valent. */
@@ -35,4 +36,11 @@ export function searchBooks(books: readonly Book[], query: string): SearchResult
     books: found,
     chapters: found.filter((book) => chapter >= 1 && chapter <= book.sizes.length).map((book) => ({ book: book.id, chapter })),
   };
+}
+
+/** Récits dont un mot du titre commence par le texte cherché : « noé », « samaritain ». Deux lettres au moins. */
+export function searchStories(stories: readonly Story[], query: string): readonly Story[] {
+  const text = normalize(query);
+  if (text.length < 2) return [];
+  return stories.filter(({ title }) => ` ${normalize(title)}`.includes(` ${text}`));
 }

@@ -15,7 +15,7 @@ describe("apparence", () => {
     expect(parseAppearance('{"theme":"dark","mark":"bleu"}')).toEqual({ theme: "dark", mark: "bleu" });
     expect(parseAppearance('{"theme":"dark","mark":"red;}"}')).toEqual({ theme: "dark", mark: "jaune" });
     for (const text of [null, "", "{", "null", "3", "[]"]) {
-      expect(parseAppearance(text)).toEqual({ theme: "auto", mark: "jaune" });
+      expect(parseAppearance(text)).toEqual({ theme: "dark", mark: "jaune" });
     }
   });
 
