@@ -409,6 +409,25 @@ dd {
   line-height: 1.2;
 }
 
+.author dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s7);
+  margin-top: var(--s5);
+}
+
+.author dt {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.author a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  overflow-wrap: anywhere;
+}
+
 .end {
   display: grid;
   gap: var(--s6);

@@ -8,6 +8,7 @@ import { DOWNLOADS, LIBRARY, LISTEN, PAGES, type PageId } from "../app/routes";
 import { commandFor } from "../app/selectors";
 import { navigation, playChapter, player } from "../app/services";
 import { catalog } from "../data";
+import { AUTHOR } from "../data/author";
 import type { ChapterRef, Testament } from "../types";
 import {
   Button,
@@ -316,7 +317,19 @@ function Help() {
         </div>
       </Section>
       <Section title="Développé par">
-        <p className={styles.author}>Prodige KOSSIGAN</p>
+        <p className={styles.author}>{AUTHOR.name}</p>
+        <dl className={styles.contacts}>
+          {AUTHOR.contacts.map(({ label, text, href }) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>
+                <a href={href} {...(href.startsWith("https:") && { target: "_blank", rel: "noreferrer" })}>
+                  {text}
+                </a>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </Section>
     </>
   );
