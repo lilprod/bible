@@ -8,7 +8,7 @@ import { PauseIcon, PlayIcon } from "./icons";
 import styles from "./ListenHero.module.css";
 
 /** « La tempête sur le lac » : l'image d'accueil. */
-const WELCOME = bookCover(41);
+const WELCOME = bookCover(33);
 
 interface WelcomeHeroProps {
   totalChapters: number;

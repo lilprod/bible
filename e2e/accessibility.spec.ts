@@ -51,6 +51,16 @@ const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<
     await check(page, "écouter, reprise et favoris");
     await press(tab(page, "Bibliothèque"));
     await check(page, "bibliothèque");
+    await page.goto("/#livre/19");
+    await expect(page.getByRole("heading", { name: "Psaumes" })).toBeVisible();
+    await check(page, "livre en ligne");
+    await page.goto("/#telechargements");
+    await expect(page.getByRole("heading", { name: "Écoutez sans connexion" })).toBeVisible();
+    await check(page, "téléchargements vides");
+  },
+
+  "recherche et filtres": async (page, _mp3, check) => {
+    await page.goto("/#bibliotheque");
     await press(page.getByRole("button", { name: "Favoris", exact: true }));
     await check(page, "bibliothèque, aucun favori");
     await press(tab(page, "Recherche"));
@@ -64,12 +74,6 @@ const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<
     await check(page, "accueil filtré");
     await press(page.getByRole("button", { name: "Sur l’appareil", exact: true }));
     await check(page, "accueil, rien sur l’appareil");
-    await page.goto("/#livre/19");
-    await expect(page.getByRole("heading", { name: "Psaumes" })).toBeVisible();
-    await check(page, "livre en ligne");
-    await page.goto("/#telechargements");
-    await expect(page.getByRole("heading", { name: "Écoutez sans connexion" })).toBeVisible();
-    await check(page, "téléchargements vides");
   },
 
   "plan, marque-page et progression": async (page, _mp3, check) => {

@@ -3,7 +3,7 @@
 ## Principes
 
 1. **L'image d'abord.** Chaque livre et chaque grand récit a son tableau. Il donne sa couleur à la page, à la barre de lecture et au lecteur.
-2. **Une seule direction : clair-obscur chaud.** Scènes bibliques peintes, vitraux et manuscrits ; fonds profonds, or, rouge, bleu nuit. Une image sans sujet biblique, ou trop pâle, n'entre pas. Détails dans `docs/images.md`.
+2. **Une seule direction : clair-obscur chaud.** Scènes bibliques peintes, vitraux et manuscrits ; fonds profonds, or, rouge, bleu nuit. L'application est chrétienne : les images sont sobres et décentes, sans corps dénudé ni violence. Une image sans sujet biblique, ou trop pâle, n'entre pas. Détails dans `docs/images.md`.
 3. **Une action principale par écran**, en bouton plein. Le reste est en contour ou en texte souligné.
 4. **Dire ce qui va se passer** : « Télécharger, 19,8 Mo », « Supprimer Jean de cet appareil ? ».
 5. **Un état = une forme et un mot**, jamais une couleur seule.
