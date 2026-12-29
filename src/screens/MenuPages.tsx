@@ -315,6 +315,9 @@ function Help() {
           </p>
         </div>
       </Section>
+      <Section title="Développé par">
+        <p className={styles.author}>Prodige KOSSIGAN</p>
+      </Section>
     </>
   );
 }

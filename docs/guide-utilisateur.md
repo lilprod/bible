@@ -56,7 +56,7 @@ Le bouton à trois traits, en haut à gauche des onglets, ouvre le **menu** :
 - **Favoris et marque-pages** : tout ce que vous avez gardé, au même endroit.
 - **Fil d’actualités** : le chapitre du jour, les livres que vous avez terminés et les nouveautés de l’application. Un point jaune signale une nouveauté.
 - **Préférences et confidentialité** : couleurs, vitesse, enchaînement des chapitres, et de quoi effacer votre historique d’écoute.
-- **Aide et à propos**.
+- **Aide et à propos** : réponses courtes, origine des enregistrements et des images, auteur de l’application.
 - **Partager l’application** : envoie le lien de la page de présentation.
 
 À la première ouverture, touchez « Écouter Genèse 1 » pour commencer.
