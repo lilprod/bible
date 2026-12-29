@@ -241,6 +241,8 @@ const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<
 
 for (const [name, tour] of Object.entries(TOURS)) {
   test(`axe, cibles et largeur : ${name}`, async ({ page, mp3 }) => {
+    // Chaque écran passe deux fois dans axe : jusqu'à 35 s en tout sur les machines de la CI.
+    test.setTimeout(90_000);
     await tour(page, mp3, audit);
   });
 
