@@ -1,6 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { AUTHOR } from "../data/author";
 import { aboutBook, catalog, storyAt } from "../data";
 import { formatBytes, formatDuration } from "../ui/format";
 
@@ -27,14 +26,6 @@ describe("page de présentation", () => {
     for (const [, id, title, name, chapter] of links) {
       expect(storyAt({ book: Number(id), chapter: Number(chapter) })?.title).toBe(title);
       expect(catalog.book(Number(id))?.name).toBe(name);
-    }
-  });
-
-  it("donne les mêmes contacts que l'application", () => {
-    expect(html).toContain(`<p>${AUTHOR.name}</p>`);
-    for (const { label, text, href } of AUTHOR.contacts) {
-      expect(html).toContain(`<dt>${label}</dt><dd><a href="${href}"`);
-      expect(html).toContain(`>${text}</a></dd>`);
     }
   });
 

@@ -173,25 +173,6 @@
   font-weight: 600;
 }
 
-.contacts {
-  display: grid;
-  gap: var(--s3);
-  margin-top: var(--s4);
-}
-
-.contacts dt {
-  color: var(--ink-2);
-  font-size: var(--text-s);
-}
-
-.contacts a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  overflow-wrap: anywhere;
-  text-decoration: underline;
-}
-
 .buttons {
   display: flex;
   flex-wrap: wrap;
