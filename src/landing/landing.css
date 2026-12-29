@@ -34,7 +34,7 @@ h3 {
 
 .skip {
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   top: var(--s2);
   left: var(--s2);
   padding: var(--s3) var(--s4);
@@ -46,11 +46,99 @@ h3 {
   clip-path: inset(50%);
 }
 
+.bar {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  background: var(--bg);
+}
+
 .top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding-block: calc(var(--s4) + var(--safe-t)) var(--s4);
+  gap: var(--s3);
+  padding-block: calc(var(--s2) + var(--safe-t)) var(--s2);
+}
+
+.toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  margin-left: calc(var(--s2) * -1);
+}
+
+.toggle svg {
+  width: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Téléphone : les liens se déplient sous la barre. */
+.links {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: grid;
+  padding: var(--s2) var(--side) var(--s5);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.toggle[aria-expanded="false"] ~ .links {
+  display: none;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  font-size: var(--text-l);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 24rem) {
+  .brand span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+@media (min-width: 48rem) {
+  .toggle {
+    display: none;
+  }
+
+  .links,
+  .toggle[aria-expanded="false"] ~ .links {
+    position: static;
+    display: flex;
+    gap: var(--s5);
+    margin-left: var(--s6);
+    padding: 0;
+    border: 0;
+  }
+
+  .links a {
+    min-height: var(--target);
+    font-size: var(--text-s);
+    font-weight: 500;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 .brand img {
@@ -68,6 +156,7 @@ h3 {
 .open {
   display: flex;
   align-items: center;
+  margin-left: auto;
   min-height: var(--target);
   font-size: var(--text-s);
 }

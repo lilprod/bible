@@ -29,6 +29,12 @@ describe("page de présentation", () => {
     }
   });
 
+  it("a un menu dont chaque lien mène à une partie de la page", () => {
+    const targets = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+    expect(targets).toEqual(["contenu", "recits", "installer", "savoir", "auteur"]);
+    for (const id of targets) expect(html).toContain(`id="${id}"`);
+  });
+
   it("ne cite que des images présentes", () => {
     const paths = [...html.matchAll(/(?:src|srcset|href|content)="(?:https:\/\/[^"/]+)?(\/[^"#]+\.(?:webp|svg|png|jpg))"/g)].map((match) => match[1]);
     expect(paths.length).toBeGreaterThan(12);

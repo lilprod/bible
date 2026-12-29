@@ -42,6 +42,32 @@ test("présentation : ouvre l'application, et reste visible une fois l'applicati
   await expect(page).toHaveTitle("Jonas · Bible audio");
 });
 
+test("présentation : le menu mène aux parties, et la barre reste en haut", async ({ page }) => {
+  await page.goto(PAGE);
+  const menu = page.getByRole("button", { name: "Menu" });
+  const links = page.getByRole("navigation", { name: "Sommaire" });
+  const small = await menu.isVisible();
+  if (small) {
+    await expect(links).toBeHidden();
+    await press(menu);
+    await layout(page, "présentation, menu ouvert");
+    await page.keyboard.press("Escape");
+    await expect(links).toBeHidden();
+    await expect(menu).toBeFocused();
+  }
+  for (const [link, title] of [["Installer", /^Installez-la/], ["Contact", "Développé par"], ["Récits", "Des récits pour commencer"], ["Questions", "Bon à savoir"]] as const) {
+    if (small) await press(menu);
+    await press(links.getByRole("link", { name: link }));
+    if (small) await expect(links).toBeHidden();
+    const heading = page.getByRole("heading", { name: title });
+    // Sous la barre, et dans la moitié haute de l'écran, sauf si la page s'arrête avant.
+    await expect(heading).toBeInViewport({ ratio: 1 });
+    const bar = await page.locator(".bar").boundingBox();
+    await expect.poll(async () => (await heading.boundingBox())?.y ?? 0).toBeGreaterThan((bar?.y ?? 0) + (bar?.height ?? 0));
+    await expect(page.getByRole("link", { name: "Ouvrir l’application" }).first()).toBeInViewport();
+  }
+});
+
 test("présentation : axe, cibles et largeur", async ({ page }) => {
   test.setTimeout(90_000);
   await page.goto(PAGE);

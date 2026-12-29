@@ -68,7 +68,8 @@ Passage à la mise en page ordinateur : 56 rem.
 
 Elle reprend les jetons, la police et les tableaux de l'application. Un seul élément fort : la frise des 66 livres,
 comme une étagère. Le curseur ouvre un livre, souligné du jaune « vous êtes ici », et on écoute son
-premier chapitre. Les captures dans `public/presentation/` montrent l'application réelle : les refaire si un écran change.
+premier chapitre. La barre du haut reste visible : quatre liens vers les parties (derrière un bouton sur téléphone) et
+« Ouvrir l'application ». Les captures dans `public/presentation/` montrent l'application réelle : les refaire si un écran change.
 `frise-*.webp` se compose de 66 bandes prises au milieu des images : la refaire si l'image d'un livre change.
 
 ## Règles d'assemblage

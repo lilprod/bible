@@ -107,5 +107,27 @@ audio.addEventListener("ended", () => {
   pause();
 });
 
+const menu = find<HTMLButtonElement>("menu");
+const links = find("sommaire");
+const setMenu = (open: boolean): void => menu.setAttribute("aria-expanded", String(open));
+const outside = (target: EventTarget | null): boolean =>
+  !(target instanceof Node && (menu.contains(target) || links.contains(target)));
+
+menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+links.addEventListener("click", (event) => {
+  if (event.target instanceof HTMLAnchorElement) setMenu(false);
+});
+document.addEventListener("pointerdown", (event) => {
+  if (outside(event.target)) setMenu(false);
+});
+document.addEventListener("focusin", (event) => {
+  if (outside(event.target)) setMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || menu.getAttribute("aria-expanded") !== "true") return;
+  setMenu(false);
+  menu.focus();
+});
+
 // Le navigateur peut rétablir la position du curseur au retour sur la page.
 show(range.valueAsNumber);
