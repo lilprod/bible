@@ -3,11 +3,11 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* L'image va jusqu'aux bords et se fond dans la page. */
+/* L'image va jusqu'aux bords et se fond dans la page. Hauteur fixée, sans proportion : limiter la hauteur d'un carré réduirait aussi sa largeur. */
 .scene {
   width: auto;
-  aspect-ratio: 1;
-  max-height: 46dvh;
+  aspect-ratio: auto;
+  height: min(100vw, 46dvh);
   margin-top: calc(-1 * (var(--s5) + var(--safe-t)));
   margin-inline: calc(-1 * max(var(--gutter), var(--safe-r)));
   border-radius: 0;
@@ -102,7 +102,8 @@
   }
   .scene {
     order: 1;
-    max-height: none;
+    aspect-ratio: 1;
+    height: auto;
     margin: 0;
     border-radius: 0.75rem;
   }

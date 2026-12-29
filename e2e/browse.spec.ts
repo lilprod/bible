@@ -67,3 +67,14 @@ test("sombre par défaut, et le thème choisi est gardé", async ({ page }) => {
   await page.reload();
   expect(await background()).toBe("rgb(255, 255, 255)");
 });
+
+test("l'image d'ouverture touche les deux bords du téléphone, quelle que soit sa hauteur", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile", "sur grand écran, l'image est à côté du texte");
+  for (const [width, height] of [[320, 568], [390, 664], [402, 874], [440, 760]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "La Bible à écouter" })).toBeVisible();
+    const box = await page.locator('main img[src*="33-l"]').boundingBox();
+    expect([box?.x, box?.width], `${width} × ${height}`).toEqual([0, width]);
+  }
+});

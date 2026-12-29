@@ -7,7 +7,7 @@ import { formatCount, formatRemaining, formatTime } from "./format";
 import { PauseIcon, PlayIcon } from "./icons";
 import styles from "./ListenHero.module.css";
 
-/** « La tempête sur le lac » : l'image d'accueil. */
+/** « Le voyage des mages » : l'image d'accueil. */
 const WELCOME = bookCover(33);
 
 interface WelcomeHeroProps {
