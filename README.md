@@ -35,6 +35,7 @@ npm run build      # compile dans le dossier dist/
 - `app/` : état partagé, navigation, progression, plans d’écoute, favoris et marque-pages, apparence.
 - `data/` : livres, chapitres, tailles, durées et adresses des MP3.
 - `install/` : installation sur l’écran d’accueil, mises à jour de l’interface.
+- `landing/` : page de présentation, servie à l’adresse `/presentation/` (texte dans `presentation/index.html`).
 - `offline/` : téléchargements, stockage des MP3 dans le navigateur, reprise après coupure.
 - `player/` : lecteur audio, reprise, minuterie, favoris.
 - `screens/` : écrans de l’application et leur assemblage.

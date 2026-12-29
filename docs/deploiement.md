@@ -32,6 +32,12 @@ Les deux plateformes ont les mêmes réglages :
 
 La variable `VITE_AUDIO_BASE_URL` est facultative. Si elle est vide, l’application utilise l’adresse définie dans `src/data/audio.ts`. Elle n’est lue qu’au moment de la compilation : après l’avoir changée, il faut relancer un déploiement.
 
+## Page de présentation
+
+Le build publie aussi une page de présentation à l’adresse `/presentation/`. C’est le lien à partager. L’application reste à l’adresse principale, donc les icônes déjà installées ne changent pas.
+
+Quand l’application change de nom de domaine, remplacez l’ancienne adresse dans les lignes `og:url` et `og:image` de `presentation/index.html`. Sinon, l’aperçu du lien dans WhatsApp ou Facebook pointera vers l’ancien site.
+
 ## Option 1 : Vercel
 
 1. Connectez-vous à Vercel, puis choisissez « Add New » et « Project ».

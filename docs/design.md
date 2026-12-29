@@ -53,6 +53,13 @@ Les teintes sont dans `src/app/appearance.ts` ; un test impose 7:1 avec l'encre 
 Sombre par défaut. L'utilisateur peut choisir clair, ou suivre l'appareil (`<html>` sans `data-theme`).
 Passage à la mise en page ordinateur : 56 rem.
 
+## Page de présentation (`/presentation/`)
+
+Elle reprend les jetons, la police et les tableaux de l'application. Un seul élément fort : la frise des 66 livres,
+qui rappelle les barres du logo. Le curseur ouvre un livre, souligné du jaune « vous êtes ici », et on écoute son
+premier chapitre. Les captures dans `public/presentation/` montrent l'application réelle : les refaire si un écran change.
+`frise-*.webp` se compose de 66 bandes prises au milieu des images : la refaire si l'image d'un livre change.
+
 ## Règles d'assemblage
 
 - Importer `src/styles/index.css` une fois, puis les composants depuis `src/ui`. `src/ui/gallery/main.tsx` montre chaque écran assemblé.
