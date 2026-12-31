@@ -1,8 +1,9 @@
 // En premier : `beforeinstallprompt` arrive tôt.
-import "./install";
+import { installer } from "./install";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { startAppearance } from "./app/appearance";
+import { countOpening } from "./app/audience";
 import { App } from "./screens/App";
 import "./styles/index.css";
 
@@ -17,3 +18,6 @@ createRoot(root).render(
     <App />
   </StrictMode>,
 );
+// Après l'affichage, pour ne pas le ralentir. `installed` est vrai ici si l'on vient de l'icône.
+const { installed } = installer.getSnapshot();
+window.addEventListener("load", () => countOpening(installed), { once: true });

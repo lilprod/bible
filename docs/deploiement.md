@@ -38,6 +38,19 @@ Le build publie aussi une page de présentation à l’adresse `/presentation/`.
 
 Quand l’application change de nom de domaine, remplacez l’ancienne adresse dans les lignes `og:url` et `og:image` de `presentation/index.html`. Sinon, l’aperçu du lien dans WhatsApp ou Facebook pointera vers l’ancien site.
 
+## Compter les visites et les installations
+
+Le comptage utilise Vercel Web Analytics, activé dans le projet Vercel (« Analytics »). Chez un autre hébergeur, il ne compte rien et l’application marche normalement.
+
+| Adresse affichée | Ce qu’elle compte |
+|---|---|
+| `/presentation/` | Visites de la page de présentation |
+| `/` | Ouvertures dans le navigateur |
+| `/application` | Ouvertures depuis l’icône installée |
+| `/installation` | Premières ouvertures depuis l’icône, soit à peu près une par installation |
+
+Les ouvertures hors connexion ne sont pas comptées. Le code (`src/app/audience.ts`) retire la fin de l’adresse avant l’envoi : le livre ouvert ne part jamais. L’offre gratuite compte jusqu’à 50 000 événements par mois et garde un mois d’historique ; au-delà, le comptage se met en pause.
+
 ## Option 1 : Vercel
 
 1. Connectez-vous à Vercel, puis choisissez « Add New » et « Project ».

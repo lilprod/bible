@@ -254,8 +254,9 @@ function Privacy() {
   return (
     <Section title="Confidentialité">
       <div className={styles.prose}>
-        <p>Il n’y a ni compte, ni publicité, ni mesure d’audience. Vos favoris, vos notes, votre progression et vos statistiques restent sur cet appareil.</p>
+        <p>Il n’y a ni compte, ni publicité. Vos favoris, vos notes, votre progression et vos statistiques restent sur cet appareil.</p>
         <p>Pour écouter en ligne ou télécharger, l’appareil demande les fichiers à notre hébergeur, qui reçoit son adresse IP, comme tout site web.</p>
+        <p>Nous comptons les ouvertures et les installations, avec le pays et le type d’appareil. C’est anonyme et sans cookie. Le comptage ne reçoit jamais ce que vous écoutez.</p>
         <p>Supprimer l’application, ou ses données dans le navigateur, efface tout.</p>
       </div>
       <div className={styles.buttons}>

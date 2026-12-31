@@ -1,4 +1,5 @@
 /** Page de présentation : la frise des 66 livres et l'écoute du premier chapitre de chacun. */
+import { countPresentation } from "../app/audience";
 import { aboutBook, bookCover, catalog, audioUrl, coverUrl } from "../data";
 import { formatDuration, formatTime, plural } from "../ui/format";
 
@@ -131,3 +132,4 @@ document.addEventListener("keydown", (event) => {
 
 // Le navigateur peut rétablir la position du curseur au retour sur la page.
 show(range.valueAsNumber);
+window.addEventListener("load", countPresentation, { once: true });

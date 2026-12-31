@@ -1,5 +1,6 @@
 /** Base des tests : faux hébergement, accès à l'élément audio, gestes courants. */
 import { expect, test as base, type Locator, type Page } from "@playwright/test";
+import { installAudience } from "./audience";
 import { Mp3Host } from "./mp3";
 
 declare global {
@@ -18,7 +19,9 @@ export function captureAudio(): void {
   } as unknown as typeof Audio;
 }
 
-export const test = base.extend<{ mp3: Mp3Host; noCrash: undefined }>({
+export const test = base.extend<{ mp3: Mp3Host; views: string[]; noCrash: undefined }>({
+  /** Adresses reçues par le faux comptage. */
+  views: [async ({ context }, use) => use(await installAudience(context)), { auto: true }],
   mp3: [
     async ({ context }, use) => {
       await context.addInitScript(captureAudio);
