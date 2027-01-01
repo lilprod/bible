@@ -60,4 +60,4 @@ Variable facultative `VITE_AUDIO_BASE_URL` : adresse de la racine des MP3. Les f
 
 ## Audio
 
-Les enregistrements sont ceux de [WordProject](https://www.wordproject.org/bibles/audio/07_french/index.htm), version française Louis Segond 1910.
+Les enregistrements et le texte (voir [docs/texte.md](docs/texte.md)) sont ceux de [WordProject](https://www.wordproject.org/bibles/audio/07_french/index.htm), version française Louis Segond 1910.

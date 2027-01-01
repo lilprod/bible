@@ -37,6 +37,8 @@ interface FullPlayerProps {
   onStop: () => void;
   /** Ouvre la page du livre. */
   onOpenBook: () => void;
+  /** Texte du chapitre, sous les commandes. */
+  text?: ReactNode;
   /** Dialogue posé sur le lecteur. */
   children?: ReactNode;
 }
@@ -122,6 +124,7 @@ export function FullPlayer(props: FullPlayerProps) {
           </div>
         </div>
       </div>
+      {props.text}
       <section className={styles.about}>
         <h3>À propos de ce livre</h3>
         <p>{aboutBook(book.id)}</p>

@@ -31,7 +31,16 @@ const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<
     await press(page.getByRole("button", { name: "Écouter Genèse 1" }));
     await playing(page);
     const player = fullPlayer(page);
+    await expect(player.getByRole("button", { name: "Lire tout le chapitre" })).toBeVisible();
     await check(page, "lecteur");
+    await press(player.getByRole("button", { name: "Lire tout le chapitre" }));
+    await press(page.getByRole("button", { name: /^3 Dieu dit/ }));
+    await check(page, "texte du chapitre, un verset choisi");
+    await press(page.getByRole("button", { name: "Partager Genèse 1:3" }));
+    await expect(page.getByRole("img", { name: "Image avec le texte de Genèse 1:3" })).toBeVisible();
+    await check(page, "partage d'un verset");
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
     await press(player.getByRole("button", { name: /^Vitesse/ }));
     await check(page, "vitesse");
     await page.keyboard.press("Escape");

@@ -65,6 +65,7 @@ Une image avec un rond blanc lance un chapitre. Une image sans rond ouvre un liv
 
 Pendant la lecture :
 
+- **Texte**, plus bas, montre le chapitre écouté (voir « Lire et partager un verset »).
 - **Lire** et **Pause** lancent ou arrêtent l’écoute.
 - **Reculer de 15 secondes** et **Avancer de 15 secondes** sautent un peu.
 - **Chapitre précédent** et **Chapitre suivant** changent de chapitre.
@@ -82,6 +83,18 @@ Pour choisir autre chose, touchez la croix en haut de l’encart **Reprendre**. 
 Pour quitter l’application elle-même, fermez-la comme les autres applications de votre téléphone.
 
 Pour ouvrir le lecteur en grand, touchez la barre du lecteur réduit, en bas de l’écran. En bas du grand lecteur, « À propos de ce livre » présente le livre et l’œuvre affichée. L’application garde votre position. Quand vous revenez, vous reprenez là où vous étiez.
+
+## Lire et partager un verset
+
+1. Dans le grand lecteur, faites défiler jusqu’à **Texte**.
+2. Touchez **Lire tout le chapitre**, ou le bouton **Agrandir le texte**. Les commandes de lecture restent en bas.
+3. Touchez un verset. Pour en prendre plusieurs, touchez aussi le suivant ou le précédent.
+4. Touchez **Partager**, avec la référence du passage.
+5. Choisissez **Tableau** ou **Couleur**, puis **Partager l’image** : le téléphone propose WhatsApp, Messages et vos autres applications. Sur certains ordinateurs, le bouton est **Enregistrer l’image**.
+
+**Copier le texte** copie le passage avec sa référence.
+
+Le texte se lit sans connexion, même si le livre n’est pas téléchargé. Il ne défile pas avec la voix.
 
 ## Télécharger un livre et l’écouter sans connexion
 

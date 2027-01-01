@@ -4,8 +4,9 @@ import { addBookmark, bookmarks, type Bookmark } from "../app/kept";
 import { DOWNLOADS } from "../app/routes";
 import { errorClosed, favorites, hasStarted, navigation, notice, player, playerActions, playerClosed, stopListening } from "../app/services";
 import { catalog } from "../data";
-import { chapterStatus, downloadOf, FullPlayer, MiniPlayer, Notice, PLAYER_ERROR_TEXT } from "../ui";
+import { chapterStatus, downloadOf, FullPlayer, MiniPlayer, Notice, PLAYER_ERROR_TEXT, Transport } from "../ui";
 import { BookmarkDialog } from "./Bookmarks";
+import { ChapterText } from "./ChapterText";
 import styles from "./screens.module.css";
 
 const neighbours = (ref: Parameters<typeof catalog.next>[0]) => ({
@@ -104,6 +105,13 @@ export function FullPlayerPanel({ open }: { open: boolean }) {
       actions={playerActions}
       errorAction={errorAction}
       onToggleFavorite={() => favorites.toggle(current)}
+      text={
+        <ChapterText
+          current={current}
+          open={open}
+          transport={<Transport status={snapshot.status} size="s" {...neighbours(current)} actions={playerActions} />}
+        />
+      }
       onRate={player.setRate}
       onAutoAdvance={player.setAutoAdvance}
       onSleepTimer={player.setSleepTimer}

@@ -14,6 +14,12 @@ export interface NewsItem {
 /** De la plus récente à la plus ancienne. Ajouter une entrée en tête signale la nouveauté dans le menu. */
 export const RELEASES: readonly NewsItem[] = [
   {
+    id: "texte",
+    date: new Date(2027, 0, 1),
+    title: "Le texte et les versets à partager",
+    text: "Suivez le texte du chapitre dans le grand lecteur. Touchez un verset pour en faire une image à envoyer.",
+  },
+  {
     id: "menu",
     date: new Date(2026, 11, 29),
     title: "Un menu et un nouveau logo",

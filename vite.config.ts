@@ -15,8 +15,9 @@ export default defineConfig({
       manifest,
       workbox: {
         // Interface seulement : les MP3 sont gérés par src/offline.
+        // Le texte de la Bible aussi : il se lit sans connexion.
         // Petites et moyennes images comprises ; les grandes se gardent à mesure qu'on les voit.
-        globPatterns: ["**/*.{html,js,css,woff2,svg,png,webmanifest}", "images/*-[sm].webp"],
+        globPatterns: ["**/*.{html,js,css,woff2,svg,png,webmanifest}", "images/*-[sm].webp", "texte/*.json"],
         // La page de présentation se lit en ligne : elle n'entre pas dans l'application installée.
         globIgnores: ["presentation/**", "assets/presentation-*"],
         navigateFallbackDenylist: [/^\/presentation/],

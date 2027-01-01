@@ -157,6 +157,11 @@ export const ShareIcon = (p: IconProps) => (
     <path d="M12 15V4M8 7.5 12 4l4 3.5M7 11H5.5v9h13v-9H17" />
   </Stroke>
 );
+export const ExpandIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M14 4.5h5.5V10M19 5l-5.5 5.5M10 19.5H4.5V14M5 19l5.5-5.5" />
+  </Stroke>
+);
 
 /** Disponible hors ligne : disque plein, reconnaissable en très petit. */
 export const ReadyIcon = (p: IconProps) => (

@@ -289,6 +289,7 @@ const QUESTIONS: readonly { title: string; text: string }[] = [
   { title: "Installer sur Android ou ordinateur", text: "Ouvrez le menu du navigateur, puis choisissez Installer." },
   { title: "Reprendre où vous étiez", text: "L’accueil propose le dernier chapitre. Récents, dans le menu, garde l’endroit où vous avez arrêté chacun des autres." },
   { title: "Arrêter l’écoute", text: "Dans le grand lecteur, touchez Arrêter. En pause, vous pouvez aussi toucher la croix de la barre de lecture. Votre position est gardée." },
+  { title: "Lire et partager un verset", text: "Dans le grand lecteur, faites défiler jusqu’à Texte, puis agrandissez-le. Touchez un verset, et ceux qui le suivent si vous voulez, puis le bouton de partage." },
   { title: "S’endormir en écoutant", text: "Dans le grand lecteur, touchez Minuterie et choisissez une durée, ou la fin du chapitre." },
   { title: "Un livre ne se télécharge pas", text: "Gardez l’application ouverte, vérifiez la connexion et la place restante, puis touchez Réessayer dans Téléchargements." },
 ];
@@ -306,9 +307,9 @@ function Help() {
       </div>
       <Section title="À propos">
         <div className={styles.prose}>
-          <p>Bible audio fait écouter les 66 livres de la Bible en français, dans la version Louis Segond 1910.</p>
+          <p>Bible audio fait écouter et lire les 66 livres de la Bible en français, dans la version Louis Segond 1910.</p>
           <p>
-            Enregistrements :{" "}
+            Enregistrements et texte :{" "}
             <a href="https://www.wordproject.org/bibles/audio/07_french/index.htm" target="_blank" rel="noreferrer">
               WordProject
             </a>
