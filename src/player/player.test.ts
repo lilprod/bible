@@ -310,6 +310,22 @@ describe("URL blob", () => {
 });
 
 describe("navigation et positions", () => {
+  it("change de chapitre sans lancer ni arrêter le son", async () => {
+    const s = await playing();
+    s.player.goTo(ref(8, 2));
+    await flush();
+    expect(state(s)).toMatchObject({ current: ref(8, 2), status: "loading" });
+    s.audio.start();
+    s.player.pause();
+    const before = state(s);
+    s.player.goTo(ref(8, 2));
+    s.player.goTo(ref(8, 9));
+    expect(state(s)).toBe(before);
+    s.player.goTo(ref(19, 23));
+    await flush();
+    expect(state(s)).toMatchObject({ current: ref(19, 23), status: "paused", positionSeconds: 0 });
+  });
+
   it("précédent et suivant changent de livre et gardent la pause", async () => {
     const s = await playing({}, ref(1, 50));
     s.player.pause();

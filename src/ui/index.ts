@@ -5,6 +5,7 @@ export { Button, IconButton } from "./Button";
 export { ChapterGrid, ChapterLegend } from "./ChapterGrid";
 export { ChoiceDialog, RatePicker, SleepTimerPicker, type SleepLeft } from "./Choices";
 export { ConfirmDialog } from "./ConfirmDialog";
+export { cx } from "./cx";
 export { CoverArt } from "./CoverArt";
 export { Dialog } from "./Dialog";
 export { DownloadButton, DownloadList, DownloadRow, ProgressBar, StorageGauge, type BookDownloadActions } from "./Downloads";

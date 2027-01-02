@@ -580,6 +580,7 @@ export function createPlayer(options: PlayerOptions): Player {
       batch(() => {
         if (snapshot.status === "error") play();
       }),
+    goTo: (ref) => batch(() => !same(ref, snapshot.current) && catalog.isValid(ref) && go(ref)),
     next: () => batch(() => go(catalog.next(snapshot.current))),
     previous: () => batch(() => go(catalog.previous(snapshot.current))),
     seekTo: (seconds) => batch(() => seekTo(seconds)),

@@ -6,7 +6,7 @@ Application web installable (PWA) pour écouter la Bible en français, version L
 
 - Écouter chapitre par chapitre, avec reprise là où l’on s’était arrêté.
 - Télécharger un livre, ou toute la Bible, pour l’écouter sans connexion.
-- Favoris (chapitres et livres), marque-pages avec note.
+- Favoris (chapitres et livres), marque-pages avec note, versets surlignés.
 - Plan d’écoute : une portion par jour, avec suivi de l’avancement.
 - Vitesse de lecture, minuterie, enchaînement automatique, thème clair ou sombre.
 - Installation sur l’écran d’accueil d’un téléphone, d’une tablette ou d’un ordinateur.
@@ -32,7 +32,7 @@ npm run build      # compile dans le dossier dist/
 
 ## Structure de `src/`
 
-- `app/` : état partagé, navigation, progression, plans d’écoute, favoris et marque-pages, historique et statistiques d’écoute, nouveautés, apparence, comptage anonyme des ouvertures.
+- `app/` : état partagé, navigation, progression, plans d’écoute, favoris, marque-pages et versets surlignés, réglages de lecture, historique et statistiques d’écoute, nouveautés, apparence, comptage anonyme des ouvertures.
 - `data/` : livres, chapitres, tailles, durées et adresses des MP3.
 - `install/` : installation sur l’écran d’accueil, mises à jour de l’interface.
 - `landing/` : page de présentation, servie à l’adresse `/presentation/` (texte dans `presentation/index.html`).

@@ -15,9 +15,9 @@ export interface NewsItem {
 export const RELEASES: readonly NewsItem[] = [
   {
     id: "texte",
-    date: new Date(2027, 0, 1),
-    title: "Le texte et les versets à partager",
-    text: "Suivez le texte du chapitre dans le grand lecteur. Touchez un verset pour en faire une image à envoyer.",
+    date: new Date(2027, 0, 2),
+    title: "Le texte, à lire et à partager",
+    text: "Lisez le chapitre dans le grand lecteur, à la taille qui vous convient. Touchez un verset pour le surligner ou en faire une image à envoyer.",
   },
   {
     id: "menu",

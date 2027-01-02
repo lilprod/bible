@@ -43,7 +43,7 @@ coins transparents deviendraient blancs sur l'écran verrouillé.
 
 C'est le geste de qui marque sa Bible. Il évite le bleu des interfaces courantes et le rouge, qu'on
 lirait comme une erreur. Il a un seul sens, « vous êtes ici » (filtre choisi, chapitre ou livre en cours),
-et porte toujours de l'encre noire (14,3:1). Jamais en texte ni en décor.
+et porte toujours de l'encre noire (14,3:1). Seule exception, voulue : les versets que la personne surligne. Jamais en texte ni en décor.
 
 L'utilisateur peut choisir une autre teinte de surligneur et forcer le thème (menu, Préférences, « Apparence »).
 Les teintes sont dans `src/app/appearance.ts` ; un test impose 7:1 avec l'encre noire.

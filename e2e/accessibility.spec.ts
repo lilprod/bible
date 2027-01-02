@@ -36,6 +36,26 @@ const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<
     await press(player.getByRole("button", { name: "Lire tout le chapitre" }));
     await press(page.getByRole("button", { name: /^3 Dieu dit/ }));
     await check(page, "texte du chapitre, un verset choisi");
+    await press(page.getByRole("button", { name: "Surligner", exact: true }));
+    await press(page.getByRole("button", { name: /^4 Dieu vit/ }));
+    await press(page.getByRole("button", { name: "Surligner", exact: true }));
+    await press(page.getByRole("button", { name: "Réglages de lecture" }));
+    await check(page, "réglages de lecture");
+    for (const [tone, size] of [["Clair", "Très grand"], ["Sombre", "Petit"]] as const) {
+      await page.getByRole("radio", { name: tone }).check();
+      await page.getByRole("radio", { name: size }).check();
+      await page.keyboard.press("Escape");
+      await press(page.getByRole("button", { name: /^5 / }));
+      await check(page, `texte, fond ${tone.toLowerCase()}`);
+      await press(page.getByRole("button", { name: "Annuler le choix" }));
+      await check(page, `texte surligné, fond ${tone.toLowerCase()}`);
+      await press(page.getByRole("button", { name: "Réglages de lecture" }));
+    }
+    await page.keyboard.press("Escape");
+    await press(page.getByRole("button", { name: /^Genèse 1 .*changer de chapitre/ }));
+    await check(page, "choix du chapitre");
+    await page.keyboard.press("Escape");
+    await press(page.getByRole("button", { name: /^3 Dieu dit/ }));
     await press(page.getByRole("button", { name: "Partager Genèse 1:3" }));
     await expect(page.getByRole("img", { name: "Image avec le texte de Genèse 1:3" })).toBeVisible();
     await check(page, "partage d'un verset");

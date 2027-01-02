@@ -1,9 +1,13 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { highlight, highlightedIn, highlights, wantedPassage } from "../app/highlights";
+import { reading as readingSettings, textSize } from "../app/reading";
 import { passageLabel, passageText, pickVerse, useVerses, type VerseRange } from "../app/verses";
 import { catalog, chapterCover } from "../data";
 import type { ChapterRef } from "../types";
-import { Button, ChevronDownIcon, CloseIcon, Dialog, ExpandIcon, IconButton, ShareIcon } from "../ui";
+import { Button, ChevronDownIcon, CloseIcon, Dialog, cx, ExpandIcon, IconButton, ShareIcon, TextSizeIcon } from "../ui";
 import styles from "./ChapterText.module.css";
+import { PassagePicker } from "./PassagePicker";
+import { ReadingSettings } from "./ReadingSettings";
 import { ShareCard } from "./ShareCard";
 
 /** Versets visibles dans le lecteur, avant d'agrandir. */
@@ -27,7 +31,15 @@ export function ChapterText({ current, open, transport }: ChapterTextProps) {
   const [range, setRange] = useState<VerseRange | null>(null);
   const [sharing, setSharing] = useState(false);
   const [shown, setShown] = useState(key);
+  const [choosing, setChoosing] = useState(false);
+  const [adjusting, setAdjusting] = useState(false);
+  const [message, setMessage] = useState("");
   const title = useRef<HTMLHeadingElement>(null);
+  const list = useRef<HTMLOListElement>(null);
+  const { size, tone } = useSyncExternalStore(readingSettings.subscribe, readingSettings.get);
+  const marked = highlightedIn(useSyncExternalStore(highlights.subscribe, highlights.get), current);
+  const wanted = useSyncExternalStore(wantedPassage.subscribe, wantedPassage.get);
+  const [arrived, setArrived] = useState(wanted);
 
   // « Retour » ferme tout le lecteur ; un nouveau chapitre remplace le choix fait dans l'ancien.
   if (!open && reading) setReading(false);
@@ -35,13 +47,46 @@ export function ChapterText({ current, open, transport }: ChapterTextProps) {
     setRange(null);
     setSharing(false);
   }
-  if (shown !== key) setShown(key);
+  if (shown !== key) {
+    setShown(key);
+    setMessage("");
+  }
+  if (!(open && reading) && (choosing || adjusting)) {
+    setChoosing(false);
+    setAdjusting(false);
+  }
+  const verses = typeof text === "string" ? null : text;
+  // Passage demandé depuis la liste des versets surlignés : montré dès que le texte est là.
+  if (wanted !== null && wanted !== arrived && open && verses && catalog.toKey(wanted.ref) === key) {
+    setArrived(wanted);
+    setReading(true);
+    setRange(wanted.range);
+  }
 
   useEffect(() => {
     title.current?.closest("dialog")?.scrollTo(0, 0);
   }, [key]);
 
-  const verses = typeof text === "string" ? null : text;
+  /** Le bouton touché disparaît avec le choix : le focus revient au verset. */
+  const focusVerse = (place: number) => list.current?.querySelectorAll("button")[place]?.focus({ preventScroll: true });
+
+  useEffect(() => {
+    if (arrived === null) return;
+    list.current?.querySelectorAll("button")[arrived.range.from]?.scrollIntoView({ block: "center" });
+    wantedPassage.set(null);
+  }, [arrived]);
+
+  const allMarked = range !== null && Array.from({ length: range.to - range.from + 1 }, (_, index) => range.from + index).every((place) => marked.has(place));
+  const clear = () => {
+    if (range) focusVerse(range.from);
+    setRange(null);
+  };
+  const mark = () => {
+    if (!range || !verses) return;
+    highlight(current, verses, range, !allMarked);
+    setMessage(allMarked ? `${passage} n’est plus surligné.` : `${passage} surligné.`);
+    clear();
+  };
   const passage = range && verses ? passageLabel(current, verses, range) : "";
   const state =
     text === "loading" ? (
@@ -77,28 +122,38 @@ export function ChapterText({ current, open, transport }: ChapterTextProps) {
       )}
 
       <Dialog open={open && reading} onClose={() => setReading(false)} shape="full" label={`Texte de ${label}`} tint={cover.tint}>
-        <div className={styles.reader}>
+        <div className={cx(styles.reader, tone === "sombre" && styles.dark, tone === "clair" && styles.light)} style={{ "--reading": textSize(size) } as CSSProperties}>
           <header className={styles.bar}>
             <IconButton label="Réduire le texte" onClick={() => setReading(false)}>
               <ChevronDownIcon size={28} />
             </IconButton>
-            <h2 ref={title}>{label}</h2>
+            <h2 ref={title}>
+              <button type="button" className={styles.place} aria-haspopup="dialog" onClick={() => setChoosing(true)}>
+                {label}
+                <span className="sr-only">, changer de chapitre</span>
+                <ChevronDownIcon size={18} />
+              </button>
+            </h2>
+            <IconButton label="Réglages de lecture" aria-haspopup="dialog" onClick={() => setAdjusting(true)}>
+              <TextSizeIcon size={26} />
+            </IconButton>
           </header>
           <div className={styles.page}>
             {state}
             {verses && (
               <>
-                <p className={styles.hint}>Touchez un verset pour le partager.</p>
-                <ol className={styles.verses}>
+                <p className={styles.hint}>Touchez un verset pour le surligner ou le partager.</p>
+                <ol ref={list} className={styles.verses}>
                   {verses.map(([number, words], index) => (
                       <li key={`${key}/${number}`}>
                         <button
                           type="button"
-                          className={styles.verse}
+                          className={cx(styles.verse, marked.has(index) && styles.marked)}
                           aria-pressed={range !== null && index >= range.from && index <= range.to}
                           onClick={() => setRange(pickVerse(range, index))}
                         >
                           <span className={styles.number}>{number}</span> {words}
+                          {marked.has(index) && <span className="sr-only">, surligné</span>}
                         </button>
                       </li>
                   ))}
@@ -109,18 +164,27 @@ export function ChapterText({ current, open, transport }: ChapterTextProps) {
           <div className={styles.foot}>
             {range && verses ? (
               <div className={styles.picked}>
-                <Button variant="primary" icon={<ShareIcon />} aria-haspopup="dialog" onClick={() => setSharing(true)}>
-                  Partager {passage}
-                </Button>
-                <IconButton label="Annuler le choix" onClick={() => setRange(null)}>
+                <p>{passage}</p>
+                <IconButton label="Annuler le choix" onClick={clear}>
                   <CloseIcon />
                 </IconButton>
+                <div className={styles.pickedActions}>
+                  <Button onClick={mark}>{allMarked ? "Ne plus surligner" : "Surligner"}</Button>
+                  <Button variant="primary" icon={<ShareIcon />} aria-haspopup="dialog" onClick={() => setSharing(true)}>
+                    Partager<span className="sr-only"> {passage}</span>
+                  </Button>
+                </div>
               </div>
             ) : (
               transport
             )}
           </div>
+          <p className="sr-only" role="status">
+            {message}
+          </p>
         </div>
+        <PassagePicker open={choosing} current={current} onClose={() => setChoosing(false)} />
+        <ReadingSettings open={adjusting} onClose={() => setAdjusting(false)} />
         <ShareCard
           content={sharing && range && verses ? { label: passage, text: passageText(verses, range), cover } : null}
           onClose={() => setSharing(false)}

@@ -43,6 +43,8 @@ export interface Player {
    * `atSeconds` : instant de départ, le début par défaut.
    */
   open(ref: ChapterRef, atSeconds?: number): void;
+  /** Passe à un autre chapitre sans changer lecture ou pause, comme `next`. Sans effet sur le chapitre en cours. */
+  goTo(ref: ChapterRef): void;
   play(): void;
   pause(): void;
   /** Ferme l'écoute : plus de son, ni source, ni minuterie. La position reste, et le titre donné au téléphone aussi. */

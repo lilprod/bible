@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react
 import { useFavorites, usePlayer, useStatuses, useToday } from "../app/hooks";
 import { clearHistory, groupRecents, listeningDays, listeningStats, recents, type ListeningStats, type Recent } from "../app/history";
 import { bookmarks, favoriteBooks } from "../app/kept";
+import { highlights } from "../app/highlights";
 import { finishedBooks, markNewsSeen, RELEASES } from "../app/news";
 import { listenedIn } from "../app/progress";
 import { DOWNLOADS, LIBRARY, LISTEN, PAGES, type PageId } from "../app/routes";
@@ -28,6 +29,7 @@ import {
 import { AppearancePanel } from "./AppearancePanel";
 import { BookmarkSection } from "./Bookmarks";
 import { Daily } from "./Daily";
+import { HighlightSection } from "./Highlights";
 import { InstallOffer } from "./InstallOffer";
 import styles from "./MenuPages.module.css";
 import { useProgress } from "./Progression";
@@ -192,13 +194,14 @@ function Favorites() {
   const downloads = useStatuses();
   const ids = useSyncExternalStore(favoriteBooks.subscribe, favoriteBooks.get);
   const marks = useSyncExternalStore(bookmarks.subscribe, bookmarks.get);
+  const verses = useSyncExternalStore(highlights.subscribe, highlights.get);
   const books = catalog.books.filter((book) => ids.includes(book.id));
   const refs = [...chapters].flatMap((key) => catalog.parseKey(key) ?? []);
-  if (books.length === 0 && refs.length === 0 && marks.length === 0) {
+  if (books.length === 0 && refs.length === 0 && marks.length === 0 && verses.length === 0) {
     return (
       <EmptyState
         title="Aucun favori"
-        text="Touchez Favori sur la page d’un livre, ou l’étoile et le marque-page dans le lecteur, pour les retrouver ici."
+        text="Touchez Favori sur la page d’un livre, l’étoile ou le marque-page dans le lecteur, ou surlignez un verset, pour les retrouver ici."
         action={chooseBook}
       />
     );
@@ -206,6 +209,7 @@ function Favorites() {
   return (
     <>
       <BookmarkSection />
+      <HighlightSection />
       {refs.length > 0 && (
         <Section title="Chapitres favoris">
           <ChapterList
@@ -254,7 +258,7 @@ function Privacy() {
   return (
     <Section title="Confidentialité">
       <div className={styles.prose}>
-        <p>Il n’y a ni compte, ni publicité. Vos favoris, vos notes, votre progression et vos statistiques restent sur cet appareil.</p>
+        <p>Il n’y a ni compte, ni publicité. Vos favoris, vos notes, vos versets surlignés, votre progression et vos statistiques restent sur cet appareil.</p>
         <p>Pour écouter en ligne ou télécharger, l’appareil demande les fichiers à notre hébergeur, qui reçoit son adresse IP, comme tout site web.</p>
         <p>Nous comptons les ouvertures et les installations, avec le pays et le type d’appareil. C’est anonyme et sans cookie. Le comptage ne reçoit jamais ce que vous écoutez.</p>
         <p>Supprimer l’application, ou ses données dans le navigateur, efface tout.</p>
@@ -269,7 +273,7 @@ function Privacy() {
       <ConfirmDialog
         open={asking}
         title="Effacer votre historique ?"
-        text="Vos écoutes récentes et votre temps d’écoute seront effacés. Vos chapitres écoutés, vos favoris et vos livres téléchargés sont gardés."
+        text="Vos écoutes récentes et votre temps d’écoute seront effacés. Vos chapitres écoutés, vos favoris, vos versets surlignés et vos livres téléchargés sont gardés."
         confirmLabel="Effacer"
         onCancel={() => setAsking(false)}
         onConfirm={() => {
@@ -289,7 +293,8 @@ const QUESTIONS: readonly { title: string; text: string }[] = [
   { title: "Installer sur Android ou ordinateur", text: "Ouvrez le menu du navigateur, puis choisissez Installer." },
   { title: "Reprendre où vous étiez", text: "L’accueil propose le dernier chapitre. Récents, dans le menu, garde l’endroit où vous avez arrêté chacun des autres." },
   { title: "Arrêter l’écoute", text: "Dans le grand lecteur, touchez Arrêter. En pause, vous pouvez aussi toucher la croix de la barre de lecture. Votre position est gardée." },
-  { title: "Lire et partager un verset", text: "Dans le grand lecteur, faites défiler jusqu’à Texte, puis agrandissez-le. Touchez un verset, et ceux qui le suivent si vous voulez, puis le bouton de partage." },
+  { title: "Lire, surligner et partager un verset", text: "Dans le grand lecteur, faites défiler jusqu’à Texte, puis agrandissez-le. Touchez un verset, et ceux qui le suivent si vous voulez, puis Surligner ou Partager. Les versets surlignés sont dans le menu, avec vos favoris." },
+  { title: "Agrandir les lettres", text: "Dans le texte agrandi, touchez les deux A, en haut à droite. Vous choisissez la taille et un fond clair ou sombre." },
   { title: "S’endormir en écoutant", text: "Dans le grand lecteur, touchez Minuterie et choisissez une durée, ou la fin du chapitre." },
   { title: "Un livre ne se télécharge pas", text: "Gardez l’application ouverte, vérifiez la connexion et la place restante, puis touchez Réessayer dans Téléchargements." },
 ];

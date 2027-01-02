@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { appCached, expect, fullPlayer, openPlayer, playing, press, test } from "./support/app";
+import { appCached, audio, expect, fullPlayer, openPlayer, playing, press, test } from "./support/app";
 
 declare global {
   interface Window {
@@ -78,4 +78,54 @@ test("texte : lisible sans connexion, même pour un livre non téléchargé", as
     return ((await response.json()) as [number, string][][])[0]?.[0]?.[1];
   });
   expect(found).toMatch(/^Du temps des juges/);
+});
+
+test("surlignage : il reste après réouverture, et ramène au verset", async ({ page }) => {
+  const reader = await readRuth(page);
+  await press(reader.getByRole("button", { name: /^16 / }));
+  await press(reader.getByRole("button", { name: /^17 / }));
+  await press(reader.getByRole("button", { name: "Surligner", exact: true }));
+  await expect(reader.getByRole("button", { name: /^16 / })).toBeFocused();
+  await expect(reader.getByRole("button", { name: /, surligné$/ })).toHaveCount(2);
+  await page.goto("/#favoris");
+  await page.reload();
+  await press(page.getByRole("button", { name: /^Ruth répondit.*Ruth 1:16-17$/ }));
+  await expect(reader.getByRole("button", { name: /^16 / })).toBeInViewport();
+  await expect(reader.getByRole("button", { name: /^16 / })).toHaveAttribute("aria-pressed", "true");
+  await press(reader.getByRole("button", { name: "Ne plus surligner" }));
+  await expect(reader.getByRole("button", { name: /, surligné$/ })).toHaveCount(0);
+  await page.goBack();
+  await expect(page.getByRole("heading", { name: "Aucun favori" })).toBeVisible();
+});
+
+test("réglages de lecture : la taille et le fond se gardent", async ({ page }) => {
+  const reader = await readRuth(page);
+  const verse = reader.getByRole("button", { name: /^1 / });
+  const look = () => verse.evaluate((node) => [getComputedStyle(node).fontSize, getComputedStyle(node).color]);
+  expect(await look()).toEqual(["22px", "rgb(255, 255, 255)"]);
+  await press(reader.getByRole("button", { name: "Réglages de lecture" }));
+  const settings = page.getByRole("dialog", { name: "Réglages de lecture" });
+  await settings.getByRole("radio", { name: "Très grand" }).check();
+  await settings.getByRole("radio", { name: "Clair" }).check();
+  await press(settings.getByRole("button", { name: "Fermer" }));
+  expect(await look()).toEqual(["36px", "rgb(0, 0, 0)"]);
+  await page.reload();
+  await expect(fullPlayer(page)).toBeVisible();
+  await press(fullPlayer(page).getByRole("button", { name: "Agrandir le texte" }));
+  expect(await look()).toEqual(["36px", "rgb(0, 0, 0)"]);
+});
+
+test("choix du chapitre : on change de livre sans quitter le texte, et la pause reste", async ({ page }) => {
+  const reader = await readRuth(page);
+  await press(reader.getByRole("button", { name: "Pause" }));
+  await press(reader.getByRole("button", { name: /^Ruth 1 .*changer de chapitre/ }));
+  const picker = page.getByRole("dialog", { name: "Choisir un chapitre" });
+  await expect(picker.getByRole("button", { name: "Ruth 1", exact: true })).toHaveAttribute("aria-current", "true");
+  await picker.getByRole("combobox", { name: "Livre" }).selectOption("Psaumes");
+  await press(picker.getByRole("button", { name: "Psaumes 23", exact: true }));
+  const psalm = page.getByRole("dialog", { name: "Texte de Psaumes 23" });
+  await expect(psalm.getByRole("button", { name: /L’Éternel est mon berger/ })).toBeVisible();
+  await expect(picker).toBeHidden();
+  await expect(psalm.getByRole("button", { name: "Lire", exact: true })).toBeVisible();
+  expect((await audio(page))?.paused).toBe(true);
 });

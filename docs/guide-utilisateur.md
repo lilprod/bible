@@ -6,7 +6,7 @@ La Bible est lue dans la version Louis Segond 1910. Il n’y a pas de compte à 
 
 ## Ce qu’il faut savoir avant de commencer
 
-- Tout est gardé sur cet appareil : favoris, position, marque-pages, plan d’écoute et livres téléchargés.
+- Tout est gardé sur cet appareil : favoris, position, marque-pages, versets surlignés, plan d’écoute et livres téléchargés.
 - Rien n’est synchronisé entre appareils. Un livre téléchargé sur votre téléphone n’est pas sur votre ordinateur, et le contraire est vrai aussi.
 - Pour écouter en ligne, il faut une connexion. Pour écouter sans connexion, il faut d’abord télécharger le livre.
 
@@ -65,7 +65,7 @@ Une image avec un rond blanc lance un chapitre. Une image sans rond ouvre un liv
 
 Pendant la lecture :
 
-- **Texte**, plus bas, montre le chapitre écouté (voir « Lire et partager un verset »).
+- **Texte**, plus bas, montre le chapitre écouté (voir « Lire, surligner et partager un verset »).
 - **Lire** et **Pause** lancent ou arrêtent l’écoute.
 - **Reculer de 15 secondes** et **Avancer de 15 secondes** sautent un peu.
 - **Chapitre précédent** et **Chapitre suivant** changent de chapitre.
@@ -84,15 +84,21 @@ Pour quitter l’application elle-même, fermez-la comme les autres applications
 
 Pour ouvrir le lecteur en grand, touchez la barre du lecteur réduit, en bas de l’écran. En bas du grand lecteur, « À propos de ce livre » présente le livre et l’œuvre affichée. L’application garde votre position. Quand vous revenez, vous reprenez là où vous étiez.
 
-## Lire et partager un verset
+## Lire, surligner et partager un verset
 
 1. Dans le grand lecteur, faites défiler jusqu’à **Texte**.
 2. Touchez **Lire tout le chapitre**, ou le bouton **Agrandir le texte**. Les commandes de lecture restent en bas.
 3. Touchez un verset. Pour en prendre plusieurs, touchez aussi le suivant ou le précédent.
-4. Touchez **Partager**, avec la référence du passage.
-5. Choisissez **Tableau** ou **Couleur**, puis **Partager l’image** : le téléphone propose WhatsApp, Messages et vos autres applications. Sur certains ordinateurs, le bouton est **Enregistrer l’image**.
+4. Touchez **Surligner** ou **Partager**.
+5. Pour une image à envoyer, choisissez **Tableau** ou **Couleur**, puis **Partager l’image** : le téléphone propose WhatsApp, Messages et vos autres applications. Sur certains ordinateurs, le bouton est **Enregistrer l’image**.
 
 **Copier le texte** copie le passage avec sa référence.
+
+**Versets surlignés.** Ils prennent la couleur du repère. Retrouvez-les dans le menu, **Favoris et marque-pages** : toucher un passage ouvre son chapitre. Pour l’effacer, touchez le verset, puis **Ne plus surligner**.
+
+**Changer de chapitre.** Touchez le nom du chapitre, en haut du texte, puis choisissez un livre et un chapitre. Si la lecture est en cours, elle continue avec ce chapitre. En pause, elle reste en pause.
+
+**Taille et fond.** Touchez les deux A, en haut à droite. Il y a quatre tailles et trois fonds : Couleur, Sombre ou Clair. Le choix est gardé.
 
 Le texte se lit sans connexion, même si le livre n’est pas téléchargé. Il ne défile pas avec la voix.
 

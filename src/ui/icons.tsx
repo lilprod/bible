@@ -157,6 +157,12 @@ export const ShareIcon = (p: IconProps) => (
     <path d="M12 15V4M8 7.5 12 4l4 3.5M7 11H5.5v9h13v-9H17" />
   </Stroke>
 );
+/** Petit et grand A : réglages du texte. */
+export const TextSizeIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M2.5 18 6 9.5 9.5 18M3.7 15.2h4.6M11.5 18l5-12.5 5 12.5M13.2 13.8h6.6" />
+  </Stroke>
+);
 export const ExpandIcon = (p: IconProps) => (
   <Stroke {...p}>
     <path d="M14 4.5h5.5V10M19 5l-5.5 5.5M10 19.5H4.5V14M5 19l5.5-5.5" />
