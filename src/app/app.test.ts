@@ -26,13 +26,13 @@ const plain = (text: string) => text.replace(/\u00a0/g, " ");
 
 describe("adresses", () => {
   it("lit les noms français et les livres", () => {
-    for (const hash of ["#ecouter", "#recherche", "#groupe/1", "#groupe/8", "#bibliotheque", "#telechargements", "#livre/43", "#recents", "#statistiques", "#actualites", "#favoris", "#preferences", "#aide"]) {
+    for (const hash of ["#ecouter", "#recherche", "#groupe/1", "#groupe/8", "#theme/paix", "#bibliotheque", "#telechargements", "#livre/43", "#recents", "#statistiques", "#actualites", "#favoris", "#preferences", "#aide"]) {
       expect(routeHash(parseRoute(hash))).toBe(hash);
     }
   });
 
   it("mène à Écouter pour toute adresse inconnue", () => {
-    for (const hash of ["", "#", "#contenu", "#groupe/0", "#groupe/9", "#livre/0", "#livre/67", "#livre/08", "#livre/8/1", "#43/3"]) {
+    for (const hash of ["", "#", "#contenu", "#groupe/0", "#groupe/9", "#theme/", "#theme/inconnu", "#livre/0", "#livre/67", "#livre/08", "#livre/8/1", "#43/3"]) {
       expect(parseRoute(hash)).toEqual({ screen: "listen" });
     }
   });

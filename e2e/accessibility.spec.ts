@@ -98,6 +98,10 @@ const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<
     await press(page.getByRole("button", { name: "Prophètes" }));
     await expect(page.getByRole("heading", { name: "Prophètes", level: 1 })).toBeVisible();
     await check(page, "groupe de livres");
+    await press(tab(page, "Recherche"));
+    await press(page.getByRole("button", { name: "Inquiétude" }));
+    await expect(page.getByRole("heading", { name: "Inquiétude", level: 1 })).toBeVisible();
+    await check(page, "versets d'un thème");
     await press(tab(page, "Accueil"));
     await press(page.getByRole("button", { name: "Nouveau Testament", exact: true }));
     await expect(page.getByRole("heading", { name: "Lettres de Paul" })).toBeVisible();
@@ -148,10 +152,10 @@ const TOURS: Record<string, (page: Page, mp3: Mp3Host, check: Check) => Promise<
     await expect(page.getByRole("heading", { name: "Livres favoris" })).toBeVisible();
     await check(page, "bibliothèque avec favoris et progression");
     await press(tab(page, "Recherche"));
-    await page.getByRole("searchbox", { name: "Un livre, un chapitre, un récit" }).fill("noe");
+    await page.getByRole("searchbox", { name: "Livre, chapitre, récit, thème" }).fill("noe");
     await expect(page.getByRole("heading", { name: "Récits" })).toBeVisible();
     await check(page, "recherche d’un récit");
-    await page.getByRole("searchbox", { name: "Un livre, un chapitre, un récit" }).fill("jean 3");
+    await page.getByRole("searchbox", { name: "Livre, chapitre, récit, thème" }).fill("jean 3");
     await expect(page.getByRole("heading", { name: "Livres", exact: true })).toBeVisible();
     await check(page, "recherche");
     await press(tab(page, "Accueil"));

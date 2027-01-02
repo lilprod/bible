@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { catalog, STORIES } from "../data";
-import { searchBooks, searchStories } from "./search";
+import { catalog, STORIES, THEMES } from "../data";
+import { searchBooks, searchStories, searchThemes } from "./search";
 
 const books = (query: string) => searchBooks(catalog.books, query)?.books.map((book) => book.name);
 const chapters = (query: string) => searchBooks(catalog.books, query)?.chapters.map((ref) => catalog.label(ref));
@@ -47,5 +47,14 @@ describe("recherche d'un récit", () => {
   it("attend deux lettres et ne cherche pas au milieu des mots", () => {
     expect(stories("n")).toEqual([]);
     expect(stories("maritain")).toEqual([]);
+  });
+});
+
+describe("thèmes de versets", () => {
+  const names = (query: string) => searchThemes(THEMES, query).map(({ name }) => name);
+  it("les trouve sans accent, dès deux lettres", () => {
+    expect(names("inquietude")).toEqual(["Inquiétude"]);
+    expect(names("pa")).toEqual(["Paix", "Pardon"]);
+    expect(names("p")).toEqual([]);
   });
 });

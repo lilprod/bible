@@ -31,6 +31,7 @@ import { kept, type HomeFilter } from "./filters";
 import { Daily } from "./Daily";
 import { InstallOffer } from "./InstallOffer";
 import { MenuButton } from "./MainMenu";
+import { VerseOfDay } from "./Passages";
 import { PlanSection } from "./PlanSection";
 import styles from "./screens.module.css";
 
@@ -110,6 +111,7 @@ function Lists() {
 function Everything({ started }: { started: boolean }) {
   return (
     <>
+      <VerseOfDay />
       <PlanSection />
       <Daily />
       <Section title="Grands récits">

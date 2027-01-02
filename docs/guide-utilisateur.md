@@ -44,8 +44,8 @@ Si vous ne voulez pas installer l’application, touchez « Non merci ». Le cho
 
 L’application a quatre onglets, en bas de l’écran :
 
-- **Accueil** : le chapitre en cours, vos livres récents, le plan d’écoute, le chapitre du jour et des récits à écouter. En haut, des filtres montrent l’Ancien Testament, le Nouveau Testament ou les livres sur l’appareil. Plus bas : favoris et marque-pages.
-- **Recherche** : écrivez un livre, un chapitre ou un récit. « jean 3 » propose ce chapitre, « noé » propose le déluge. Sans rien écrire, touchez une carte pour voir un groupe de livres.
+- **Accueil** : le chapitre en cours, vos livres récents, le verset du jour, le plan d’écoute, le chapitre du jour et des récits à écouter. En haut, des filtres montrent l’Ancien Testament, le Nouveau Testament ou les livres sur l’appareil. Plus bas : favoris et marque-pages.
+- **Recherche** : écrivez un livre, un chapitre, un récit ou un thème. « jean 3 » propose ce chapitre, « noé » propose le déluge, « paix » propose des versets. Sans rien écrire, touchez un thème pour lire ses versets, ou une carte pour voir un groupe de livres. Sous chaque verset, **Écouter** lance le chapitre et **Partager** en fait une image. Toucher le verset l’ouvre dans son chapitre.
 - **Bibliothèque** : les 66 livres en liste, avec les mêmes filtres et vos livres favoris. Touchez un livre pour voir ses chapitres.
 - **Téléchargements** : les livres enregistrés sur cet appareil.
 
@@ -54,7 +54,7 @@ Le bouton à trois traits, en haut à gauche des onglets, ouvre le **menu** :
 - **Stats d’écoute** : votre temps d’écoute des 7 derniers jours et au total, les chapitres et les livres écoutés. Le temps se compte à partir de la version qui a apporté le menu.
 - **Récents** : les derniers chapitres lancés, avec l’endroit où reprendre chacun.
 - **Favoris et marque-pages** : tout ce que vous avez gardé, au même endroit.
-- **Fil d’actualités** : le chapitre du jour, les livres que vous avez terminés et les nouveautés de l’application. Un point jaune signale une nouveauté.
+- **Fil d’actualités** : le verset et le chapitre du jour, les livres que vous avez terminés et les nouveautés de l’application. Un point jaune signale une nouveauté.
 - **Préférences et confidentialité** : couleurs, vitesse, enchaînement des chapitres, et de quoi effacer votre historique d’écoute.
 - **Aide et à propos** : réponses courtes, origine des enregistrements et des images, auteur de l’application.
 - **Partager l’application** : envoie le lien de la page de présentation.

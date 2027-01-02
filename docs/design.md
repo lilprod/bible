@@ -13,8 +13,8 @@
 
 Quatre onglets, inspirés des applications de musique.
 
-- **Accueil** : filtres, reprise, six accès rapides, plan, chapitre du jour, puis des rangées d'images qui défilent de côté.
-- **Recherche** : un champ (livre, chapitre ou récit) et huit cartes de couleur, une par groupe de livres.
+- **Accueil** : filtres, reprise, six accès rapides, verset du jour, plan, chapitre du jour, puis des rangées d'images qui défilent de côté.
+- **Recherche** : un champ (livre, chapitre, récit ou thème), douze thèmes de versets et huit cartes de couleur, une par groupe de livres.
 - **Bibliothèque** : les 66 livres en liste, avec les mêmes filtres.
 - **Téléchargements**.
 

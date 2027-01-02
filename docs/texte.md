@@ -20,6 +20,12 @@ Le script signale tout numéro qui ne suit pas le précédent. Il en reste douze
 2. Lancez `node scripts/import-text.mjs <dossier>`, où le dossier contient `01`, `02`… `66`.
 3. Lancez `npm test` : les tests vérifient que tous les chapitres sont là, et quelques versets connus.
 
+## Verset du jour et thèmes
+
+Les versets sont choisis dans `src/data/themes.ts`, avec les numéros de la Segond. Après un changement, lancez `node scripts/build-passages.mjs` : il reprend leur texte dans `public/texte` et l’écrit dans `src/data/passages.json`. Les tests vérifient que les deux sont identiques.
+
+Le verset du jour vient des mêmes listes, sans les plus longs. Il est choisi sur l’appareil d’après la date : tout le monde voit le même.
+
 ## Cartes à partager
 
 `src/app/verseCard.ts` dessine l’image sur l’appareil (1080 × 1350). Un long passage réduit les lettres, puis allonge l’image : rien n’est jamais coupé. Aucun verset n’est envoyé à un serveur.

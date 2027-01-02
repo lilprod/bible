@@ -93,7 +93,7 @@ test("téléphone couché : toutes les commandes du lecteur sont visibles", asyn
 
 test("recherche : « jean 3 » se lance d'un geste, et un livre s'ouvre", async ({ page }) => {
   await page.goto("/#recherche");
-  const field = page.getByRole("searchbox", { name: "Un livre, un chapitre, un récit" });
+  const field = page.getByRole("searchbox", { name: "Livre, chapitre, récit, thème" });
   await field.fill("jean 3");
   await expect(page.getByRole("status").filter({ hasText: "4 livres" })).toBeVisible();
   await press(page.getByRole("button", { name: /^Jean 3 .*Écouter$/ }));

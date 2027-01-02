@@ -1,4 +1,4 @@
-import type { Story } from "../data";
+import type { Story, Theme } from "../data";
 import type { Book, ChapterRef } from "../types";
 
 /** Sans accents ni majuscules, un espace entre nombre et lettres : « 1Jn » et « 1 jn » se valent. */
@@ -43,4 +43,10 @@ export function searchStories(stories: readonly Story[], query: string): readonl
   const text = normalize(query);
   if (text.length < 2) return [];
   return stories.filter(({ title }) => ` ${normalize(title)}`.includes(` ${text}`));
+}
+
+/** Thèmes de versets, cherchés comme les récits : « inquietude » trouve Inquiétude. */
+export function searchThemes(themes: readonly Theme[], query: string): readonly Theme[] {
+  const text = normalize(query);
+  return text.length < 2 ? [] : themes.filter(({ name }) => normalize(name).startsWith(text));
 }

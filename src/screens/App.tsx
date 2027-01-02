@@ -14,6 +14,7 @@ import { MainMenu } from "./MainMenu";
 import { MenuPage } from "./MenuPages";
 import { FullPlayerPanel, PlayerDock, useBarShown, useShownError } from "./PlayerViews";
 import { SearchScreen, SectionScreen } from "./SearchScreen";
+import { ThemeScreen } from "./Passages";
 import styles from "./screens.module.css";
 import { UpdateNotice } from "./UpdateNotice";
 
@@ -26,7 +27,7 @@ const goToTab = (tab: Tab) => {
 /** Onglet allumé. Les écrans du menu dépendent de l'accueil. */
 function tabOf({ screen }: Route): Tab {
   if (screen === "book") return "library";
-  if (screen === "section") return "search";
+  if (screen === "section" || screen === "theme") return "search";
   return screen === "search" || screen === "library" || screen === "downloads" ? screen : "listen";
 }
 
@@ -44,6 +45,8 @@ const Screen = memo(function Screen({ route }: { route: Route }) {
       return <SearchScreen />;
     case "section":
       return <SectionScreen id={route.section} />;
+    case "theme":
+      return <ThemeScreen key={route.theme} id={route.theme} />;
     case "library":
       return <LibraryScreen />;
     case "downloads":

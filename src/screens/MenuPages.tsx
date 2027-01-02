@@ -29,6 +29,7 @@ import {
 import { AppearancePanel } from "./AppearancePanel";
 import { BookmarkSection } from "./Bookmarks";
 import { Daily } from "./Daily";
+import { VerseOfDay } from "./Passages";
 import { HighlightSection } from "./Highlights";
 import { InstallOffer } from "./InstallOffer";
 import styles from "./MenuPages.module.css";
@@ -171,6 +172,7 @@ function News() {
   const items = [...finishedBooks(heard), ...RELEASES].sort((a, b) => b.date.getTime() - a.date.getTime());
   return (
     <>
+      <VerseOfDay />
       <Daily />
       <Section title="Dernières nouvelles">
         <ul className={styles.feed}>

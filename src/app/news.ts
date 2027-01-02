@@ -14,6 +14,12 @@ export interface NewsItem {
 /** De la plus récente à la plus ancienne. Ajouter une entrée en tête signale la nouveauté dans le menu. */
 export const RELEASES: readonly NewsItem[] = [
   {
+    id: "versets",
+    date: new Date(2027, 0, 2),
+    title: "Un verset chaque jour",
+    text: "L’accueil propose un verset par jour. Dans Recherche, des versets sont réunis par thème : amour, paix, force, pardon…",
+  },
+  {
     id: "texte",
     date: new Date(2027, 0, 2),
     title: "Le texte, à lire et à partager",

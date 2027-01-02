@@ -2,13 +2,14 @@ import { useState } from "react";
 import { useOnline, usePlayer, useStatuses } from "../app/hooks";
 import { listenedIn } from "../app/progress";
 import { SEARCH } from "../app/routes";
-import { searchBooks, searchStories } from "../app/search";
+import { searchBooks, searchStories, searchThemes } from "../app/search";
 import { hasStarted, navigation, playChapter } from "../app/services";
-import { bookCover, catalog, SECTIONS, STORIES } from "../data";
+import { bookCover, catalog, SECTIONS, STORIES, THEMES } from "../data";
 import type { Book, ChapterRef } from "../types";
 import { Backdrop, BookList, Button, CardGrid, Categories, ChapterList, ChevronLeftIcon, downloadOf, PageTitle, plural, SearchField, Section, summarizeBook } from "../ui";
 import { openBook, storyCard } from "./cards";
 import { kept } from "./filters";
+import { ThemeList } from "./Passages";
 import { useProgress } from "./Progression";
 import { MenuButton } from "./MainMenu";
 import styles from "./screens.module.css";
@@ -29,7 +30,8 @@ function Results({ query }: { query: string }) {
   if (result === null) return null;
   const { books, chapters } = result;
   const stories = searchStories(STORIES, query);
-  const found = [books.length > 0 && plural(books.length, "livre"), stories.length > 0 && plural(stories.length, "récit")].filter(Boolean).join(" et ");
+  const themes = searchThemes(THEMES, query);
+  const found = new Intl.ListFormat("fr").format([books.length > 0 && plural(books.length, "livre"), stories.length > 0 && plural(stories.length, "récit"), themes.length > 0 && plural(themes.length, "thème")].filter((part) => part !== false));
   const item = (ref: ChapterRef) => ({
     ref,
     label: catalog.label(ref),
@@ -39,8 +41,13 @@ function Results({ query }: { query: string }) {
   return (
     <>
       <p className={styles.found} role="status">
-        {found === "" ? `Rien ne correspond à « ${query.trim()} ». Essayez le nom d’un livre ou d’un personnage.` : `${found} pour « ${query.trim()} »`}
+        {found === "" ? `Rien ne correspond à « ${query.trim()} ». Essayez le nom d’un livre, d’un personnage ou d’un thème.` : `${found} pour « ${query.trim()} »`}
       </p>
+      {themes.length > 0 && (
+        <Section title="Versets par thème">
+          <ThemeList themes={themes} />
+        </Section>
+      )}
       {chapters.length > 0 && (
         <Section title="Écouter">
           <ChapterList items={chapters.map(item)} onPlay={playChapter} />
@@ -66,7 +73,7 @@ export function SearchScreen() {
     <>
       <PageTitle before={<MenuButton />}>Recherche</PageTitle>
       <SearchField
-        label="Un livre, un chapitre, un récit"
+        label="Livre, chapitre, récit, thème"
         value={query}
         onChange={(value) => {
           kept.query = value;
@@ -76,17 +83,22 @@ export function SearchScreen() {
       {query.trim() !== "" ? (
         <Results query={query} />
       ) : (
-        <Section title="Parcourir la Bible">
-          <Categories
-            items={SECTIONS.map(({ id, name, color, cover }) => ({
-              key: id,
-              name,
-              color,
-              cover: bookCover(Number(cover)),
-              onSelect: () => navigation.go({ screen: "section", section: id }),
-            }))}
-          />
-        </Section>
+        <>
+          <Section title="Versets par thème">
+            <ThemeList themes={THEMES} />
+          </Section>
+          <Section title="Parcourir la Bible">
+            <Categories
+              items={SECTIONS.map(({ id, name, color, cover }) => ({
+                key: id,
+                name,
+                color,
+                cover: bookCover(Number(cover)),
+                onSelect: () => navigation.go({ screen: "section", section: id }),
+              }))}
+            />
+          </Section>
+        </>
       )}
     </>
   );

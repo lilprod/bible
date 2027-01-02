@@ -7,6 +7,7 @@ Application web installable (PWA) pour écouter la Bible en français, version L
 - Écouter chapitre par chapitre, avec reprise là où l’on s’était arrêté.
 - Télécharger un livre, ou toute la Bible, pour l’écouter sans connexion.
 - Favoris (chapitres et livres), marque-pages avec note, versets surlignés.
+- Verset du jour, et versets réunis par thème.
 - Plan d’écoute : une portion par jour, avec suivi de l’avancement.
 - Vitesse de lecture, minuterie, enchaînement automatique, thème clair ou sombre.
 - Installation sur l’écran d’accueil d’un téléphone, d’une tablette ou d’un ordinateur.

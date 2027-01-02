@@ -5,7 +5,7 @@ import { Section } from "../ui";
 import styles from "./Highlights.module.css";
 
 /** Ouvre le chapitre au bon endroit, le passage déjà choisi : on peut l'écouter, le partager ou l'effacer. */
-function show({ ref, range }: HighlightedPassage): void {
+export function showPassage({ ref, range }: Pick<HighlightedPassage, "ref" | "range">): void {
   player.goTo(ref);
   wantedPassage.set({ ref, range });
   navigation.openPlayer();
@@ -19,7 +19,7 @@ export function HighlightSection() {
       <ul className={styles.list}>
         {highlightedPassages(all).map((passage) => (
           <li key={passage.id}>
-            <button type="button" onClick={() => show(passage)}>
+            <button type="button" onClick={() => showPassage(passage)}>
               <span className={styles.text}>{passage.text}</span>
               <span className={styles.place}>{passage.label}</span>
             </button>

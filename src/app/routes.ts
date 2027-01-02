@@ -1,4 +1,4 @@
-import { catalog, SECTIONS } from "../data";
+import { catalog, SECTIONS, themeById } from "../data";
 import type { BookId } from "../types";
 
 /** Écrans ouverts depuis le menu. */
@@ -21,6 +21,8 @@ export type Route =
   | { readonly screen: "downloads" }
   /** Groupe de livres, numéroté dans l'ordre de `SECTIONS`. */
   | { readonly screen: "section"; readonly section: number }
+  /** Versets réunis par thème. */
+  | { readonly screen: "theme"; readonly theme: string }
   | { readonly screen: "book"; readonly book: BookId };
 
 export const LISTEN: Route = { screen: "listen" };
@@ -39,6 +41,8 @@ export function parseRoute(hash: string): Route {
   if (page) return { screen: page };
   const section = /^#groupe\/([1-9])$/.exec(hash);
   if (section && SECTIONS[Number(section[1]) - 1]) return { screen: "section", section: Number(section[1]) };
+  const theme = /^#theme\/([a-z]+)$/.exec(hash)?.[1];
+  if (theme !== undefined && themeById(theme)) return { screen: "theme", theme };
   const book = /^#livre\/([1-9]\d?)$/.exec(hash);
   if (book && catalog.book(Number(book[1]))) return { screen: "book", book: Number(book[1]) };
   return LISTEN;
@@ -56,6 +60,8 @@ export function routeHash(route: Route): string {
       return "#telechargements";
     case "section":
       return `#groupe/${route.section}`;
+    case "theme":
+      return `#theme/${route.theme}`;
     case "book":
       return `#livre/${route.book}`;
     default:
@@ -75,6 +81,8 @@ function routeName(route: Route): string {
       return "Téléchargements";
     case "section":
       return SECTIONS[route.section - 1]?.name ?? "Livres";
+    case "theme":
+      return themeById(route.theme)?.name ?? "Versets";
     case "book":
       return catalog.book(route.book)?.name ?? "Livre";
     default:
