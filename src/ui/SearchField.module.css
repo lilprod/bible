@@ -1,0 +1,43 @@
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search > svg {
+  position: absolute;
+  inset-inline-start: var(--s4);
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  min-height: 3.5rem;
+  padding-inline: 3.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  background: var(--bg);
+  font-size: var(--text-m);
+  appearance: none;
+}
+
+.search input::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search button {
+  position: absolute;
+  inset-inline-end: 0.25rem;
+}
+
+@media (min-width: 56rem) {
+  .search {
+    max-width: 28rem;
+  }
+}

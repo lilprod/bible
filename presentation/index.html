@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bible audio : écouter la Bible en français, même sans réseau</title>
+    <meta
+      name="description"
+      content="Les 66 livres de la Bible lus en français, version Louis Segond 1910. Écoutez en ligne, ou téléchargez un livre pour l’écouter sans réseau. Gratuit, sans compte et sans publicité."
+    />
+    <meta name="theme-color" content="#121212" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Bible audio" />
+    <meta property="og:description" content="La Bible à écouter en français, même sans réseau." />
+    <!-- Les réseaux sociaux exigent une adresse complète : à changer avec le nom de domaine (docs/deploiement.md). -->
+    <meta property="og:url" content="https://bible-audio-jet.vercel.app/presentation/" />
+    <meta property="og:image" content="https://bible-audio-jet.vercel.app/presentation/partage.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/src/landing/landing.css" />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="bar">
+      <div class="top">
+        <button class="toggle" id="menu" type="button" aria-expanded="false" aria-controls="sommaire" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+        </button>
+        <p class="brand"><img src="/favicon.svg" width="32" height="32" alt="" /><span>Bible audio</span></p>
+        <nav class="links" id="sommaire" aria-label="Sommaire">
+          <a href="#recits">Récits</a>
+          <a href="#installer">Installer</a>
+          <a href="#savoir">Questions</a>
+          <a href="#auteur">Contact</a>
+        </nav>
+        <a class="open" href="/">Ouvrir l’application</a>
+      </div>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+      <section class="hero">
+        <div class="pitch">
+          <h1><span>La Bible à&nbsp;écouter,</span> <span>même sans réseau</span></h1>
+          <div class="lead">
+            <p>Les 66 livres lus en français, dans la version Louis Segond 1910. Gratuit, sans compte et sans publicité.</p>
+            <a class="button" href="/">Ouvrir l’application</a>
+          </div>
+        </div>
+
+        <div class="shelf" id="frise">
+          <picture>
+            <source media="(max-width: 40rem)" srcset="/presentation/frise-etroite.webp" width="1188" height="400" />
+            <img class="spines" src="/presentation/frise-large.webp" width="2904" height="480" alt="" fetchpriority="high" />
+          </picture>
+          <img class="opened" id="tableau" src="/images/1-m.webp" width="480" height="480" alt="" />
+          <input id="livre" type="range" min="1" max="66" value="1" step="1" aria-label="Livre de la Bible" aria-valuetext="Genèse, livre 1 sur 66" />
+        </div>
+
+        <div class="listen">
+          <button class="play" id="ecouter" type="button" aria-label="Écouter Genèse 1">
+            <svg class="is-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.2c0-1 1.1-1.6 1.9-1.1l10.6 6.8c.8.5.8 1.7 0 2.2L8.9 19.9c-.8.5-1.9-.1-1.9-1.1z" /></svg>
+            <svg class="is-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4.25" height="16" rx="1.25" /><rect x="13.75" y="4" width="4.25" height="16" rx="1.25" /></svg>
+          </button>
+          <div class="now">
+            <h2 id="nom">Genèse</h2>
+            <p id="detail">50 chapitres</p>
+          </div>
+          <p class="about" id="sujet">La création, le déluge, puis l’histoire d’Abraham, d’Isaac, de Jacob et de Joseph.</p>
+          <p class="hint" id="aide">Glissez sur les tableaux, de la Genèse à l’Apocalypse, et écoutez le début de chaque livre.</p>
+          <p class="status" id="etat" role="status"></p>
+        </div>
+      </section>
+
+      <section class="offline">
+        <div class="text">
+          <h2>Téléchargez un livre, coupez le réseau, écoutez</h2>
+          <p>Dans l’avion, en voyage ou sans forfait, un livre téléchargé s’écoute en entier. Si la connexion tombe pendant le téléchargement, il reprend au chapitre où il s’était arrêté.</p>
+          <table>
+            <caption>Place et temps d’écoute</caption>
+            <thead>
+              <tr><th scope="col">Livre</th><th scope="col">Place</th><th scope="col">Écoute</th></tr>
+            </thead>
+            <tbody id="tailles">
+              <tr data-livre="8"><th scope="row">Ruth</th><td>7&nbsp;Mo</td><td>15&nbsp;min</td></tr>
+              <tr data-livre="43"><th scope="row">Jean</th><td>19,8&nbsp;Mo</td><td>1&nbsp;h&nbsp;50</td></tr>
+              <tr data-livre="19"><th scope="row">Psaumes</th><td>90,7&nbsp;Mo</td><td>4&nbsp;h&nbsp;15</td></tr>
+              <tr data-livre="tout"><th scope="row">Toute la Bible</th><td>1,52&nbsp;Go</td><td>80&nbsp;h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <img class="screen" src="/presentation/telechargements.webp" width="780" height="1600" loading="lazy" alt="L’écran Téléchargements : Ruth et Marc sont sur l’appareil, avec la place qu’ils prennent." />
+      </section>
+
+      <section class="habit">
+        <div class="screens">
+          <img class="screen" src="/presentation/accueil.webp" width="780" height="1600" loading="lazy" alt="L’écran Accueil propose de reprendre Jean 4 et donne accès aux derniers livres." />
+          <img class="screen" src="/presentation/lecteur.webp" width="780" height="1600" loading="lazy" alt="Le lecteur affiche un tableau de Jésus et la Samaritaine au puits, et les commandes d’écoute." />
+        </div>
+        <div class="text">
+          <h2>Faite pour écouter un peu chaque jour</h2>
+          <dl>
+            <div><dt>Reprendre</dt><dd>L’application garde votre place, à la seconde près.</dd></div>
+            <div><dt>Écran verrouillé</dt><dd>La lecture continue, et les chapitres s’enchaînent.</dd></div>
+            <div><dt>Plan d’écoute</dt><dd>La Bible en un an, les Évangiles ou les Psaumes en 30 jours. Un jour manqué ne crée pas de retard.</dd></div>
+            <div><dt>Minuterie</dt><dd>Le son s’arrête après 15 minutes, 1 heure, ou à la fin du chapitre.</dd></div>
+            <div><dt>Marque-pages</dt><dd>Marquez un passage et ajoutez une note pour y revenir.</dd></div>
+            <div><dt>Vitesse</dt><dd>De 0,8 à 2 fois la vitesse normale.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="stories" aria-labelledby="recits">
+        <h2 id="recits">Des récits pour commencer</h2>
+        <ul>
+          <li><a href="/#livre/1"><img src="/images/1-7-m.webp" width="480" height="480" loading="lazy" alt="" /><span>Noé et le déluge</span> <small>Genèse 7</small></a></li>
+          <li><a href="/#livre/2"><img src="/images/2-2-m.webp" width="480" height="480" loading="lazy" alt="" /><span>Moïse sauvé des eaux</span> <small>Exode 2</small></a></li>
+          <li><a href="/#livre/32"><img src="/images/32-m.webp" width="480" height="480" loading="lazy" alt="" /><span>Jonas et le grand poisson</span> <small>Jonas 1</small></a></li>
+          <li><a href="/#livre/42"><img src="/images/59-m.webp" width="480" height="480" loading="lazy" alt="" /><span>Le bon Samaritain</span> <small>Luc 10</small></a></li>
+          <li><a href="/#livre/43"><img src="/images/43-m.webp" width="480" height="480" loading="lazy" alt="" /><span>La Samaritaine au puits</span> <small>Jean 4</small></a></li>
+          <li><a href="/#livre/44"><img src="/images/44-m.webp" width="480" height="480" loading="lazy" alt="" /><span>La Pentecôte</span> <small>Actes 2</small></a></li>
+        </ul>
+      </section>
+
+      <section class="install" aria-labelledby="installer">
+        <h2 id="installer">Installez-la sans passer par un magasin d’applications</h2>
+        <div class="ways">
+          <div>
+            <h3>iPhone et iPad</h3>
+            <ol>
+              <li>Ouvrez l’application dans Safari.</li>
+              <li>Touchez Partager, puis «&nbsp;Sur l’écran d’accueil&nbsp;».</li>
+              <li>Touchez «&nbsp;Ajouter&nbsp;».</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Android</h3>
+            <ol>
+              <li>Ouvrez l’application dans Chrome.</li>
+              <li>Touchez «&nbsp;Installer&nbsp;». Sinon, ouvrez le menu du navigateur.</li>
+              <li>Confirmez «&nbsp;Installer&nbsp;».</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Ordinateur</h3>
+            <ol>
+              <li>Ouvrez l’application dans Chrome ou Edge.</li>
+              <li>Cliquez sur «&nbsp;Installer&nbsp;».</li>
+              <li>Confirmez «&nbsp;Installer&nbsp;».</li>
+            </ol>
+            <p>Sur Mac, avec Safari&nbsp;: menu Fichier, puis «&nbsp;Ajouter au Dock&nbsp;».</p>
+          </div>
+        </div>
+        <p class="note">Sur iPhone, installez l’application avant de télécharger un livre&nbsp;: ce qui est dans Safari n’y est pas repris.</p>
+      </section>
+
+      <section class="questions" aria-labelledby="savoir">
+        <h2 id="savoir">Bon à savoir</h2>
+        <dl>
+          <div><dt>Est-ce vraiment gratuit&nbsp;?</dt><dd>Oui. Il n’y a ni achat, ni abonnement, ni publicité.</dd></div>
+          <div><dt>Faut-il créer un compte&nbsp;?</dt><dd>Non. Votre place, vos notes et vos livres restent sur votre appareil. Ils ne passent donc pas d’un appareil à l’autre.</dd></div>
+          <div><dt>Mes écoutes sont-elles suivies&nbsp;?</dt><dd>Non. Nous comptons seulement les visites et les installations, avec le pays et le type d’appareil, sans cookie.</dd></div>
+          <div><dt>Peut-on lire le texte&nbsp;?</dt><dd>Oui. Le texte du chapitre écouté s’affiche dans le lecteur, même sans connexion. Vous pouvez aussi partager un verset en image.</dd></div>
+          <div><dt>D’où viennent les voix, le texte et les images&nbsp;?</dt><dd>Les enregistrements et le texte viennent de <a href="https://www.wordproject.org/bibles/audio/07_french/index.htm">WordProject</a>. Les tableaux appartiennent au domaine public et viennent du Metropolitan Museum of Art.</dd></div>
+        </dl>
+      </section>
+
+      <section class="author" aria-labelledby="auteur">
+        <h2 id="auteur">Développé par</h2>
+        <p>Prodige KOSSIGAN</p>
+        <dl>
+          <div><dt>Site web</dt><dd><a href="https://prodige-kossigan.netlify.app" target="_blank" rel="noreferrer">prodige-kossigan.netlify.app</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/22879795555" target="_blank" rel="noreferrer">+228&nbsp;79&nbsp;79&nbsp;55&nbsp;55</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:kkossigan93@gmail.com">kkossigan93@gmail.com</a></dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="end">
+      <p>«&nbsp;Au commencement, Dieu créa les cieux et la terre.&nbsp;»</p>
+      <a class="button" href="/">Ouvrir l’application</a>
+    </footer>
+    <script type="module" src="/src/landing/main.ts"></script>
+  </body>
+</html>

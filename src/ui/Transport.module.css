@@ -1,0 +1,95 @@
+.transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
+}
+
+.large {
+  /* Texte très agrandi : les boutons passent à la ligne plutôt que de sortir. */
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.skip {
+  display: inline-flex;
+  align-items: baseline;
+  align-content: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.15em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.back::before {
+  content: "−";
+}
+
+.forward::before {
+  content: "+";
+}
+
+.unit::before {
+  content: "s";
+}
+
+.skip small {
+  font-size: var(--text-s);
+  font-weight: 400;
+}
+
+.large .skip {
+  min-width: 3.5rem;
+  min-height: 3.5rem;
+  font-size: var(--text-l);
+}
+
+.play {
+  position: relative;
+}
+
+.play.l {
+  width: 4.5rem;
+  height: 4.5rem;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+@media (hover: hover) {
+  .play.l:hover:not(:disabled) {
+    background: var(--ink-press);
+  }
+}
+
+.loading::after {
+  content: "";
+  position: absolute;
+  inset: 0.125rem;
+  border: 3px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: turn 1s linear infinite;
+}
+
+.play.l.loading::after {
+  inset: 0.375rem;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (max-width: 22rem) {
+  .large .skip {
+    min-width: var(--target);
+  }
+  .play.l {
+    width: 4rem;
+    height: 4rem;
+  }
+}

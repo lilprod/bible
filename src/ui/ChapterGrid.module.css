@@ -1,0 +1,142 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  gap: var(--s2);
+}
+
+.cell {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.125rem;
+  width: 100%;
+  height: 4rem;
+  border-radius: var(--r-s);
+  background: var(--surface);
+  font-size: var(--text-l);
+  font-weight: 550;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--fast) var(--ease);
+}
+
+/* Écouté : un trait en bas de la case, distinct des signes de téléchargement. */
+.listened {
+  position: relative;
+}
+
+.listened::after {
+  content: "";
+  position: absolute;
+  inset: auto 22% 0.3125rem;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.state {
+  display: grid;
+  place-items: center;
+  height: 1.125rem;
+}
+
+.state:empty {
+  display: none;
+}
+
+.here {
+  background: var(--mark);
+  color: var(--on-mark);
+  box-shadow: inset 0 0 0 2px var(--on-mark);
+}
+
+.away:not(.here) {
+  background: none;
+  color: var(--ink-2);
+  font-weight: 400;
+  outline: 1px dashed var(--line-strong);
+  outline-offset: -1px;
+}
+
+/* En cours mais hors de portée : le repère reste, le contour pointillé dit le reste. */
+.here.away {
+  box-shadow: none;
+  outline: 2px dashed var(--on-mark);
+  outline-offset: -2px;
+}
+
+.cell:active {
+  background: var(--surface-press);
+  transition-duration: 0s;
+}
+
+.here:active {
+  filter: brightness(0.88);
+  background: var(--mark);
+}
+
+.cell.away:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .cell:hover:not(.here, .away) {
+    background: var(--surface-press);
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  margin-top: var(--s4);
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.legend svg {
+  color: var(--ink);
+}
+
+.blank {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 0.25rem;
+  background: var(--surface-press);
+}
+
+.legend .listened {
+  color: var(--ink);
+}
+
+.legend .listened::after {
+  bottom: 0.1875rem;
+}
+
+@media (min-width: 56rem) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  }
+  .cell {
+    height: 4.5rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .cell {
+    border: 1px solid;
+  }
+  .here {
+    border-width: 4px;
+  }
+  .listened::after {
+    background: CanvasText;
+  }
+}

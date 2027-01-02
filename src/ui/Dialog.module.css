@@ -1,0 +1,155 @@
+.dialog {
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  background: var(--bg);
+  transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease), overlay var(--slow) allow-discrete,
+    display var(--slow) allow-discrete;
+}
+
+.dialog::backdrop {
+  background: transparent;
+  transition: background-color var(--slow) var(--ease), overlay var(--slow) allow-discrete, display var(--slow) allow-discrete;
+}
+
+
+.dialog[open]::backdrop {
+  background: var(--veil);
+}
+
+@starting-style {
+  .dialog[open]::backdrop {
+    background: transparent;
+  }
+}
+
+/* Sur téléphone, feuille et lecteur montent du bas de l'écran, et y retournent. */
+.full,
+.sheet {
+  opacity: 1;
+  transform: translateY(100%);
+}
+
+.full[open],
+.sheet[open] {
+  transform: none;
+}
+
+@starting-style {
+  .full[open],
+  .sheet[open] {
+    opacity: 1;
+    transform: translateY(100%);
+  }
+}
+
+.sheet {
+  width: 100%;
+  background: var(--raised);
+  max-width: none;
+  max-height: calc(100dvh - var(--safe-t) - 1rem);
+  margin: auto 0 0;
+  border-radius: var(--r-l) var(--r-l) 0 0;
+  overscroll-behavior: contain;
+}
+
+.sheet .body {
+  padding: var(--s6) max(var(--gutter), var(--safe-r)) calc(var(--s5) + var(--safe-b)) max(var(--gutter), var(--safe-l));
+}
+
+/* Poignée : la feuille se tire vers le bas. */
+.sheet .body::before {
+  content: "";
+  position: absolute;
+  inset: var(--s2) 0 auto;
+  width: 2.25rem;
+  height: 0.3125rem;
+  margin-inline: auto;
+  border-radius: var(--r-full);
+  background: var(--line-strong);
+}
+
+.full {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+
+.full {
+  background: linear-gradient(var(--tint, var(--bg)), color-mix(in srgb, var(--tint, var(--bg)) 25%, var(--bg)) 75%) var(--bg);
+  overscroll-behavior: contain;
+  /* Texte secondaire et appui, lisibles sur la couleur de l'image. */
+  --ink-2: rgb(255 255 255 / 0.85);
+  --surface-press: rgb(255 255 255 / 0.18);
+  --line-strong: rgb(255 255 255 / 0.4);
+}
+
+/* Une feuille posée sur le lecteur garde les couleurs ordinaires. */
+.full .sheet {
+  --ink-2: #b8b8b8;
+  --surface-press: #333333;
+  --line-strong: #858585;
+}
+
+.full .body {
+  min-height: 100%;
+}
+
+@media (min-width: 40rem) {
+  .sheet {
+    opacity: 0;
+    transform: translateY(2rem);
+    width: min(30rem, calc(100vw - 2rem));
+    margin: auto;
+    border-radius: var(--r-l);
+  }
+  .sheet[open] {
+    opacity: 1;
+    transform: none;
+  }
+  .sheet .body {
+    padding: var(--s6);
+  }
+  .sheet .body::before {
+    display: none;
+  }
+  @starting-style {
+    .sheet[open] {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+  }
+}
+
+/* Volet du menu : vient du bord gauche, l'écran reste visible derrière. */
+.side {
+  width: min(22rem, 86vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0 auto 0 0;
+  background: var(--raised);
+  overscroll-behavior: contain;
+  transform: translateX(-100%);
+}
+
+.side[open] {
+  transform: none;
+}
+
+@starting-style {
+  .side[open] {
+    transform: translateX(-100%);
+  }
+}
+
+.side .body {
+  padding: calc(var(--s4) + var(--safe-t)) var(--s4) calc(var(--s5) + var(--safe-b)) max(var(--s4), var(--safe-l));
+}
+
+@media (forced-colors: active) {
+  .dialog {
+    border: 1px solid;
+  }
+}

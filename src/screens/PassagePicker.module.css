@@ -1,0 +1,58 @@
+.title {
+  font-size: var(--text-xl);
+  outline: none;
+}
+
+.field {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s5);
+  font-weight: 500;
+}
+
+.field select {
+  width: 100%;
+  min-height: 3.5rem;
+  padding-inline: var(--s4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-m);
+}
+
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr));
+  gap: var(--s2);
+  margin-top: var(--s5);
+}
+
+.chapters button {
+  width: 100%;
+  min-height: 3.25rem;
+  border-radius: var(--r-s);
+  background: var(--chip);
+  font-size: var(--text-l);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapters button:active {
+  background: var(--surface-press);
+}
+
+.chapters button[aria-current] {
+  background: var(--mark);
+  color: var(--on-mark);
+}
+
+@media (forced-colors: active) {
+  .chapters button {
+    border: 1px solid;
+  }
+  .chapters button[aria-current] {
+    border-width: 4px;
+  }
+}

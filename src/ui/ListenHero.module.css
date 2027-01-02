@@ -1,0 +1,138 @@
+.welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* L'image va jusqu'aux bords et se fond dans la page. Hauteur fixée, sans proportion : limiter la hauteur d'un carré réduirait aussi sa largeur. */
+.scene {
+  width: auto;
+  aspect-ratio: auto;
+  height: min(100vw, 46dvh);
+  margin-top: calc(-1 * (var(--s5) + var(--safe-t)));
+  margin-inline: calc(-1 * max(var(--gutter), var(--safe-r)));
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, var(--bg));
+}
+
+.words {
+  position: relative;
+  display: grid;
+  gap: var(--s4);
+  margin-top: -1.5rem;
+}
+
+.words h1 {
+  font-size: clamp(2.5rem, 1.4rem + 5.5vw, 5rem);
+  line-height: 1;
+  letter-spacing: var(--track-title);
+}
+
+.meta {
+  max-width: 34rem;
+  color: var(--ink-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+
+.second {
+  min-height: 3.75rem;
+}
+
+.resume {
+  position: relative;
+  display: grid;
+  grid-template-columns: min(6.5rem, 32%) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s3);
+  border-radius: 0.75rem;
+  background: var(--tint);
+}
+
+.thumb {
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.35);
+}
+
+.now {
+  display: grid;
+  gap: var(--s1);
+}
+
+.close {
+  position: absolute;
+  top: var(--s1);
+  right: var(--s1);
+}
+
+.now h1 {
+  font-size: clamp(1.25rem, 6.6vw, var(--text-xl));
+  overflow-wrap: anywhere;
+}
+
+/* La place de la croix : la première ligne seulement, pour ne pas couper les noms longs. */
+.now h1::before {
+  content: "";
+  float: right;
+  width: 2.25rem;
+  height: 1em;
+}
+
+.now p {
+  color: rgb(255 255 255 / 0.85);
+  font-size: var(--text-s);
+}
+
+.go {
+  grid-column: 1 / -1;
+  min-height: 3.25rem;
+}
+
+@media (min-width: 40rem) {
+  .resume {
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
+    padding: var(--s4);
+  }
+  .go {
+    grid-column: auto;
+    margin-inline-end: var(--s7);
+  }
+}
+
+@media (min-width: 56rem) {
+  .welcome {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    align-items: center;
+    gap: var(--s7);
+  }
+  .scene {
+    order: 1;
+    aspect-ratio: 1;
+    height: auto;
+    margin: 0;
+    border-radius: 0.75rem;
+  }
+  .scene::after {
+    display: none;
+  }
+  .words {
+    margin: 0;
+    gap: var(--s5);
+  }
+}
+
+@media (forced-colors: active) {
+  .resume {
+    border: 1px solid;
+  }
+}

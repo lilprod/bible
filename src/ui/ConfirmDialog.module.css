@@ -1,0 +1,20 @@
+.title {
+  font-size: var(--text-xl);
+}
+
+.text {
+  margin-top: var(--s3);
+  color: var(--ink-2);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+
+.confirm {
+  min-height: var(--target);
+  font-size: var(--text-m);
+}

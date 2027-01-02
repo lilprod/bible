@@ -1,0 +1,251 @@
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  /* Laisse dépasser le haut de « À propos » : on voit que la page continue. */
+  min-height: calc(100dvh - 2.5rem);
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: calc(var(--s2) + var(--safe-t)) max(var(--gutter), var(--safe-r)) var(--s4) max(var(--gutter), var(--safe-l));
+}
+
+.top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s2);
+  /* Aligne le dessin des icônes, pas leur zone de touche, sur la marge. */
+  margin-inline: -0.625rem;
+}
+
+.context {
+  font-size: var(--text-s);
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  flex: 1;
+  min-height: 0;
+}
+
+/* L'image prend la place que laissent les commandes, sans jamais les pousser hors de l'écran. */
+.frame {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  flex: 1 1 0;
+  min-height: 5.5rem;
+}
+
+.art {
+  width: min(100cqw, 100cqh);
+}
+
+.title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s3);
+  margin-inline-end: -0.625rem;
+}
+
+.names {
+  display: grid;
+  gap: var(--s1);
+}
+
+.names h2 {
+  font-size: var(--text-xl);
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s4);
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.controls,
+.deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+}
+
+.controls {
+  gap: var(--s3);
+}
+
+.deck {
+  justify-items: center;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.25rem), 1fr));
+  width: 100%;
+}
+
+.about {
+  display: grid;
+  justify-items: start;
+  gap: var(--s3);
+  max-width: 48rem;
+  margin: 0 max(var(--s3), var(--safe-r)) calc(var(--s5) + var(--safe-b)) max(var(--s3), var(--safe-l));
+  padding: var(--s4);
+  border-radius: 0.75rem;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.about h3 {
+  font-size: var(--text-m);
+}
+
+.facts,
+.credit {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.option {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--s1);
+  min-height: 5rem;
+  padding: var(--s2) 0;
+  border-radius: var(--r-m);
+  line-height: 1.25;
+  text-align: center;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.optionName {
+  font-size: var(--text-s);
+  font-weight: 500;
+}
+
+.optionValue {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-height: 44rem) {
+  .player,
+  .main,
+  .controls,
+  .deck {
+    gap: var(--s3);
+  }
+}
+
+.option:active {
+  background: var(--surface-press);
+  transition-duration: 0s;
+}
+
+/* Très petits téléphones : toutes les commandes tiennent sans défiler. */
+@media (max-width: 55.99rem) and (max-height: 37rem) {
+  .player {
+    gap: var(--s2);
+  }
+  .option {
+    min-height: 4.5rem;
+    padding-block: var(--s1);
+  }
+}
+
+@media (hover: hover) {
+  .option:hover {
+    background: var(--surface-press);
+  }
+}
+
+/* Ordinateur : l'image à gauche, le titre et les commandes à droite. */
+@media (min-width: 56rem) and (min-height: 30.01rem) {
+  .player {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--s7);
+    padding-block: calc(var(--s4) + var(--safe-t)) var(--s6);
+  }
+  .top {
+    grid-column: 1 / -1;
+  }
+  .main {
+    display: contents;
+  }
+  .frame {
+    grid-area: 2 / 1 / span 2;
+  }
+  .title {
+    grid-area: 2 / 2;
+    align-self: end;
+  }
+  .names h2 {
+    font-size: 3rem;
+  }
+  /* Message d'erreur : sous l'image, sur toute la largeur. */
+  .main > :nth-child(2):not(:last-child) {
+    grid-column: 1 / -1;
+  }
+  .controls {
+    grid-area: 3 / 2;
+    align-self: start;
+    padding-bottom: 12vh;
+  }
+  .about {
+    margin-inline: auto;
+    max-width: calc(min(80rem, 100%) - 2 * var(--gutter));
+    width: 100%;
+  }
+}
+
+/* Téléphone couché : le chapitre à gauche, toutes les commandes à droite. */
+@media (orientation: landscape) and (min-width: 35rem) and (max-height: 30rem) {
+  .player {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--s1) var(--s6);
+    min-height: 100dvh;
+    padding-block: var(--safe-t) calc(var(--s2) + var(--safe-b));
+  }
+  .top {
+    grid-column: 1 / -1;
+  }
+  .main {
+    gap: var(--s2);
+  }
+  .controls {
+    align-content: center;
+    gap: var(--s2);
+  }
+  .deck {
+    gap: var(--s2);
+  }
+  .option {
+    min-height: 4.5rem;
+    padding-block: var(--s1);
+  }
+}
+
+/* Très petit téléphone couché. */
+@media (orientation: landscape) and (min-width: 35rem) and (max-height: 22rem) {
+  .player {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 0 var(--s4);
+    padding-bottom: var(--safe-b);
+  }
+  .controls,
+  .deck {
+    gap: 0;
+  }
+}

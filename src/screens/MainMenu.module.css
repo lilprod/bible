@@ -1,0 +1,133 @@
+.open {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--r-full);
+  background: var(--chip);
+  transition: background-color var(--fast) var(--ease);
+}
+
+.open:active {
+  background: var(--surface-press);
+  transition-duration: 0s;
+}
+
+.dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--mark);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-bottom: var(--s5);
+  padding: var(--s3);
+  border-radius: var(--r-m);
+  background: var(--chip);
+}
+
+.head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.logo {
+  flex: none;
+  border-radius: 22%;
+}
+
+.name {
+  font-size: var(--text-l);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.list {
+  display: grid;
+  gap: var(--s1);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  width: 100%;
+  min-height: 3.5rem;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-m);
+  font-size: var(--text-m);
+  font-weight: 500;
+  text-align: start;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.item > svg {
+  flex: none;
+}
+
+.item[aria-current] {
+  background: var(--chip);
+  font-weight: 650;
+}
+
+.item:active {
+  background: var(--surface-press);
+  transition-duration: 0s;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.badge {
+  flex: none;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--r-s);
+  background: var(--mark);
+  color: var(--on-mark);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.apart {
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+@media (hover: hover) {
+  .open:hover,
+  .item:hover {
+    background: var(--surface-press);
+  }
+}
+
+@media (forced-colors: active) {
+  .open,
+  .badge {
+    border: 1px solid;
+  }
+  .dot {
+    background: Highlight;
+  }
+}
